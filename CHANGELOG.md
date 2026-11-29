@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-11-29. Olympiad Mock II: six more original IMO-style problems over two days of 4.5 hours, with a full solutions booklet (tkz-euclide diagrams, difficulty ratings and marking schemes), as watermarked PDFs under CC BY-NC-ND 4.0. BMO1 2026 drops the New label.
 - 2026-11-29. Olympiad Mock I: a new Problem 6 (knights on a torus, solved by discrete Fourier analysis), replacing the power-sums problem; solutions booklet updated.
 - 2026-11-28. Olympiad Mock I: six original IMO-style problems over two days of 4.5 hours, with a full solutions booklet (tkz-euclide diagrams, comments and marking schemes), as watermarked PDFs under CC BY-NC-ND 4.0. RMO 2026 drops the New label.
 - 2026-11-20. Olympiad library: full solutions to all six problems of BMO Round 1 2026, with diagrams, as a watermarked PDF under CC BY-NC-ND 4.0.
