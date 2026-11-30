@@ -20,8 +20,9 @@
 //   6. Set a monthly spend limit in the Anthropic console as a backstop.
 
 const ALLOWED_ORIGINS = [
+  "https://kevinvariant.com",
+  "https://www.kevinvariant.com",
   "https://kevinvariant08.github.io",
-  // add a custom domain here if you buy one
 ];
 
 const CONFIG = {

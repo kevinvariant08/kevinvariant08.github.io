@@ -1,4 +1,4 @@
-# kevinvariant08.github.io
+# kevinvariant.com
 Kevinvariant: Oxbridge admissions test prep (TMUA and ESAT) and olympiad prep, and the official host of the olympiad geometry guide "Beyond the Incenter".
 
 📚 **New Book:** [Beyond the Incenter: A Modern Monograph on Olympiad Geometry](book.html)

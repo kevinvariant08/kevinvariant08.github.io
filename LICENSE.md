@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Kevin Hu. All rights reserved.
 
-Kevinvariant (kevinvariant08.github.io) is the original work of Kevin Hu: the text, lessons, problems, solutions, diagrams, mock papers and the site code. Making the repository public does not grant any licence to copy, modify, republish or reuse it, except as stated below or in the terms of use at https://kevinvariant08.github.io/terms.html.
+Kevinvariant (kevinvariant.com) is the original work of Kevin Hu: the text, lessons, problems, solutions, diagrams, mock papers and the site code. Making the repository public does not grant any licence to copy, modify, republish or reuse it, except as stated below or in the terms of use at https://kevinvariant.com/terms.html.
 
 ## Exception: HU Collection handout PDFs
 

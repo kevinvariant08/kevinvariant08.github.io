@@ -180,7 +180,7 @@ function draftKey(){ return 'hu_editor_draft'; }
 /* ====================================================== gate */
 async function start(){
   var A=await DB.whenAuth(9000);
-  if(!A||!A.configured){ $('gate').innerHTML='<p>Accounts are not available on this copy of the site, so the editor cannot save. Use it on kevinvariant08.github.io.</p>'; return; }
+  if(!A||!A.configured){ $('gate').innerHTML='<p>Accounts are not available on this copy of the site, so the editor cannot save. Use it on kevinvariant.com.</p>'; return; }
   var u=await DB.sessionUser();
   if(!u){
     $('gate').innerHTML='<p>Sign in with the admin account to use the editor. <a href="auth.html#signin">Sign in</a></p>';
@@ -392,7 +392,7 @@ async function aiScheme(){
     $('caps').innerHTML=''; (j.caps||[]).forEach(capItem);
     $('f-fatal').value=(j.fatal||[]).join('\n'); $('f-notenough').value=(j.notEnough||[]).join('\n');
     changed(); msg.textContent='Draft added. Check every checkpoint and the total before publishing: a free model wrote it.';
-  }catch(e){ msg.textContent=(/403/.test(e.message)?'Drafting only works on kevinvariant08.github.io.':'Drafting failed: '+e.message); }
+  }catch(e){ msg.textContent=(/403/.test(e.message)?'Drafting only works on kevinvariant.com.':'Drafting failed: '+e.message); }
 }
 async function aiExamples(){
   var f=collect(), msg=$('aimsg');
@@ -404,7 +404,7 @@ async function aiExamples(){
       {type:'object',properties:{examples:{type:'array',items:{type:'object',properties:{title:{type:'string'},mark:{type:'integer'},comment:{type:'string'},script:{type:'string'}},required:['title','mark','comment','script']}}},required:['examples']});
     (j.examples||[]).forEach(exItem); changed();
     msg.textContent='Examples added. Re-mark each one yourself before publishing: these are what the marker calibrates against.';
-  }catch(e){ msg.textContent=(/403/.test(e.message)?'Drafting only works on kevinvariant08.github.io.':'Drafting failed: '+e.message); }
+  }catch(e){ msg.textContent=(/403/.test(e.message)?'Drafting only works on kevinvariant.com.':'Drafting failed: '+e.message); }
 }
 
 /* ====================================================== import a file */
@@ -452,6 +452,6 @@ function boot(){
 }
 boot();
 </script>
-<script src="site.js?v=20261125b"></script>
+<script src="site.js?v=20261130a"></script>
 </body>
 </html>

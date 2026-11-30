@@ -467,7 +467,7 @@ async function markFree(){
     var r=await M.markTwoPass(callFree,ctx,function(s){ msg.textContent=STAGE[s]; });
     msg.textContent=''; renderReport(r,ctx,'the free marker');
   }catch(e){
-    msg.textContent=(e&&e.status===403)?'The free marker only works on kevinvariant08.github.io. Use a chatbot or your own key here.':(e&&e.status===429)?String(e.message):failMessage(e);
+    msg.textContent=(e&&e.status===403)?'The free marker only works on kevinvariant.com. Use a chatbot or your own key here.':(e&&e.status===429)?String(e.message):failMessage(e);
   }
   busy(btn,false);
 }
@@ -659,6 +659,6 @@ function drawTopics(){
   if(!LIB.length) setSource('own');
 })();
 </script>
-<script src="site.js?v=20261125b"></script>
+<script src="site.js?v=20261130a"></script>
 </body>
 </html>
