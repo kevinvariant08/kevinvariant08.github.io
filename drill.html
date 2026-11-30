@@ -80,6 +80,55 @@
     .hu .pausebox p{margin:.4rem auto;max-width:34rem}
     .hu #stage.paused #grid,.hu #stage.paused #qhead,.hu #stage.paused #qbox,.hu #stage.paused #opts,.hu #stage.paused .navrow,.hu #stage.paused #fb{display:none!important}
     .hu #clock.paused{color:var(--faint)}
+    /* ---- computer-based test screen for timed papers: plain blue and white, like a test centre ---- */
+    body.cbt-on{overflow:hidden}
+    #cbt{position:fixed;inset:0;z-index:9000;background:#fff;color:#1b1b1b;display:flex;flex-direction:column;font:15px/1.55 Arial,Helvetica,sans-serif;color-scheme:light}
+    #cbt.hidden,#cbt .hidden{display:none!important}
+    .cbt-top{background:#1d4e89;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;min-height:50px;flex-wrap:wrap}
+    .cbt-top .ttl{font-weight:bold;font-size:15px}
+    .cbt-top .meta{display:flex;align-items:center;gap:20px;font-size:14px}
+    .cbt-top .clk{font-variant-numeric:tabular-nums;font-weight:bold}
+    .cbt-top .clk.warn{color:#ffe08a}.cbt-top .clk.urgent{color:#ffb3b3}
+    .cbt-sub{background:#e4ecf6;border-bottom:1px solid #b9c9df;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px;font-size:13.5px;color:#1d3557;min-height:38px;flex-wrap:wrap}
+    .cbt-sub label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+    .cbt-sub .flagged{color:#b45309;font-weight:bold}
+    .cbt-main{flex:1;overflow:auto;padding:26px 28px 40px}
+    .cbt-main .in{max-width:880px;margin:0 auto}
+    .cbt-q{font-size:16px;margin:0 0 18px}
+    .cbt-q img,.cbt-q svg{max-width:100%}
+    .cbt-opts{list-style:none;margin:0;padding:0}
+    .cbt-opts li{margin:0 0 8px}
+    .cbt-opts label{display:flex;align-items:flex-start;gap:12px;padding:9px 12px;border:1px solid #d3dbe6;cursor:pointer;background:#fff}
+    .cbt-opts label:hover{background:#f3f7fc}
+    .cbt-opts input{margin:5px 0 0;accent-color:#1d4e89;width:16px;height:16px;flex:none}
+    .cbt-opts .L{font-weight:bold;min-width:1.2em}
+    .cbt-opts input:checked+.L{color:#1d4e89}
+    .cbt-opts label:has(input:checked){border-color:#1d4e89;background:#eef4fb}
+    .cbt-bot{background:#1d4e89;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;flex-wrap:wrap}
+    .cbt-bot .grp{display:flex;gap:8px;flex-wrap:wrap}
+    .cbt-btn{background:#f2f5fa;color:#12305a;border:1px solid #8ea6c8;border-radius:2px;padding:7px 16px;font:bold 13.5px Arial,Helvetica,sans-serif;cursor:pointer;min-width:92px}
+    .cbt-btn:hover:not(:disabled){background:#fff}
+    .cbt-btn:disabled{opacity:.45;cursor:default}
+    .cbt-btn.pri{background:#fff}
+    .cbt-btn u{text-decoration:underline}
+    .cbt-intro h2{font:bold 20px Arial,Helvetica,sans-serif;color:#1d4e89;margin:0 0 12px}
+    .cbt-intro ul{margin:.4rem 0 1rem 1.2rem;padding:0}
+    .cbt-intro li{margin:.25rem 0}
+    .cbt-intro .box{border:1px solid #b9c9df;background:#f7f9fc;padding:14px 18px;margin:0 0 16px}
+    .cbt-modal{position:fixed;inset:0;z-index:9100;background:rgba(10,25,50,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+    .cbt-modal .win{background:#fff;max-width:560px;width:100%;border:1px solid #1d4e89;box-shadow:0 8px 30px rgba(0,0,0,.25);font:15px/1.5 Arial,Helvetica,sans-serif;color:#1b1b1b;max-height:90vh;display:flex;flex-direction:column}
+    .cbt-modal .wt{background:#1d4e89;color:#fff;font-weight:bold;padding:9px 14px}
+    .cbt-modal .wb{padding:16px;overflow:auto}
+    .cbt-modal .wf{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;background:#e4ecf6;border-top:1px solid #b9c9df;flex-wrap:wrap}
+    .cbt-nav{width:100%;border-collapse:collapse;font-size:14px}
+    .cbt-nav th{background:#e4ecf6;text-align:left;padding:6px 10px;border-bottom:1px solid #b9c9df}
+    .cbt-nav td{padding:6px 10px;border-bottom:1px solid #e3e8ef}
+    .cbt-nav tr.cur td{background:#eef4fb}
+    .cbt-nav button{background:none;border:0;color:#1d4e89;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+    .cbt-nav .inc{color:#a61b1b}
+    .cbt-filt{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+    .cbt-filt button[aria-pressed="true"]{background:#1d4e89;color:#fff;border-color:#1d4e89}
+    @media (max-width:560px){.cbt-main{padding:18px 14px 30px}.cbt-btn{min-width:0;padding:7px 11px}.cbt-top .meta{gap:12px}}
   </style>
 </head>
 <body data-theme-v2>
@@ -93,7 +142,7 @@
       <div class="modes">
         <div class="mode">
           <h3>Full paper, timed</h3>
-          <p>Twenty questions, seventy-five minutes, an answer grid you can jump around. You see nothing until you submit. Afterwards: score, per-question time, any known traps you fell into, and a technique breakdown.</p>
+          <p>Twenty questions in seventy-five minutes, on a screen laid out like the computer-based test at the centre: a countdown in the top bar, Previous, Next and a Navigator, and Flag for review. You see nothing until you end the test. Afterwards: score, per-question time, any known traps you fell into, and a technique breakdown.</p>
           <label class="lab2">Paper
             <select id="paper"><optgroup label="Newest and hardest"><option value="L1">Set L Paper 1, difficulty 8.3</option><option value="L2">Set L Paper 2, difficulty 8.3</option><option value="K1">Set K Paper 1, difficulty 8.0</option><option value="K2">Set K Paper 2, difficulty 8.1</option><option value="J1">Set J Paper 1, difficulty 7.4</option><option value="J2">Set J Paper 2, difficulty 7.2</option><option value="I1">Set I Paper 1, difficulty 7.8</option><option value="I2">Set I Paper 2, difficulty 7.8</option><option value="H1">Set H Paper 1, difficulty 7.9</option><option value="H2">Set H Paper 2, difficulty 7.7</option><option value="G1">Set G Paper 1, difficulty 8.0</option><option value="G2">Set G Paper 2, difficulty 7.9</option></optgroup><optgroup label="Earlier sets"><option value="B1">Set B Paper 1, difficulty 7.3</option><option value="B2">Set B Paper 2, difficulty 7.5</option><option value="C1">Set C Paper 1, difficulty 7.1</option><option value="C2">Set C Paper 2, difficulty 6.9</option><option value="D1">Set D Paper 1, difficulty 6.3</option><option value="D2">Set D Paper 2, difficulty 6.2</option><option value="E1">Set E Paper 1, difficulty 6.1</option><option value="E2">Set E Paper 2, difficulty 6.1</option><option value="F1">Set F Paper 1, difficulty 6.1</option><option value="F2">Set F Paper 2, difficulty 6.2</option></optgroup></select></label>
           <p class="tally" id="paperdiff" style="margin:.35rem 0 0"></p>
@@ -137,6 +186,16 @@
 
     <section id="review" class="hidden review"></section>
   </main>
+
+  <div id="cbt" class="hidden" role="application" aria-label="Timed test">
+    <div class="cbt-top"><span class="ttl" id="cbtTitle">TMUA practice test</span><span class="meta"><span id="cbtCount"></span><span>Time remaining: <span class="clk" id="cbtClock">75:00</span></span></span></div>
+    <div class="cbt-sub"><span id="cbtSect">Paper</span><label id="cbtFlagWrap" class="hidden"><input type="checkbox" id="cbtFlag"> <span>Flag for review</span></label></div>
+    <div class="cbt-main"><div class="in" id="cbtBody"></div></div>
+    <div class="cbt-bot">
+      <div class="grp"><button class="cbt-btn" id="cbtEnd">End test</button><button class="cbt-btn hidden" id="cbtPause" title="For emergencies: hides the paper and stops the clock">Pause</button></div>
+      <div class="grp"><button class="cbt-btn" id="cbtPrev"><u>P</u>revious</button><button class="cbt-btn" id="cbtNavBtn">Na<u>v</u>igator</button><button class="cbt-btn pri" id="cbtNext"><u>N</u>ext</button></div>
+    </div>
+  </div>
 
 <script src="questions.js?v=20261031"></script>
 <script src="traps.js?v=20261023"></script>
@@ -203,7 +262,9 @@ function renderHub(){
 var S=null, tick=null;
 function start(mode,ids,limit){
   limit=(mode==='paper')?(limit==null?4500:limit):0;
-  S={mode:mode,ids:ids,i:0,ans:{},secs:{},shownAt:null,limit:limit,left:limit,elapsed:0,paused:false,pausedAt:null,pausedMs:0,pauses:0,checked:{},startedAt:Date.now()};
+  S={mode:mode,ids:ids,i:0,ans:{},secs:{},shownAt:null,limit:limit,left:limit,elapsed:0,paused:false,pausedAt:null,pausedMs:0,pauses:0,checked:{},startedAt:Date.now(),flag:{},seen:{}};
+  if(tick){clearInterval(tick);tick=null;}
+  if(mode==='paper'){ S.ids=ids.slice().sort(function(a,b){ return byId(a).n-byId(b).n; }); cbtOpen(); return; }
   document.getElementById('stage').classList.remove('paused'); document.getElementById('pausebox').classList.add('hidden');
   document.getElementById('pause').classList.toggle('hidden',mode!=='paper');
   document.getElementById('hub').classList.add('hidden'); document.getElementById('review').classList.add('hidden');
@@ -223,6 +284,7 @@ function start(mode,ids,limit){
   paintClock(); show(0); window.scrollTo({top:0});
 }
 function paintClock(){
+  if(S&&S.mode==='paper'){ var k=document.getElementById('cbtClock'); k.textContent=S.limit?fmt(S.left):fmt(S.elapsed)+' used'; k.className='clk'+(S.limit?(S.left<=60?' urgent':(S.left<=300?' warn':'')):''); }
   var c=document.getElementById('clock');
   if(!S.limit){ c.textContent=fmt(S.elapsed); c.className=S.paused?'paused':''; return; }
   c.textContent=fmt(S.left); c.className=S.paused?'paused':(S.left<=60?'urgent':(S.left<=300?'warn':''));
@@ -246,6 +308,7 @@ document.getElementById('pause').addEventListener('click',pausePaper);
 document.getElementById('resume').addEventListener('click',resumePaper);
 function stopTiming(){ if(S&&!S.paused&&S.shownAt!=null){ var id=S.ids[S.i]; S.secs[id]=(S.secs[id]||0)+(Date.now()-S.shownAt)/1000; S.shownAt=null; } }
 function show(i){
+  if(S.mode==='paper'){ cbtShow(i); return; }
   stopTiming(); S.i=i; S.shownAt=Date.now();
   var q=byId(S.ids[i]);
   document.getElementById('qhead').textContent=(S.mode==='paper'?'Question '+q.n:paperName(q.paper)+', question '+q.n)+' \u00b7 '+(i+1)+' of '+S.ids.length+(S.mode!=='paper'?' \u00b7 '+q.tags.map(function(t){return TECH[t];}).join(', '):'');
@@ -304,8 +367,123 @@ document.getElementById('prev').addEventListener('click',function(){ if(S.i>0) s
 document.getElementById('quit').addEventListener('click',function(){ if(S.mode==='paper'&&!confirm('Quit this paper? It will not be scored.')) return; if(tick){clearInterval(tick);tick=null;} S=null; document.getElementById('stage').classList.add('hidden'); document.getElementById('hub').classList.remove('hidden'); renderHub(); });
 document.getElementById('submit').addEventListener('click',function(){ var n=S.ids.filter(function(id){return !S.ans[id];}).length; if(n&&!confirm(n+' question'+(n>1?'s':'')+' unanswered. Submit anyway?')) return; finishPaper(); });
 
+/* ---------------------------------------------------------------- the test screen for timed papers */
+function $c(id){ return document.getElementById(id); }
+function cbtModal(title,html,buttons){
+  return new Promise(function(res){
+    var m=document.createElement('div'); m.className='cbt-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="win"><div class="wt">'+esc(title)+'</div><div class="wb">'+html+'</div><div class="wf"></div></div>';
+    var wf=m.querySelector('.wf');
+    buttons.forEach(function(b){ var x=document.createElement('button'); x.className='cbt-btn'+(b.pri?' pri':''); x.textContent=b.label; x.addEventListener('click',function(){ m.remove(); res(b.value); }); wf.appendChild(x); });
+    document.body.appendChild(m); var last=wf.lastElementChild; if(last) last.focus();
+    m._close=function(v){ m.remove(); res(v); };
+  });
+}
+function cbtOpen(){
+  var paper=byId(S.ids[0]).paper, r=PAPER_RATING[paper];
+  document.getElementById('hub').classList.add('hidden'); document.getElementById('review').classList.add('hidden'); document.getElementById('stage').classList.add('hidden');
+  document.body.classList.add('cbt-on'); $c('cbt').classList.remove('hidden');
+  $c('cbtTitle').textContent='TMUA practice test: '+paperName(paper);
+  $c('cbtSect').textContent='Instructions'; $c('cbtFlagWrap').classList.add('hidden'); $c('cbtCount').textContent='';
+  ['cbtPrev','cbtNavBtn','cbtNext','cbtPause'].forEach(function(id){ $c(id).classList.add('hidden'); });
+  $c('cbtEnd').textContent='Leave';
+  paintClock();
+  $c('cbtBody').innerHTML='<div class="cbt-intro"><h2>'+esc(paperName(paper))+'</h2>'
+    +'<div class="box"><b>Time allowed: '+(S.limit?fmt(S.limit):'untimed')+'</b>'+(S.limit&&S.limit!==4500?' ('+TIMINGS[S.limit]+')':'')+'. '+S.ids.length+' multiple-choice questions.'+(r?' Paper difficulty '+r.rating.toFixed(1)+' out of 9.':'')+'</div>'
+    +'<p><b>Before you start</b></p><ul>'
+    +'<li>Calculators are not allowed. Have paper and a pen ready for your working, as in the test centre.</li>'
+    +'<li>Each question has one correct answer. Select it by clicking the option. There is no penalty for a wrong answer, so answer every question.</li>'
+    +'<li>Use <b>Next</b> and <b>Previous</b> to move between questions, and <b>Navigator</b> to see every question and jump to any of them.</li>'
+    +'<li>Tick <b>Flag for review</b> on any question you want to come back to. Flagged and unanswered questions are listed in the Navigator.</li>'
+    +'<li>The clock in the top bar counts down. When it reaches zero your answers are submitted automatically.</li>'
+    +'<li>Select <b>End test</b> when you have finished. You will see your score and full solutions afterwards.</li>'
+    +'<li>Keyboard: Alt+N next, Alt+P previous, Alt+V navigator, Alt+F flag.</li></ul>'
+    +'<p>The clock starts when you select <b>Start the test</b>. The test opens full screen.</p>'
+    +'<p><button class="cbt-btn pri" id="cbtBegin">Start the test</button></p></div>';
+  $c('cbtBegin').addEventListener('click',cbtBegin); $c('cbtBegin').focus();
+}
+function cbtBegin(){
+  try{ var de=document.documentElement; if(de.requestFullscreen&&!document.fullscreenElement) de.requestFullscreen().catch(function(){}); }catch(e){}
+  S.startedAt=Date.now(); S.begun=true;
+  $c('cbtSect').textContent=paperName(byId(S.ids[0]).paper); $c('cbtFlagWrap').classList.remove('hidden');
+  ['cbtPrev','cbtNavBtn','cbtNext','cbtPause'].forEach(function(id){ $c(id).classList.remove('hidden'); });
+  $c('cbtEnd').textContent='End test';
+  tick=setInterval(function(){
+    if(S.paused){ var pf=document.getElementById('cbtPausedFor'); if(pf) pf.textContent='Paused for '+fmt((Date.now()-S.pausedAt)/1000)+'.'; return; }
+    S.elapsed++; if(S.limit) S.left--;
+    paintClock();
+    if(S.limit&&S.left<=0){ clearInterval(tick); tick=null; document.querySelectorAll('.cbt-modal').forEach(function(m){ m.remove(); }); finishPaper(); }
+  },1000);
+  paintClock(); cbtShow(0);
+}
+function cbtShow(i){
+  stopTiming(); S.i=i; S.shownAt=Date.now();
+  var q=byId(S.ids[i]); S.seen[q.id]=true;
+  $c('cbtCount').textContent='Question '+(i+1)+' of '+S.ids.length;
+  $c('cbtFlag').checked=!!S.flag[q.id];
+  var html='<div class="cbt-q" id="cbtQ">'+q.q+'</div><ul class="cbt-opts" role="radiogroup" aria-label="Answer options">';
+  letters(q.opts.length).forEach(function(L,k){ html+='<li><label><input type="radio" name="cbtopt" value="'+L+'"'+(S.ans[q.id]===L?' checked':'')+'><span class="L">'+L+'</span><span>'+q.opts[k]+'</span></label></li>'; });
+  html+='</ul>';
+  var b=$c('cbtBody'); b.innerHTML=html; b.parentNode.scrollTop=0; typeset(b);
+  b.querySelectorAll('input[name=cbtopt]').forEach(function(r){ r.addEventListener('change',function(){ S.ans[q.id]=r.value; }); });
+  $c('cbtPrev').disabled=(i===0); $c('cbtNext').disabled=(i>=S.ids.length-1);
+}
+function cbtNavigator(){
+  if(!S||!S.begun||S.paused) return;
+  var filt='all';
+  function body(){
+    var rows=S.ids.map(function(id,k){ var st=S.ans[id]?'Complete':(S.seen[id]?'<span class="inc">Incomplete</span>':'Unseen');
+      if(filt==='inc'&&S.ans[id]) return ''; if(filt==='flag'&&!S.flag[id]) return '';
+      return '<tr'+(k===S.i?' class="cur"':'')+'><td><button data-go="'+k+'">Question '+(k+1)+'</button></td><td>'+st+'</td><td>'+(S.flag[id]?'Flagged':'')+'</td></tr>'; }).join('');
+    var nInc=S.ids.filter(function(id){return !S.ans[id];}).length, nFl=S.ids.filter(function(id){return S.flag[id];}).length;
+    return '<div class="cbt-filt"><button class="cbt-btn" data-f="all" aria-pressed="'+(filt==='all')+'">All ('+S.ids.length+')</button><button class="cbt-btn" data-f="inc" aria-pressed="'+(filt==='inc')+'">Incomplete ('+nInc+')</button><button class="cbt-btn" data-f="flag" aria-pressed="'+(filt==='flag')+'">Flagged ('+nFl+')</button></div>'
+      +'<table class="cbt-nav"><tr><th>Question</th><th>Status</th><th>Flag</th></tr>'+(rows||'<tr><td colspan="3">None.</td></tr>')+'</table>';
+  }
+  var p=cbtModal('Navigator: select a question to go to it',body(),[{label:'Close',value:null,pri:true}]);
+  var ms=document.querySelectorAll('.cbt-modal'), m=ms[ms.length-1], wb=m.querySelector('.wb');
+  function wire(){ wb.querySelectorAll('button[data-go]').forEach(function(x){ x.addEventListener('click',function(){ m._close(null); cbtShow(+x.dataset.go); }); });
+    wb.querySelectorAll('button[data-f]').forEach(function(x){ x.addEventListener('click',function(){ filt=x.dataset.f; wb.innerHTML=body(); wire(); }); }); }
+  wire(); return p;
+}
+async function cbtEnd(){
+  if(!S) return;
+  if(!S.begun){ cbtLeave(); return; }
+  if(S.paused) return;
+  var nInc=S.ids.filter(function(id){return !S.ans[id];}).length, nFl=S.ids.filter(function(id){return S.flag[id];}).length;
+  var msg='<p>You have <b>'+nInc+'</b> incomplete question'+(nInc===1?'':'s')+' and <b>'+nFl+'</b> flagged question'+(nFl===1?'':'s')+'.</p><p>If you end the test now you cannot change your answers. '+(S.limit?'You have '+fmt(S.left)+' remaining.':'')+'</p>';
+  var v=await cbtModal('End test',msg,[{label:'Quit without marking',value:'quit'},{label:'Review questions',value:'nav'},{label:'End test',value:'end',pri:true}]);
+  if(v==='nav') cbtNavigator();
+  else if(v==='end') finishPaper();
+  else if(v==='quit'){ var w=await cbtModal('Quit without marking','<p>This attempt will not be scored or saved. Are you sure?</p>',[{label:'No, go back',value:false},{label:'Yes, quit',value:true,pri:true}]); if(w) cbtLeave(); }
+}
+function cbtClose(){ $c('cbt').classList.add('hidden'); document.body.classList.remove('cbt-on'); document.querySelectorAll('.cbt-modal').forEach(function(m){ m.remove(); }); try{ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){} }
+function cbtLeave(){ if(tick){clearInterval(tick);tick=null;} S=null; cbtClose(); document.getElementById('hub').classList.remove('hidden'); renderHub(); window.scrollTo({top:0}); }
+async function cbtPause(){
+  if(!S||!S.begun||S.paused) return;
+  var ok=await cbtModal('Pause the test','<p>The paper will be hidden and the clock stopped until you resume. Pauses are recorded with your result, so use this only for genuine interruptions.</p>',[{label:'Cancel',value:false},{label:'Pause',value:true,pri:true}]);
+  if(!ok||!S) return;
+  stopTiming(); S.paused=true; S.pausedAt=Date.now(); S.pauses++; $c('cbtBody').style.visibility='hidden';
+  await cbtModal('Paused','<p>The paper is hidden and the clock has stopped.</p><p id="cbtPausedFor">Paused for 0:00.</p>',[{label:'Resume the test',value:true,pri:true}]);
+  if(!S) return; S.pausedMs+=Date.now()-S.pausedAt; S.paused=false; S.pausedAt=null; S.shownAt=Date.now(); $c('cbtBody').style.visibility=''; paintClock();
+}
+$c('cbtFlag').addEventListener('change',function(){ if(S&&S.begun) S.flag[S.ids[S.i]]=this.checked; });
+$c('cbtPrev').addEventListener('click',function(){ if(S&&S.i>0) cbtShow(S.i-1); });
+$c('cbtNext').addEventListener('click',function(){ if(S&&S.i<S.ids.length-1) cbtShow(S.i+1); });
+$c('cbtNavBtn').addEventListener('click',cbtNavigator);
+$c('cbtEnd').addEventListener('click',cbtEnd);
+$c('cbtPause').addEventListener('click',cbtPause);
+document.addEventListener('keydown',function(e){
+  if(!S||S.mode!=='paper'||!S.begun||S.paused||!e.altKey||document.querySelector('.cbt-modal')) return;
+  var k=e.key.toLowerCase();
+  if(k==='n'){ e.preventDefault(); $c('cbtNext').click(); }
+  else if(k==='p'){ e.preventDefault(); $c('cbtPrev').click(); }
+  else if(k==='v'){ e.preventDefault(); cbtNavigator(); }
+  else if(k==='f'){ e.preventDefault(); var f=$c('cbtFlag'); f.checked=!f.checked; f.dispatchEvent(new Event('change')); }
+});
+
 function finishPaper(){
   if(tick){clearInterval(tick);tick=null;}
+  cbtClose();
   if(S.paused){ S.pausedMs+=Date.now()-S.pausedAt; S.paused=false; }
   stopTiming();
   document.getElementById('stage').classList.remove('paused'); document.getElementById('pausebox').classList.add('hidden');
