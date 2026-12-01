@@ -3,7 +3,7 @@
    Versioned files (?v=...), PDFs, images and diagrams: cache first, since a new version gets a new URL.
    MathJax and fonts from their CDNs: served from cache and refreshed in the background.
    Anything else on another origin (accounts, sync, telemetry) is never touched. */
-var VERSION = 'kv-2';
+var VERSION = 'kv-3';
 var CORE = 'core-' + VERSION, PAGES = 'pages-' + VERSION, FILES = 'files-' + VERSION, CDN = 'cdn-' + VERSION;
 var PRECACHE = ['/offline.html', '/favicon.svg?v=4', '/icon-192.png?v=4'];
 var CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -28,8 +28,14 @@ function put(name, req, res, max) {
   }
   return res;
 }
+/* One quick retry before giving up: a single dropped request (a network change, a slow first byte) should not show the offline page while the device is online. */
+function fetchRetry(req) {
+  return fetch(req).catch(function () {
+    return new Promise(function (r) { setTimeout(r, 800); }).then(function () { return fetch(req); });
+  });
+}
 function networkFirst(req) {
-  return fetch(req).then(function (res) { return put(PAGES, req, res, 120); }).catch(function () {
+  return fetchRetry(req).then(function (res) { return put(PAGES, req, res, 120); }).catch(function () {
     return caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (hit) {
       return hit || (req.mode === 'navigate' ? caches.match('/offline.html') : Response.error());
     });
@@ -37,7 +43,9 @@ function networkFirst(req) {
 }
 function cacheFirst(req, name, max) {
   return caches.match(req).then(function (hit) {
-    return hit || fetch(req).then(function (res) { return put(name, req, res, max); });
+    return hit || fetchRetry(req).then(function (res) { return put(name, req, res, max); }).catch(function () {
+      return req.mode === 'navigate' ? caches.match('/offline.html') : Response.error();
+    });
   });
 }
 function staleWhileRevalidate(req) {
@@ -56,8 +64,9 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (url.pathname === '/sw.js') return;
-  if (req.mode === 'navigate' || /\.html?$/.test(url.pathname) || url.pathname.endsWith('/')) { e.respondWith(networkFirst(req)); return; }
+  /* PDFs first, so a PDF opened in a new tab (a navigation) uses the file cache and not the page rules. */
   if (/\.pdf$/i.test(url.pathname)) { e.respondWith(url.search.indexOf('v=') >= 0 ? cacheFirst(req, FILES, 40) : networkFirst(req)); return; }
+  if (req.mode === 'navigate' || /\.html?$/.test(url.pathname) || url.pathname.endsWith('/')) { e.respondWith(networkFirst(req)); return; }
   if (url.search.indexOf('v=') >= 0 || /\.(svg|png|ico|jpg|jpeg|webp|woff2?)$/i.test(url.pathname)) { e.respondWith(cacheFirst(req, FILES, 400)); return; }
   e.respondWith(networkFirst(req));
 });

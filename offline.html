@@ -23,10 +23,23 @@
 <body>
   <div class="box">
     <img src="/favicon.svg?v=4" alt="">
-    <h1>You're offline</h1>
-    <p>This page hasn't been saved on this device yet. Pages, drills and PDFs you've opened before still work without a connection, so go back and carry on with those.</p>
-    <p>Everything else will load again as soon as you're back online.</p>
+    <h1 id="t">You're offline</h1>
+    <p id="m">This page hasn't been saved on this device yet. Pages, drills and PDFs you've opened before still work without a connection, so go back and carry on with those.</p>
+    <p id="n">Everything else will load again as soon as you're back online.</p>
     <button type="button" onclick="location.reload()">Try again</button>
+    <script>
+      /* Shown in place of a page that failed to load. If the device is actually online, the failure was a dropped request: say so and retry once by itself. */
+      (function(){
+        function retry(){ try{ var k='kv_offline_retry:'+location.href; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); setTimeout(function(){ location.reload(); },1500); }catch(e){} }
+        if(navigator.onLine){
+          document.getElementById('t').textContent="Couldn't load this page";
+          document.getElementById('m').textContent="Your device is online, but the request to Kevinvariant didn't get through. Trying again in a moment.";
+          document.getElementById('n').textContent="If this keeps happening, reload the page or check your connection.";
+          retry();
+        }
+        window.addEventListener('online', function(){ location.reload(); });
+      })();
+    </script>
   </div>
 </body>
 </html>

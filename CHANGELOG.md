@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-01. Home page: the Phantom Point picture now shows IMO 2024 Problem 4 proved in 20 steps, and "Try a problem" opens that problem.
+- 2026-12-01. Offline page fix: the service worker retries a failed request once before showing the offline page, PDFs opened in a new tab use the file cache, and if the device is online the page says the request did not get through and retries by itself.
 - 2026-11-29. Olympiad Mock II: six more original IMO-style problems over two days of 4.5 hours, with a full solutions booklet (tkz-euclide diagrams, difficulty ratings and marking schemes), as watermarked PDFs under CC BY-NC-ND 4.0. BMO1 2026 drops the New label.
 - 2026-11-29. Olympiad Mock I: a new Problem 6 (knights on a torus, solved by discrete Fourier analysis), replacing the power-sums problem; solutions booklet updated.
 - 2026-11-28. Olympiad Mock I: six original IMO-style problems over two days of 4.5 hours, with a full solutions booklet (tkz-euclide diagrams, comments and marking schemes), as watermarked PDFs under CC BY-NC-ND 4.0. RMO 2026 drops the New label.
