@@ -1417,7 +1417,11 @@ function proveGoal(key,done,progress){
     if(limit&&cs.length>limit){ cs.forEach(function(c){ c.ls=learnedScore(c)+0.4*(c.prior||0)+goalBonus(goalFeat(c,GP,null,span)); }); cs.sort(function(a,b){ return b.ls-a.ls; });
       /* past the cut, keep the strong moves and the named centres of a triangle of free points: few, and often the point a proof needs */
       var refCentre=function(c){ return ['inc','exc','ccen','orth','cent'].indexOf(c.kind)>=0&&c.of&&c.of.length===3&&c.of.every(function(id){ var q=byId(id); return q&&q.kind==='free'; }); };
-      cs=cs.slice(0,limit).concat(cs.slice(limit).filter(function(c){ return c.prior>=3||refCentre(c); }).slice(0,40)); }
+      /* and the points on a drawn line through two points of the claim (where some line meets XA, for a claim about angles at X) */
+      var gid={}, gl={}; (GP||[]).forEach(function(q){ gid[q.id]=1; });
+      objs.forEach(function(o){ if(o.type==='line'&&o.a!=null&&o.b!=null&&gid[o.a]&&gid[o.b]) gl[o.id]=1; });
+      var onGoalLine=function(c){ return [].concat(c.of||[],c.line!=null?[c.line]:[]).some(function(id){ return gl[id]; }); };
+      cs=cs.slice(0,limit).concat(cs.slice(limit).filter(function(c){ return c.prior>=3||refCentre(c)||onGoalLine(c); }).slice(0,60)); }
     cs.forEach(function(c){ var undo=auxPush(c,lab); compute(); var np=objs[objs.length-1]; c.gpos=np&&np.g&&isFinite(np.g.x)?{x:np.g.x,y:np.g.y}:null; var now=relations(true); undo();
       c.pre=0; c.coincides=!c.gpos;
       Object.keys(now).forEach(function(k){ if(base[k]) return; var t=k.split(':')[0]; if(t==='ang') return; if(t==='same') c.coincides=true; c.pre+=(AUX_WEIGHT[t]||1); }); });
@@ -1442,18 +1446,26 @@ function proveGoal(key,done,progress){
   var named=function(c,lab){ return Object.assign({},c,{what:c.what.replace(/\{L\}/g,lab)}); };
   /* the level being searched: chains to extend, and the candidates for the next point after each */
   var c1=rankCands(label,900), level=1, queue=[{chain:[],cands:c1.slice(),label:label}], qi=0, ci=0, found=null, tried=0, L1CAP=5000;
-  var pass=1, firstRound=null;
+  var pass=1, firstRound=null, secondRound=null, seenPairs={};
+  var ptKey=function(c){ var g=c&&c.gpos; return g?Math.round(g.x/(span*1e-4))+','+Math.round(g.y/(span*1e-4)):'?'; };
   var nextLevel=function(){
     if(level===1){ /* the best first points, each the start of a two-point sequence */
       var firsts=tryList(c1,14,3); queue=firsts.map(function(c){ return {chain:[{c:c,label:label}],cands:null}; }); }
-    else if(level===2){ /* the best pairs, each the start of a three-point sequence */
-      var pairs=[], take=function(q,from,to){ (q.ranked||[]).slice(from,to).forEach(function(c){ pairs.push({chain:q.chain.concat([{c:c,label:q.label}]),cands:null}); }); };
+    else if(level===2){ /* the best pairs, each the start of a three-point sequence; a pair already queued in either order is not queued again */
+      var pairs=[], take=function(q,from,to){ (q.ranked||[]).slice(from,to).forEach(function(c){
+        var k=[ptKey(q.chain[0].c),ptKey(c)].sort().join('|'); if(seenPairs[k]) return; seenPairs[k]=1;
+        pairs.push({chain:q.chain.concat([{c:c,label:q.label}]),cands:null}); }); };
       if(pass===1){ firstRound=queue; queue.slice(0,6).forEach(function(q){ take(q,0,3); }); }
-      else { firstRound.slice(0,6).forEach(function(q){ take(q,3,6); }); firstRound.slice(6).forEach(function(q){ take(q,0,3); }); queue.slice(0,8).forEach(function(q){ take(q,0,2); }); }
+      else if(pass===2){ secondRound=queue; firstRound.slice(0,6).forEach(function(q){ take(q,3,6); }); firstRound.slice(6).forEach(function(q){ take(q,0,3); }); queue.slice(0,8).forEach(function(q){ take(q,0,2); }); }
+      else { /* third sweep: every first point searched so far, its next-best partners, best ranks first across all of them */
+        var all=(firstRound||[]).concat(secondRound||[]);
+        for(var rk=0;rk<10;rk++) all.forEach(function(q){ take(q,rk,rk+1); }); }
       queue=pairs; }
     else if(pass===1){ /* time left over: a second, wider sweep, starting from the first points passed over */
       pass=2; var had=tryList(c1,14,3), more=c1.slice(14,44).filter(function(c){ return had.indexOf(c)<0; });
       queue=more.map(function(c){ return {chain:[{c:c,label:label}],cands:null}; }); level=2; qi=0; ci=0; return queue.length>0||nextLevel(); }
+    else if(pass===2){ /* still time left: widen the three-point sequences from the pairs already ranked */
+      pass=3; level=2; return nextLevel(); }
     else return false;
     level++; qi=0; ci=0; return queue.length>0; };
   (function step(){
@@ -1465,14 +1477,14 @@ function proveGoal(key,done,progress){
       if(q&&level===1&&pass===1&&Date.now()-T0>L1CAP&&ci>=Math.min(60,q.cands.length)){ qi++; ci=0; q=queue[qi]; }
       if(!q){ if(!nextLevel()) break; continue; }
       if(!q.cands){ /* rank the next point on the figure with this chain in place */
-        var undoR=pushChain(q.chain); q.label=freeLabel(); var rk=rankCands(q.label,170); undoR();
-        q.ranked=rk; q.cands=tryList(rk,level===2?36:24,6); ci=0; }
+        var undoR=pushChain(q.chain); q.label=freeLabel(); var rk=rankCands(q.label,pass>=3?400:170); undoR();
+        q.ranked=rk; q.cands=tryList(rk,level===2?36:(pass>=3?80:24),6); ci=0; }
       if(ci>=q.cands.length){ qi++; ci=0; continue; }
       var c=q.cands[ci++], lab=level===1?q.label:q.label, undo=pushChain(q.chain), u2=auxPush(c,lab); compute(); tried++;
       var r=attempt(); u2(); undo();
       if(r){ r.chain=q.chain.map(function(s){ return {aux:named(s.c,s.label),label:s.label}; }).concat([{aux:named(c,lab),label:lab}]); found=r; }
     }
-    if(!found&&Date.now()-T0<=BUDGET&&(queue[qi]||level<3||pass===1)){ progress(level,tried); setTimeout(step,0); return; }
+    if(!found&&Date.now()-T0<=BUDGET&&(queue[qi]||level<3||pass<3)){ progress(level,tried); setTimeout(step,0); return; }
     if(!found){ finish({none:true,deep:level}); return; }
     /* drop any earlier point the proof never uses, when the later points do not depend on it */
     if(found.chain.length>1){ var used={}; found.proof.forEach(function(f){ factPts({engine:found.engine},f).forEach(function(l){ used[l]=1; }); });
