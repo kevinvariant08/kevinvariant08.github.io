@@ -1515,11 +1515,21 @@ function aiAvailable(){
   return false;
 }
 
+/* The signed-in account's token, so the worker can check (against Supabase) whether this is an admin
+   account and lift the daily limits. Visitors and signed-out users send nothing and get the normal limits. */
+async function authHeaders(){
+  try{
+    var c = window.HU_AUTH && window.HU_AUTH.client; if(!c) return {};
+    var s = (await c.auth.getSession()).data.session;
+    return s && s.access_token ? {'authorization':'Bearer ' + s.access_token} : {};
+  }catch(e){ return {}; }
+}
 async function callAI(system, messages, maxTokens){
   var body = {model:cfg.model, max_tokens:maxTokens||600, system:system, messages:messages};
   var url, headers = {'content-type':'application/json'};
   if(cfg.mode === 'free'){
     url = FREE_PROXY;                      // the worker picks and pays for the model
+    Object.assign(headers, await authHeaders());
     delete body.model;
   } else if(cfg.proxy){
     url = cfg.proxy;
@@ -1531,7 +1541,9 @@ async function callAI(system, messages, maxTokens){
   }
   var res, opts = {method:'POST', headers:headers, body:JSON.stringify(body)};
   try{ res = await fetch(url, opts); }
-  catch(e0){ await new Promise(function(r){ setTimeout(r, 2500); }); try{ res = await fetch(url, opts); }   // one quiet retry for a dropped connection
+  catch(e0){ await new Promise(function(r){ setTimeout(r, 2500); });
+    if(headers.authorization){ delete headers.authorization; opts.headers = headers; }   // an older worker may not accept the sign-in header
+    try{ res = await fetch(url, opts); }   // one quiet retry for a dropped connection
   catch(e){ var off = new Error(cfg.mode === 'free'
     ? 'The free AI interviewer could not be reached just now. Your work is safe. Try Send again in a minute, or switch to self-guided in the settings above, which works offline with the same hints.'
     : 'Could not reach the AI service. Check your connection, your key or proxy URL, then try Send again.'); off.offline = true; throw off; } }
@@ -1813,7 +1825,9 @@ function sttPrompt(){
 /* Send the recording as the browser made it (Opus or AAC, about a tenth the size of WAV, so it uploads
    and transcribes about three times faster). If the server cannot decode it, retry once as 16 kHz WAV. */
 async function postStt(body){
-  var r = await fetch(FREE_PROXY.replace(/\/$/,'') + '/stt?p=' + encodeURIComponent(sttPrompt()), {method:'POST', body:body});
+  var u = FREE_PROXY.replace(/\/$/,'') + '/stt?p=' + encodeURIComponent(sttPrompt()), r;
+  try{ r = await fetch(u, {method:'POST', headers:await authHeaders(), body:body}); }
+  catch(e){ r = await fetch(u, {method:'POST', body:body}); }   // an older worker may not accept the sign-in header
   var j = await r.json().catch(function(){ return {}; });
   return {ok:r.ok, status:r.status, j:j};
 }
