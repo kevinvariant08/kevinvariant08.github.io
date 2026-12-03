@@ -31,6 +31,9 @@ const CONFIG = {
   anthropicModel: "claude-haiku-4-5-20251001",
   geminiModel: "gemini-2.5-flash",   // stable and on the free tier; 2.0 Flash was shut down in June 2026
   maxTokensCap: 2500,          // per reply (the proof marker needs room for its JSON report)
+  sttModel: "@cf/openai/whisper-large-v3-turbo",   // speech to text for voice mode
+  sttPerVisitorPerDay: 300,
+  maxAudioBytes: 12e6,         // about 6 minutes of 16 kHz mono WAV per turn
   perVisitorPerDay: 45,        // ~2 full interviews
   sitePerDay: 450,             // site-wide circuit breaker; Cloudflare also enforces its own free daily allowance
   maxMessages: 60,             // reject runaway conversations
@@ -228,6 +231,26 @@ async function handle(request, env) {
       counts[s] = (counts[s] || 0) + 1;
       await env.IV.put(key, JSON.stringify(counts));
       return new Response(JSON.stringify({ ok: true, counts }), { headers: { ...cors, "content-type": "application/json" } });
+    }
+
+    // ---- speech to text for voice mode: one spoken turn, as a WAV file, transcribed by Whisper and not stored ----
+    if (path === "/stt") {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (env.IV && !(await bump(env.IV, `stt:${ip}:${DAY()}`, CONFIG.sttPerVisitorPerDay)))
+        return refuse(429, "That is enough voice turns for one day from this connection. Type your answers for now.", cors);
+      const buf = await request.arrayBuffer();
+      if (buf.byteLength < 1000) return refuse(400, "That recording is empty.", cors);
+      if (buf.byteLength > CONFIG.maxAudioBytes) return refuse(413, "That turn is too long to transcribe. Press Done more often.", cors);
+      const u8 = new Uint8Array(buf); let bin = "";
+      for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      const prompt = (new URL(request.url).searchParams.get("p") || "").slice(0, 900);
+      let out;
+      try {
+        out = await env.AI.run(CONFIG.sttModel, { audio: btoa(bin), task: "transcribe", language: "en", vad_filter: true, initial_prompt: prompt || undefined });
+      } catch (e) {
+        return refuse(502, "Transcription failed: " + String(e && e.message || e).slice(0, 120), cors);
+      }
+      return new Response(JSON.stringify({ text: String((out && out.text) || "").trim() }), { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
     }
 
     // ---- interviewer chat ----
