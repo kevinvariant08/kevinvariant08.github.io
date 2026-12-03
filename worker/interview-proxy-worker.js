@@ -31,7 +31,12 @@ const CONFIG = {
   anthropicModel: "claude-haiku-4-5-20251001",
   geminiModel: "gemini-2.5-flash",   // stable and on the free tier; 2.0 Flash was shut down in June 2026
   maxTokensCap: 2500,          // per reply (the proof marker needs room for its JSON report)
+  sttModel: "@cf/openai/whisper-large-v3-turbo",   // speech to text for voice mode
+  sttPerVisitorPerDay: 300,
+  maxAudioBytes: 12e6,         // about 6 minutes of 16 kHz mono WAV per turn
   perVisitorPerDay: 45,        // ~2 full interviews
+  adminPerDay: 1500,           // admin accounts (public.admins in Supabase): effectively unlimited practice
+  adminSttPerDay: 5000,
   sitePerDay: 450,             // site-wide circuit breaker; Cloudflare also enforces its own free daily allowance
   maxMessages: 60,             // reject runaway conversations
   maxChars: 60000,             // reject oversized payloads (long written proofs are fine)
@@ -41,6 +46,32 @@ const CONFIG = {
 const maxScore = (id) => (typeof id === "string" && /^set[A-Z]-p[12]$/.test(id) ? 20 : 0); // id -> max score, 0 if not a paper
 const SCORES_PER_IP_PER_DAY = 8;
 
+// Admin accounts are checked against Supabase with the visitor's own sign-in token, so the check
+// cannot be faked from the browser. These two values are public (they are in auth-config.js too).
+const SUPABASE_URL = "https://xwehgfrvinqvujhmpoiu.supabase.co";
+const SUPABASE_ANON = "sb_publishable_9ZBLBN17ke1uv34O4WxTmQ_Z01GoNsH";
+
+async function isAdmin(request, env) {
+  const m = /^Bearer\s+(\S{20,})$/.exec(request.headers.get("Authorization") || "");
+  if (!m) return false;
+  const token = m[1];
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))))
+    .slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const key = `adm:${hash}`;
+  if (env.IV) { const hit = await env.IV.get(key); if (hit !== null) return hit === "1"; }
+  let ok = false;
+  try {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/hu_is_admin", {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "content-type": "application/json" },
+      body: "{}",
+    });
+    ok = r.ok && (await r.json()) === true;
+  } catch { ok = false; }
+  if (env.IV) await env.IV.put(key, ok ? "1" : "0", { expirationTtl: 60 * 30 });   // sign-in tokens last an hour
+  return ok;
+}
+
 const DAY = () => new Date().toISOString().slice(0, 10);
 
 function corsFor(origin) {
@@ -48,7 +79,7 @@ function corsFor(origin) {
   return {
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "content-type",
+    "Access-Control-Allow-Headers": "content-type, authorization",
     "Vary": "Origin",
   };
 }
@@ -230,6 +261,27 @@ async function handle(request, env) {
       return new Response(JSON.stringify({ ok: true, counts }), { headers: { ...cors, "content-type": "application/json" } });
     }
 
+    // ---- speech to text for voice mode: one spoken turn, as a WAV file, transcribed by Whisper and not stored ----
+    if (path === "/stt") {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const admin = await isAdmin(request, env);
+      if (env.IV && !(await bump(env.IV, admin ? `stta:${DAY()}` : `stt:${ip}:${DAY()}`, admin ? CONFIG.adminSttPerDay : CONFIG.sttPerVisitorPerDay)))
+        return refuse(429, "That is enough voice turns for one day from this connection. Type your answers for now.", cors);
+      const buf = await request.arrayBuffer();
+      if (buf.byteLength < 1000) return refuse(400, "That recording is empty.", cors);
+      if (buf.byteLength > CONFIG.maxAudioBytes) return refuse(413, "That turn is too long to transcribe. Press Done more often.", cors);
+      const u8 = new Uint8Array(buf); let bin = "";
+      for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      const prompt = (new URL(request.url).searchParams.get("p") || "").slice(0, 900);
+      let out;
+      try {
+        out = await env.AI.run(CONFIG.sttModel, { audio: btoa(bin), task: "transcribe", language: "en", vad_filter: true, initial_prompt: prompt || undefined });
+      } catch (e) {
+        return refuse(502, "Transcription failed: " + String(e && e.message || e).slice(0, 120), cors);
+      }
+      return new Response(JSON.stringify({ text: String((out && out.text) || "").trim() }), { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
+    }
+
     // ---- interviewer chat ----
 
     let body;
@@ -248,11 +300,18 @@ async function handle(request, env) {
     const day = DAY();
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 
-    if (!(await bump(env.IV, `site:${day}`, CONFIG.sitePerDay)))
-      return refuse(429, "The free interviewer has used up today's budget. Switch to self-guided in settings, or add your own key to carry on now.", cors);
-
-    if (!(await bump(env.IV, `ip:${ip}:${day}`, CONFIG.perVisitorPerDay)))
-      return refuse(429, "You have used today's free interviews. Come back tomorrow, run self-guided, or add your own key.", cors);
+    // Admins skip the site-wide budget and have their own much larger allowance, so practice never stops
+    // because visitors used the day's budget. Cloudflare's own free daily AI allowance still applies to everyone.
+    const admin = await isAdmin(request, env);
+    if (admin) {
+      if (!(await bump(env.IV, `adm-chat:${day}`, CONFIG.adminPerDay)))
+        return refuse(429, "Admin daily allowance used up.", cors);
+    } else {
+      if (!(await bump(env.IV, `site:${day}`, CONFIG.sitePerDay)))
+        return refuse(429, "The free interviewer has used up today's budget. Switch to self-guided in settings, or add your own key to carry on now.", cors);
+      if (!(await bump(env.IV, `ip:${ip}:${day}`, CONFIG.perVisitorPerDay)))
+        return refuse(429, "You have used today's free interviews. Come back tomorrow, run self-guided, or add your own key.", cors);
+    }
 
     const useWorkersAI = CONFIG.backend === "workers-ai";
     const useGemini = CONFIG.backend === "gemini" && env.GEMINI_API_KEY;
