@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="style.css?v=20261118a">
+  <link rel="stylesheet" href="style.css?v=20261205a">
   <script>try{if(localStorage.getItem('kv_mode')==='dark')document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>
   <style>
     .auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27rem);gap:3rem;align-items:center;max-width:66rem;margin:0 auto;padding:3rem 1.4rem 4rem;min-height:calc(100vh - 60px)}
@@ -58,7 +58,10 @@
     .spinner{display:inline-block;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
     @keyframes spin{to{transform:rotate(360deg)}}
     [hidden]{display:none!important}
-  </style>
+    .fld .agechk{display:flex;align-items:center;gap:.6rem;margin:0;font-weight:500;cursor:pointer}
+  .fld .agechk input{width:1.15rem;height:1.15rem;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--aqua)}
+  .fld .agechk input[aria-invalid="true"]{outline:2px solid var(--rose);outline-offset:2px}
+</style>
   <link rel="manifest" href="/site.webmanifest?v=5">
 </head>
 <body data-theme-v2>
@@ -107,6 +110,7 @@
             <span class="inwrap"><input id="su-pw" type="password" name="password" autocomplete="new-password" required aria-describedby="su-pw-err rules-signup"><button type="button" class="eye" aria-label="Show password" aria-controls="su-pw">Show</button></span>
             <span class="caps" role="status">Caps Lock is on</span><span class="ferr" id="su-pw-err"></span></div>
           <ul class="rules" id="rules-signup" aria-live="polite"></ul>
+          <div class="fld agefld"><label class="agechk"><input type="checkbox" name="age13" id="su-age" aria-describedby="su-age-err"> I am 13 or older</label><span class="ferr" id="su-age-err"></span></div>
           <button class="btn submit" type="submit">Create account</button>
         </form>
         <p class="fine">Your email is used only to sign you in and to reset your password. Your synced progress is visible to you alone. Details are in the <a href="privacy.html">privacy policy</a>.</p>
@@ -249,8 +253,10 @@
 
   card.querySelector('[data-form="signup"]').addEventListener('submit',async function(e){
     e.preventDefault(); var f=this; if(!validate(f,true)) return;
+    ferr(f.age13,'');
+    if(!f.age13.checked){ ferr(f.age13,'Accounts are for people aged 13 or over. Everything on the site works without an account, saved in this browser only.'); f.age13.focus(); return; }
     var em=f.email.value.trim(); msg('signup',''); busy(f,true,'Creating your account');
-    var r=await A_().client.auth.signUp({email:em,password:f.password.value,options:{emailRedirectTo:A_().site+'auth.html'}});
+    var r=await A_().client.auth.signUp({email:em,password:f.password.value,options:{emailRedirectTo:A_().site+'auth.html',data:{age_13_plus:true}}});
     busy(f,false);
     if(r.error){ msg('signup',A_().explain(r.error)); return; }
     if(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){

@@ -3,10 +3,10 @@
    Versioned files (?v=...), PDFs, images and diagrams: cache first, since a new version gets a new URL.
    MathJax and fonts from their CDNs: served from cache and refreshed in the background.
    Anything else on another origin (accounts, sync, telemetry) is never touched. */
-var VERSION = 'kv-4';
+var VERSION = 'kv-5';
 var CORE = 'core-' + VERSION, PAGES = 'pages-' + VERSION, FILES = 'files-' + VERSION, CDN = 'cdn-' + VERSION;
 var PRECACHE = ['/offline.html', '/favicon.svg?v=4', '/icon-192.png?v=4'];
-var CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+var CDN_HOSTS = ['cdn.jsdelivr.net'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CORE).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));

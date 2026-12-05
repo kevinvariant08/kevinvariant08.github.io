@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=5">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="style.css?v=20261118a">
+  <link rel="stylesheet" href="style.css?v=20261205a">
   <script>try{if(localStorage.getItem('kv_mode')==='dark')document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>
   <style>
     .share-box{border:1px solid var(--line);border-radius:var(--r-lg);padding:1rem 1.1rem;background:var(--surface)}
@@ -88,7 +88,7 @@
       <h2 id="classes-h">Classes (optional)</h2>
       <p>A teacher with an account can make a class on the <a href="classes.html">Classes page</a>, and students with an account can join it with its code. A student chooses the name the class sees, and can change it.</p>
       <p>For each student in the class, the teacher can see exactly this: that display name, the Pathways units the student has finished or started, their level-check scores (the total and the score in each strand), when they joined, and the date they were last active. The teacher never sees the student's email address or any other progress, such as Drill results, scores, coins or mistakes. Students in a class do not see each other.</p>
-      <p>Students can leave a class at any time on the Classes page, which removes the teacher's access at once. A teacher can also remove a student, or delete the class, which deletes its list of members and the work set. Students under 13 should only join a class with a parent's or teacher's agreement.</p>
+      <p>Students can leave a class at any time on the Classes page, which removes the teacher's access at once. A teacher can also remove a student, or delete the class, which deletes its list of members and the work set. Accounts, and so classes, are for people aged 13 or over, and the sign-up form asks you to confirm this. Younger students can use everything else on the site without an account, with progress kept only in their own browser.</p>
     </section>
 
     <section id="ai" aria-labelledby="ai-h">
@@ -109,8 +109,7 @@
       <dl class="fields">
         <dt>GitHub Pages</dt><dd>Hosts the pages and PDFs.</dd>
         <dt>Supabase</dt><dd>Accounts, synced progress, classes, unlocks, the leaderboard, discussion posts and anonymous answer sharing.</dd>
-        <dt>Cloudflare</dt><dd>Runs the worker behind the free proof marker, the mock interviews and the results tally.</dd>
-        <dt>Google Fonts</dt><dd>Supplies the two typefaces used on every page.</dd>
+        <dt>Cloudflare</dt><dd>Runs the worker behind the free proof marker, the mock interviews and the results tally. In voice mode each spoken turn is sent there to be transcribed by a speech-to-text model; the recording is not stored.</dd>
         <dt>jsDelivr</dt><dd>Supplies MathJax, which draws the mathematics, and the Supabase sign-in library.</dd>
       </dl>
       <p>Links to Amazon, Instagram, UKMT, the AoPS wiki and other sites only contact those sites when you click them.</p>
