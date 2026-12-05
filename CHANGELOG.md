@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-02. Mock interviews: ten new probability problems (ball-passing round a ring of bags, card swaps, a walk on a cube, Bayes after a hidden swap, a die that must keep climbing, couples at a round table, an obtuse broken stick, Monty Hall with a clueless host, cycles of a random permutation, and covering the centre of a circle), each with five parts, hints, mark scheme, two sample transcripts and deeper questions. Every numerical answer was checked by an independent Monte Carlo simulation (at least 1,000,000 trials, within 0.5%); scripts and results are in tools/interview-verification/.
 - 2026-12-01. Home page: the Phantom Point picture now shows IMO 2024 Problem 4 proved in 20 steps, and "Try a problem" opens that problem.
 - 2026-12-01. Offline page fix: the service worker retries a failed request once before showing the offline page, PDFs opened in a new tab use the file cache, and if the device is online the page says the request did not get through and retries by itself.
 - 2026-11-29. Olympiad Mock II: six more original IMO-style problems over two days of 4.5 hours, with a full solutions booklet (tkz-euclide diagrams, difficulty ratings and marking schemes), as watermarked PDFs under CC BY-NC-ND 4.0. BMO1 2026 drops the New label.
