@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="288.0" height="176.0" viewBox="0 0 288.0 176.0">
+<path d="M24.00 148.00 L264.00 148.00 L264.00 28.00 L24.00 28.00 Z" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.00 28.00 L56.15 148.00" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M264.00 28.00 L56.15 148.00" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50.46 126.75 L49.31 127.09 L48.18 127.50 L47.07 127.96 L46.00 128.49 L44.95 129.07 L43.93 129.71 L42.95 130.40 L42.01 131.15 L41.11 131.94 L40.26 132.79 L39.46 133.68 L38.70 134.61 L38.00 135.58 L37.35 136.59 L36.75 137.63 L36.22 138.70 L35.74 139.80 L35.32 140.93 L34.97 142.07 L34.68 143.24 L34.45 144.42 L34.28 145.60 L34.19 146.80 L34.15 148.00" fill="none" stroke="black" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.92 136.31 L36.48 132.90" fill="none" stroke="black" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.87 132.00 L82.95 130.51 L81.96 129.08 L80.89 127.70 L79.75 126.38 L78.53 125.13 L77.25 123.94 L75.91 122.83 L74.51 121.79 L73.05 120.83 L71.55 119.94 L69.99 119.15 L68.40 118.44 L66.77 117.81 L65.11 117.28 L63.42 116.84 L61.71 116.49 L59.98 116.23 L58.25 116.07 L56.50 116.00 L54.76 116.03 L53.02 116.15 L51.29 116.37 L49.57 116.68 L47.87 117.09" fill="none" stroke="black" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.33 121.02 L69.47 115.85" fill="none" stroke="black" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="24.00" cy="148.00" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="264.00" cy="148.00" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="264.00" cy="28.00" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="24.00" cy="28.00" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="56.15" cy="148.00" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<text x="15.00" y="162.00" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">A</text>
+<text x="273.00" y="162.00" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">B</text>
+<text x="273.00" y="24.00" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">C</text>
+<text x="15.00" y="24.00" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">D</text>
+<text x="56.15" y="165.00" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">M</text>
+</svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="250.5" height="127.0" viewBox="0 0 250.5 127.0">
+<path d="M30.25 106.25 L220.25 106.25 L77.75 23.98 Z" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.25 106.25 L125.25 51.40" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77.75 23.98 L77.75 106.25" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77.75 23.98 L77.75 78.83 L125.25 51.40 Z" fill="none" stroke="rgb(0,0,140)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.60 106.25 L61.59 105.57 L61.57 104.88 L61.53 104.20 L61.48 103.52 L61.41 102.84 L61.33 102.16 L61.24 101.48 L61.12 100.81 L61.00 100.13 L60.86 99.46 L60.70 98.80 L60.53 98.14 L60.35 97.48 L60.15 96.82 L59.94 96.17 L59.71 95.53 L59.47 94.89 L59.21 94.25 L58.95 93.62 L58.66 93.00 L58.37 92.38 L58.06 91.77 L57.74 91.17 L57.40 90.57" fill="none" stroke="black" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.11 99.86 L66.96 96.41" fill="none" stroke="black" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63.50 48.66 L64.04 48.96 L64.59 49.26 L65.14 49.54 L65.71 49.81 L66.27 50.06 L66.84 50.31 L67.42 50.54 L68.00 50.76 L68.59 50.97 L69.18 51.16 L69.77 51.34 L70.37 51.51 L70.98 51.66 L71.58 51.80 L72.19 51.93 L72.80 52.04 L73.41 52.15 L74.03 52.23 L74.65 52.31 L75.27 52.37 L75.89 52.42 L76.51 52.45 L77.13 52.47 L77.75 52.48" fill="none" stroke="black" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72.09 45.08 L68.65 57.93" fill="none" stroke="black" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="30.25" cy="106.25" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="220.25" cy="106.25" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="77.75" cy="23.98" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="77.75" cy="106.25" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="125.25" cy="51.40" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="77.75" cy="78.83" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<text x="21.25" y="120.25" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">A</text>
+<text x="229.25" y="120.25" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">B</text>
+<text x="73.75" y="17.98" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">C</text>
+<text x="77.75" y="123.25" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">D</text>
+<text x="135.25" y="52.40" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">E</text>
+<text x="76.75" y="97.83" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">F</text>
+</svg>

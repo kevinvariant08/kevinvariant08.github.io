@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="270.0" height="183.5" viewBox="0 0 270.0 183.5">
+<path d="M30.00 160.49 L100.00 160.49 L100.00 90.49 L30.00 90.49 Z" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.00 160.49 L240.00 160.49 L240.00 90.49 L170.00 90.49 Z" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.00 160.49 L254.00 160.49" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M135.00 125.49 L184.50 76.00 L135.00 26.50 L85.50 76.00 Z" fill="none" stroke="rgb(0,0,140)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="135.00" cy="26.50" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<text x="135.00" y="20.50" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">B</text>
+</svg>
