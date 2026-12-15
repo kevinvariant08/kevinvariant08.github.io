@@ -151,12 +151,12 @@ def build(uid, out_dir=None):
          r'\section{Lesson}', html_tex(u['lesson'], tmp),
          (r'\subsection*{Revision card}\begin{sumbox}\small ' + html_tex(u['summary']).strip() + r'\end{sumbox}') if u.get('summary') else '',
          r'\section{Practice problems}',
-         r'The problems are roughly in order of difficulty, from %s to %s. Hints are in Section 4 and full solutions in Section 5.'
+         r'The problems below are arranged roughly in order of difficulty, from %s up to %s. If you get stuck, the hints are collected in Section 4, and full solutions are given in Section 5.'
          % (stars(min(p['stars'] for p in u['practice'])), stars(max(p['stars'] for p in u['practice'])))]
     for i, p in enumerate(u['practice'], 1):
         t.append(r'\par\medskip{\sffamily\bfseries Problem %d}%s\quad %s' % (i, stars(p['stars']), html_tex(p['q']).strip()))
     t += [r'\section{Contest ladder}',
-          r'Real past problems on the ideas of this unit, easiest first. Each source is a link to the official paper or the AoPS wiki; the note under it says where to start, not how to finish.',
+          r'These are real past problems that use the ideas of this unit, arranged from easiest to hardest. Each title links to the official paper or to the AoPS wiki, and the note underneath tells you where to begin without giving away the rest of the solution.',
           r'\begin{enumerate}[itemsep=0.6em]']
     for l in u['ladder']:
         t.append(r'\item \href{%s}{\textbf{\color{kvlink}%s}}%s\\ {\small\itshape\color{kvgrey}%s}' % (l['url'].replace('%', r'\%').replace('#', r'\#'), text_tex(l['src']), stars(l['stars']), html_tex(l['note']).strip()))

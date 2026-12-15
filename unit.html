@@ -24,7 +24,7 @@
   </main>
 
   <script src="path.js?v=20261215a"></script>
-  <script src="pathways-data.js?v=20261215a"></script>
+  <script src="pathways-data.js?v=20261215b"></script>
   <script>
   (function(){
     var D=window.KV_PATH, P=window.KV_PROGRESS, root=document.getElementById('unit');
@@ -82,7 +82,7 @@
       } else h+=U.lesson;
       if(U.summary) h+='<details class="pw-card"><summary>Revision card</summary>'+U.summary+'</details>';
       h+='<p class="pw-readbtn"><button type="button" class="btn" id="readBtn"></button></p></section>';
-      h+='<section id="practice" aria-labelledby="ph"><h2 id="ph">Practice</h2><p class="sub-intro">Try each problem properly before opening the hint, and the hint before the solution. Then mark it honestly: problems marked \u201cnot yet\u201d are worth another go in a few days.</p><ol class="pw-probs">';
+      h+='<section id="practice" aria-labelledby="ph"><h2 id="ph">Practice</h2><p class="sub-intro">Give each problem a proper attempt before you open the hint, and give the hint a proper chance before you read the solution. Then mark the problem honestly, because anything marked \u201cnot yet\u201d is worth another go in a few days.</p><ol class="pw-probs">';
       U.practice.forEach(function(q,i){
         h+='<li class="pw-prob" data-i="'+i+'"><div class="pw-ptop"><b>Problem '+(i+1)+'</b>'+stars(q.stars)+'</div><div class="pw-q">'+q.q+'</div>'+(q.ans?answerBox('pa'+i):'')
           +'<div class="pw-pbtns"><button type="button" class="btn secondary" data-a="hint" aria-expanded="false" aria-controls="hint-'+i+'">Show the hint</button><button type="button" class="btn secondary" data-a="sol" aria-expanded="false" aria-controls="sol-'+i+'">Show the solution</button>'
@@ -91,7 +91,7 @@
           +'<div class="pw-sol" id="sol-'+i+'" hidden>'+(q.ans?'<p class="pw-ans"><b>Answer:</b> '+q.ans+'</p>':'')+q.sol+'</div></li>';
       });
       h+='</ol></section>';
-      h+='<section id="ladder" aria-labelledby="lh"><h2 id="lh">Contest ladder</h2><p class="sub-intro">Real past problems that use this unit\u2019s idea, easiest first. They open on the official paper or the AoPS wiki in a new tab. Tick each one off when you have solved it, and only open the idea if you are stuck.</p><ol class="pw-lad">';
+      h+='<section id="ladder" aria-labelledby="lh"><h2 id="lh">Contest ladder</h2><p class="sub-intro">These are real past problems that use the ideas of this unit, arranged from easiest to hardest. Each one opens the official paper or the AoPS wiki in a new tab. Tick a problem off once you have solved it, and only open the idea underneath if you are genuinely stuck.</p><ol class="pw-lad">';
       U.ladder.forEach(function(x,i){
         h+='<li data-i="'+i+'"><label class="pw-tick"><input type="checkbox"><span class="visually-hidden">Solved '+esc(x.src)+'</span></label>'
           +'<div><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.src)+'</a> '+stars(x.stars)
