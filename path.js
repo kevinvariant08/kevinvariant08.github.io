@@ -1,7 +1,7 @@
 /* Pathways: progress storage shared by pathways.html and unit.html.
    Progress lives in localStorage under kv_path and is synced by account.js when signed in
    (level-check scores live under kv_diag, written by diagnostic.html, and sync the same way).
-   Shape: {level: n|null, u: {UNIT_ID: {read: t, ps: {i: 'got'|'not'}, lad: {i: t}, done: t}}} */
+   Shape: {level: n|null, u: {UNIT_ID: {read: t, st: {step: t}, ps: {i: 'got'|'not'}, lad: {i: t}, done: t}}} */
 (function(){
   var KEY='kv_path';
   function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); o.u=o.u||{}; return o; }catch(e){ return {u:{}}; } }
@@ -13,10 +13,11 @@
     get:load,
     level:function(){ return load().level||null; },
     setLevel:function(n){ var o=load(); o.level=n; save(o); },
-    unit:function(id){ var u=load().u[id]||{}; u.ps=u.ps||{}; u.lad=u.lad||{}; return u; },
+    unit:function(id){ var u=load().u[id]||{}; u.ps=u.ps||{}; u.lad=u.lad||{}; u.st=u.st||{}; return u; },
     markRead:function(id,on){ var o=load(), u=unit(o,id); if(on===false) delete u.read; else u.read=Date.now(); save(o); },
     markPractice:function(id,i,val){ var o=load(), u=unit(o,id); u.ps=u.ps||{}; if(val) u.ps[i]=val; else delete u.ps[i]; save(o); },
     markLadder:function(id,i,on){ var o=load(), u=unit(o,id); u.lad=u.lad||{}; if(on) u.lad[i]=Date.now(); else delete u.lad[i]; save(o); },
+    markStep:function(id,i,on){ var o=load(), u=unit(o,id); u.st=u.st||{}; if(on) u.st[i]=u.st[i]||Date.now(); else delete u.st[i]; save(o); },
     markDone:function(id,on){ var o=load(), u=unit(o,id); if(on===false) delete u.done; else u.done=Date.now(); save(o); },
     /* fraction of a unit finished: lesson read, practice marked, ladder ticked */
     score:function(id,nPractice,nLadder){

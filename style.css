@@ -363,6 +363,25 @@ a.pw-unit:hover{border-color:var(--ink-faint);background:var(--surface-2);color:
 .pw-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1rem;margin-top:1.2rem;font-size:.95rem}
 .pw-next a{display:inline-flex;min-height:40px;align-items:center}
 .pw-ans{font-family:var(--display)}
+/* lesson steps, checkpoints, answer boxes, revision card */
+.pw-steps{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1.2rem;font-family:var(--sans)}
+.pw-steps button{font:inherit;font-size:.88rem;min-height:36px;padding:.25rem .75rem;border:1px solid var(--line);border-radius:var(--r-md);background:transparent;color:var(--ink-soft);cursor:pointer}
+.pw-steps button[aria-current="step"]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.pw-steps button.ok{border-color:var(--mint);color:var(--mint)}
+.pw-steps button.ok::before{content:"\2713\00a0"}
+.pw-step h3:first-child{margin-top:.4rem}
+.pw-stepno{display:block;font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.2rem}
+.pw-check{margin:1.6rem 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:var(--r-md)}
+.pw-check.ok{border-color:var(--mint)}
+.pw-check>b{display:block;font-family:var(--sans);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.3rem}
+.pw-answer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem;font-family:var(--sans)}
+.pw-answer input{font:inherit;font-size:.95rem;width:9rem;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);color:var(--ink)}
+.pw-answer .btn{min-height:40px;padding:.35rem .9rem;font-size:.92rem}
+.pw-fb{font-size:.92rem}.pw-fb.ok{color:var(--mint)}.pw-fb.no{color:var(--rose)}
+.pw-stepnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem;font-family:var(--sans)}
+.pw-card{margin:1.6rem 0;border:1px solid var(--line-soft);border-radius:var(--r-md);padding:.2rem 1.1rem}
+.pw-card summary{cursor:pointer;font-family:var(--sans);font-weight:600;padding:.6rem 0;min-height:36px}
+.pw-card ul{margin:.2rem 0 .9rem;padding-left:1.2rem}
 @media (max-width:620px){.pw-mark{margin-left:0}.pw-lesson{font-size:1rem}}
 
 /* calendar */

@@ -149,6 +149,7 @@ def build(uid, out_dir=None):
          r'\begin{sumbox}\small %s\par\textbf{By the end you can} %s.\par\textbf{Prerequisites:} %s.\quad \textbf{Contests:} %s.\quad \textbf{Time:} about %d minutes.\end{sumbox}'
          % (text_tex(u['blurb']), html_tex(outc), text_tex(pre_names), text_tex(', '.join(u['contests'])), u['minutes']),
          r'\section{Lesson}', html_tex(u['lesson'], tmp),
+         (r'\subsection*{Revision card}\begin{sumbox}\small ' + html_tex(u['summary']).strip() + r'\end{sumbox}') if u.get('summary') else '',
          r'\section{Practice problems}',
          r'The problems are roughly in order of difficulty, from %s to %s. Hints are in Section 4 and full solutions in Section 5.'
          % (stars(min(p['stars'] for p in u['practice'])), stars(max(p['stars'] for p in u['practice'])))]
