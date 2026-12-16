@@ -333,6 +333,7 @@ a.pw-unit:hover{border-color:var(--ink-faint);background:var(--surface-2);color:
 .pw-lesson .warn{border:1px solid var(--line-soft);background:var(--rose-wash)}
 .pw-lesson .eg{border:1px solid var(--line-soft)}
 .pw-lesson .eg .egq{margin-bottom:.6rem}
+.pw-lesson br.gap{content:"";display:block;margin-top:.55rem}
 .pw-lesson .eg .egs{border-top:1px dashed var(--line);padding-top:.6rem}
 .pw-lesson .key>*:last-child,.pw-lesson .warn>*:last-child,.pw-lesson .egs>*:last-child{margin-bottom:0}
 .pw-lesson mjx-container[display="true"],.pw-q mjx-container[display="true"],.pw-sol mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}

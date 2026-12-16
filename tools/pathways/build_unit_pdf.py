@@ -60,7 +60,7 @@ def html_tex(h, figdir=None):
             elif tag == 'strong': out.append('}' if close else r'\textbf{')
             elif tag == 'em': out.append('}' if close else r'\emph{')
             elif tag == 'h3': out.append('}\n' if close else '\n\\subsection{')
-            elif tag == 'br': out.append('\\\\\n')
+            elif tag == 'br': out.append('\\\\[5pt]\n' if 'gap' in t else '\\\\\n')
             elif tag in ('ul', 'ol'):
                 env = 'itemize' if tag == 'ul' else 'enumerate'
                 out.append('\n\\end{%s}\n' % env if close else '\n\\begin{%s}\n' % env)
