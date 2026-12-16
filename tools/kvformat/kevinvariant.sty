@@ -1,5 +1,5 @@
 % kevinvariant.sty -- the Kevinvariant handout format.
-% Used by every PDF handout on kevinvariant08.github.io: mock papers, worked solutions,
+% Used by every PDF handout on kevinvariant.com: mock papers, worked solutions,
 % Pathways units, topic notes and olympiad solution sets.
 %
 %   \kvset{series}{running head, right}{footer id, may be empty}
@@ -41,7 +41,7 @@
 \titlespacing*{\section}{0pt}{1.6em}{0.8em}\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
 \def\kv@series{}\def\kv@head{}\def\kv@id{}
 \newcommand{\kvset}[3]{\def\kv@series{#1}\def\kv@head{#2}\def\kv@id{#3}}
-\newcommand{\kv@foot}{\scriptsize\sffamily\color{kvgrey}\ifx\kv@id\@empty\else\kv@id\ $\cdot$ \fi\copyright\ 2026 Kevin Hu $\cdot$ kevinvariant08.github.io $\cdot$ CC BY-NC-ND 4.0}
+\newcommand{\kv@foot}{\scriptsize\sffamily\color{kvgrey}\ifx\kv@id\@empty\else\kv@id\ $\cdot$ \fi\copyright\ 2026 Kevin Hu $\cdot$ kevinvariant.com $\cdot$ CC BY-NC-ND 4.0}
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\headrule}{{\color{kvink}\hrule height 0.5pt}}
 \fancyhead[L]{\small\sffamily{\color{kvgreen}\textbf{Kevinvariant}}\ifx\kv@series\@empty\else\color{kvgrey}\ $\cdot$ \kv@series\fi}

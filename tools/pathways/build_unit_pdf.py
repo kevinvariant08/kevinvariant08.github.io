@@ -129,10 +129,10 @@ PRE = r'''\documentclass[10.5pt,a4paper]{article}
 \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\headrule}{{\color{kvink}\hrule height 0.5pt}}
 \fancyhead[L]{\small\sffamily{\color{kvgreen}\textbf{Kevinvariant}}\color{kvgrey}\ $\cdot$ Pathways}
 \fancyhead[R]{\small\sffamily\color{kvgrey}<<LEVEL>> $\cdot$ <<STRAND>>}
-\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}<<ID>> $\cdot$ \copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant08.github.io $\cdot$ CC BY-NC-ND 4.0}
+\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}<<ID>> $\cdot$ \copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant.com $\cdot$ CC BY-NC-ND 4.0}
 \fancyfoot[R]{\scriptsize\sffamily\color{kvgrey}\thepage\,/\,\pageref{LastPage}}
 \fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}
-\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}\copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant08.github.io $\cdot$ CC BY-NC-ND 4.0}
+\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}\copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant.com $\cdot$ CC BY-NC-ND 4.0}
 \fancyfoot[R]{\scriptsize\sffamily\color{kvgrey}\thepage\,/\,\pageref{LastPage}}}
 \begin{document}
 '''
