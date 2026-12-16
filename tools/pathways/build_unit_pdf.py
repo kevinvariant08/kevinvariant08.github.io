@@ -78,7 +78,8 @@ def html_tex(h, figdir=None):
                 src = re.search(r'src="([^"?]+)', t).group(1)
                 svg = os.path.join(ROOT, src); pdf = os.path.join(figdir, os.path.basename(src)[:-4] + '.pdf')
                 subprocess.run(['rsvg-convert', '-f', 'pdf', '-o', pdf, svg], check=True)
-                out.append('\\begin{center}\\includegraphics[width=0.55\\linewidth]{%s}\\end{center}\n' % pdf)
+                fw = re.search(r'data-pdfw="([0-9.]+)"', t)
+                out.append('\\begin{center}\\includegraphics[width=%s\\linewidth]{%s}\\end{center}\n' % (fw.group(1) if fw else '0.55', pdf))
             elif tag == 'span' and cls == 'mohs' and not close:
                 dm = re.search(r'data-m="(\d+)"', t)
                 if dm: out.append(mohs_tex(dm.group(1)))
