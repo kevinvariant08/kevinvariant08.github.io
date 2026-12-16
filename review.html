@@ -36,7 +36,7 @@
     .due{color:var(--rose);font-weight:600}.soon{color:var(--ink-soft)}.done{color:var(--mint)}
     .hidden{display:none}
     @media (max-width:640px){.opts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
-  </style>
+  .prev{border-left:3px solid var(--saffron,#C9A227);padding:.4rem .7rem;margin:0 0 .9rem;font-size:.92rem}.prev details{margin-top:.3rem}.mynote{display:block;margin-top:.8rem;font-size:.9rem}.mynote textarea{display:block;width:100%;margin-top:.35rem;font:inherit;padding:.4rem .5rem;border:1px solid var(--line,#ccc);border-radius:2px;background:transparent;color:inherit}.breaknote{margin-top:.9rem;padding:.6rem .8rem;border:1px dashed var(--line,#ccc);font-size:.92rem}.breaknote .btn{margin-left:.5rem}.elsewhere{margin:.6rem 0 0}</style>
   <link rel="manifest" href="/site.webmanifest?v=5">
 </head>
 <body>
@@ -94,27 +94,36 @@
         +(done.length?'<p class="note" style="margin-top:.7rem">Plus '+done.length+' mastered.</p>':''):'<p class="note" style="margin:.5rem 0 0">No mistakes waiting. '+(done.length?done.length+' mastered so far.':'')+'</p>'; }
 
     var S=null;
-    function start(ids){ S={ids:ids,i:0,chosen:null,checked:false,t0:0,right:0,mastered:0}; show('session'); ask(); }
+    function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function loadNotes(){ try{ return JSON.parse(localStorage.getItem('hu_review_notes'))||{}; }catch(e){ return {}; } }
+    function saveNotes(N){ try{ localStorage.setItem('hu_review_notes',JSON.stringify(N)); }catch(e){} }
+    /* a break prompt when accuracy and pace both drop late in a session */
+    function tiredNote(){ var h=S.hist, n=h.length; if(S.breakShown||n<10||S.i===S.ids.length-1) return '';
+      var last=h.slice(-5), early=h.slice(0,n-5), acc=function(a){return a.filter(function(x){return x.ok;}).length/a.length;}, pace=function(a){return a.reduce(function(s,x){return s+x.secs;},0)/a.length;};
+      if(!(acc(last)<=acc(early)-0.25&&pace(last)<0.7*pace(early))&&n<15) return '';
+      S.breakShown=true;
+      return '<div class="breaknote">'+(n>=15&&!(acc(last)<=acc(early)-0.25)?'That is '+n+' questions in this sitting.':'Your last five answers were quicker and less accurate than the ones before.')+' This is usually tiredness rather than difficulty, and a ten-minute break helps the next few stick. <button class="btn secondary" type="button" id="stopHere">Stop here for now</button></div>'; }
+    function start(ids){ S={ids:ids,i:0,chosen:null,checked:false,t0:0,right:0,mastered:0,hist:[],breakShown:false}; show('session'); ask(); }
     function ask(){ var id=S.ids[S.i], q=byId[id], it=R.state().items[id]; S.chosen=null; S.checked=false; S.t0=performance.now();
       $('pos').textContent='Question '+(S.i+1)+' of '+S.ids.length+'  \u00b7  '+label(id)+'  \u00b7  rated '+q.rating.toFixed(1);
       $('stage').innerHTML=dots(it?it.stage:0,false)+' <span class="note">review '+((it?it.stage:0)+1)+' of 3</span>';
-      $('qtext').innerHTML=q.q; $('qtext').dataset.id=id; $('after').innerHTML=''; $('check').disabled=true; $('check').hidden=false;
+      var NB=loadNotes()[id]; $('qtext').innerHTML=(NB&&(NB.chosen||NB.note)?'<div class="prev">'+(NB.chosen?'Last time you chose <b>'+NB.chosen+'</b>. Before you answer, decide what went wrong then.':'')+(NB.note?'<details><summary>Your note from last time</summary><p>'+esc(NB.note)+'</p></details>':'')+'</div>':'')+q.q; $('qtext').dataset.id=id; $('after').innerHTML=''; $('check').disabled=true; $('check').hidden=false;
       $('opts').innerHTML=q.opts.map(function(o,k){ var L=String.fromCharCode(65+k); return '<li><button type="button" data-l="'+L+'" aria-pressed="false"><b>'+L+'</b><span>'+o+'</span></button></li>'; }).join('');
       $('opts').querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ choose(b.dataset.l); }); });
       typeset($('session')); }
     function choose(L){ if(S.checked) return; S.chosen=L; $('opts').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.l===L)); }); $('check').disabled=false; }
     function check(){ if(S.checked||!S.chosen) return; S.checked=true; var id=S.ids[S.i], q=byId[id], ok=S.chosen===q.ans, secs=(performance.now()-S.t0)/1000;
-      var it=R.record(id,ok,S.chosen,secs,q.tags); if(ok) S.right++; if(it&&it.mastered) S.mastered++;
+      var it=R.record(id,ok,S.chosen,secs,q.tags); S.hist.push({ok:ok,secs:secs}); var N=loadNotes(); N[id]=N[id]||{}; N[id].chosen=ok?null:S.chosen; saveNotes(N); if(ok) S.right++; if(it&&it.mastered) S.mastered++;
       $('opts').querySelectorAll('button').forEach(function(b){ b.disabled=true; if(b.dataset.l===q.ans) b.classList.add('right'); else if(b.dataset.l===S.chosen) b.classList.add('wrong'); });
       $('check').hidden=true;
       var msg=ok?(it.mastered?'<strong style="color:var(--mint)">Mastered.</strong> This one leaves your queue.':'<strong style="color:var(--mint)">Right.</strong> It comes back in '+R.GAPS[it.stage]+' days.'):'<strong style="color:var(--rose)">Not yet.</strong> The answer is '+q.ans+'. It comes back tomorrow, from the start.';
       var last=S.i===S.ids.length-1;
-      $('after').innerHTML='<div class="verdict">'+msg+(!ok&&window.HU_TRAPMAP?HU_TRAPMAP.note(id,S.chosen):'')+'<details class="sol"'+(ok?'':' open')+'><summary>Solution</summary><div style="margin-top:.5rem">'+q.sol+'</div></details></div><div class="act"><button class="btn" type="button" id="next">'+(last?'Finish':'Next question')+'</button><span class="note">Enter continues.</span></div>';
-      $('next').addEventListener('click',next); typeset($('after')); $('next').focus(); }
+      $('after').innerHTML='<div class="verdict">'+msg+(!ok&&window.HU_TRAPMAP?HU_TRAPMAP.note(id,S.chosen):'')+'<details class="sol"'+(ok?'':' open')+'><summary>Solution</summary><div style="margin-top:.5rem">'+q.sol+'</div></details>'+(ok?'':'<label class="mynote">In one line, what was the step you missed? You will see this note when the question comes back.<textarea id="mynote" rows="2" maxlength="300" placeholder="e.g. I forgot the case where x is negative">'+esc((loadNotes()[id]||{}).note||'')+'</textarea></label>')+'</div>'+tiredNote()+'<div class="act"><button class="btn" type="button" id="next">'+(last?'Finish':'Next question')+'</button><span class="note">Enter continues.</span></div>';
+      $('next').addEventListener('click',next); if($('mynote')) $('mynote').addEventListener('input',function(){ var N=loadNotes(); N[id]=N[id]||{}; N[id].note=this.value.trim(); saveNotes(N); }); if($('stopHere')) $('stopHere').addEventListener('click',finish); typeset($('after')); $('next').focus(); }
     function next(){ if(S.i<S.ids.length-1){ S.i++; ask(); } else finish(); }
     function finish(){ var n=S.ids.length, left=R.due().length;
       $('summary').innerHTML='<p class="note" style="margin:0">Review complete</p><p style="font:800 2.2rem var(--display);margin:.2rem 0">'+S.right+' of '+n+' right</p><p class="lede">'+(S.mastered?S.mastered+(S.mastered===1?' question':' questions')+' mastered and out of your queue. ':'')+(n-S.right?(n-S.right)+' will come back tomorrow. ':'')+(left?left+' more are still due today.':'Nothing else is due today.')+'</p>'
-        +'<div class="act">'+(left?'<button class="btn" type="button" id="more">Review the next batch</button>':'')+'<button class="btn secondary" type="button" id="back">Back to the notebook</button></div>';
+        +'<p class="note elsewhere">Also free on Kevinvariant: <a href="pathways.html">olympiad Pathways units</a>, <a href="interviews.html">mock Oxbridge interviews</a> and <a href="marker.html">proof marking</a>.</p><div class="act">'+(left?'<button class="btn" type="button" id="more">Review the next batch</button>':'')+'<button class="btn secondary" type="button" id="back">Back to the notebook</button></div>';
       if($('more')) $('more').addEventListener('click',function(){ start(R.due().slice(0,20)); });
       $('back').addEventListener('click',function(){ paintHome(); show('home'); });
       show('finished'); }
