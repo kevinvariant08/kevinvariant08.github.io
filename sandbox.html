@@ -1732,6 +1732,76 @@ function hiliteSVG(z){ var H=HILITE; if(!H) return '';
   Object.keys(named).forEach(function(l){ var o=objs.filter(function(q){ return q.type==='point'&&q.label===l&&q.hidden&&q.g&&isFinite(q.g.x); })[0]; if(!o) return;
     s+='<circle cx="'+o.g.x+'" cy="'+o.g.y+'" r="'+3.5*z+'" fill="#121316"/><text x="'+(o.g.x+11*z)+'" y="'+(o.g.y-9*z)+'" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Serif,serif" font-style="italic" font-size="'+15*z+'" fill="#F3F1FF">'+labSVG(o.label)+'</text>'; });
   return s; }
+/* ---- the construction, said once so every later step can use its name ---- */
+function constructionText(r){ var pre=r.pre?'Let '+r.pre.label+' be '+r.pre.what+'. We show that '+(r.pre.then?r.pre.label+' '+r.pre.then:sayFact(r.goal.text))+'.':'', rest=constructionBody(r); return pre&&rest?pre+' '+rest:pre||rest; }
+function constructionBody(r){
+  if(r.book) return r.book.map(function(id,k){ return (k?'':'Let ')+r.bookLabels[k]+' be '+r.bookWhat[id]; }).join(', and ')+'.';
+  if(r.chain&&r.chain.length>1) return r.chain.map(function(s,k){ return (k?'Then let ':'Let ')+s.label+' be '+(s.show||s.aux).what+'.'; }).join(' ');
+  if(r.aux) return 'Let '+r.label+' be '+(r.show||r.aux).what+'.';
+  return ''; }
+/* ---- the last step written out: which angle equalities add up to the claim ----
+   The claim is a linear equation in line directions. We find the fewest rows of the proof's steps (and of the
+   construction) whose sum gives it, and print each row as an equality of directed angles. If a row does not
+   read as two angles, or a length is involved, we fall back to naming the steps the chase uses. */
+function sameRow(u,v){ var ku=Object.keys(u), kv=Object.keys(v); if(ku.length!==kv.length) return false;
+  var s1=ku.every(function(k){ return v[k]===u[k]; }), s2=ku.every(function(k){ return v[k]===-u[k]; }); return s1||s2; }
+function mod1h(x){ x%=1; return x<0?x+1:x; }
+function finalChase(r,pf,all){
+  var e=r.engine, g=r.goal; if(!e||!g||!g.a||!g.a.length||(g.l&&g.l.length)) return null;
+  var inv={}; Object.keys(e.av).forEach(function(k){ inv[e.av[k]]=k; });
+  var dname=function(ix){ var k=inv[ix]; if(!k) return null; if(k[0]==='p'){ var m=/^p(\d+)_(\d+)$/.exec(k); return m?e.seg(+m[1],+m[2]):null; }
+    var id=+k.slice(1), L=objs.filter(function(o){ return o.id===id; })[0]; return L?ln(L):null; };
+  var F=e.facts, used=(e.finalUsing||[]), hy=F.filter(function(f){ return f.hyp&&(all||used.indexOf(f.text)>=0); });
+  /* givens first: the greedy trim drops rows from the end, so a fact the construction states is kept over a step that repeats it */
+  var pool=[]; hy.forEach(function(f){ (f.aRows||[]).forEach(function(row){ pool.push({row:row,src:'given',f:f}); }); });
+  pf.forEach(function(f,i){ (f.aRows||[]).forEach(function(row){ pool.push({row:row,src:'step '+(i+1),f:f}); }); });
+  /* exact solve of goal = sum of x_k row_k on the direction part (Gaussian elimination) */
+  var solve=function(P,G){ var keys={}; P.forEach(function(p){ Object.keys(p.row.v).forEach(function(k){ keys[k]=1; }); }); Object.keys(G.v).forEach(function(k){ keys[k]=1; });
+    var K=Object.keys(keys), n=P.length, M=K.map(function(k){ return P.map(function(p){ return p.row.v[k]||0; }).concat([G.v[k]||0]); });
+    var piv=[], rI=0, i, j;
+    for(var c=0;c<n&&rI<M.length;c++){ var pr=-1; for(i=rI;i<M.length;i++) if(Math.abs(M[i][c])>1e-12){ pr=i; break; } if(pr<0) continue;
+      var t=M[pr]; M[pr]=M[rI]; M[rI]=t; var d=M[rI][c]; for(j=0;j<=n;j++) M[rI][j]/=d;
+      for(i=0;i<M.length;i++) if(i!==rI&&Math.abs(M[i][c])>1e-12){ var f2=M[i][c]; for(j=0;j<=n;j++) M[i][j]-=f2*M[rI][j]; }
+      piv.push(c); rI++; }
+    for(i=rI;i<M.length;i++) if(Math.abs(M[i][n])>1e-9) return null;
+    var x=[]; for(i=0;i<n;i++) x.push(0); piv.forEach(function(c,k){ x[c]=M[k][n]; }); return x; };
+  var out=[];
+  for(var gi=0;gi<g.a.length;gi++){ var G=g.a[gi], P=pool.slice(), x=solve(P,G); if(!x) return null;
+    for(var k=P.length-1;k>=0;k--){ var T=P.slice(0,k).concat(P.slice(k+1)), y=solve(T,G); if(y){ P=T; x=y; } }
+    var keep=x.map(function(v){ return Math.abs(v)>1e-9; });
+    out.push({rows:P.filter(function(_,k){ return keep[k]; }),coef:x.filter(function(_,k){ return keep[k]; }),goal:G}); }
+  /* a row as "∡(a, b) = ∡(c, d)", where ∡(a, b) turns line b onto line a */
+  var say=function(row,sgn,asGoal){ var pos=[],neg=[],bad=false; Object.keys(row.v).forEach(function(k){ var c=row.v[k]*sgn; if(c===1||c===2) pos.push(+k); else if(c===-1||c===-2) neg.push(+k); else bad=true; if(c===2) pos.push(+k); if(c===-2) neg.push(+k); });
+    /* an isosceles row has one direction twice: as an equality it reads angle = angle with that line in the middle */
+    if(pos.length===2&&neg.length===2&&neg[0]===neg[1]&&pos[0]!==pos[1]){ var nn=[pos[0],neg[0],neg[1],pos[1]].map(dname); if(nn.some(function(t){ return !t; })) return null; return '∡('+nn[0]+', '+nn[1]+') = ∡('+nn[2]+', '+nn[3]+')'+(Math.abs(mod1h((row.c||0)*sgn)-0.5)<1e-9?' + 90°':''); }
+    if(pos.length===2&&neg.length===2&&pos[0]===pos[1]&&neg[0]!==neg[1]){ var nm2=[pos[0],neg[0],neg[1],pos[1]].map(dname); if(nm2.some(function(t){ return !t; })) return null; return '∡('+nm2[0]+', '+nm2[1]+') = ∡('+nm2[2]+', '+nm2[3]+')'+(Math.abs(mod1h((row.c||0)*sgn)-0.5)<1e-9?' + 90°':''); }
+    if(bad||pos.length!==neg.length||pos.length<1||pos.length>2) return null;
+    var nm=pos.concat(neg).map(dname); if(nm.some(function(t){ return !t; })) return null;
+    var ninety=Math.abs(mod1h((row.c||0)*sgn)-0.5)<1e-9;
+    if(pos.length===1){ var ka=inv[pos[0]], kb=inv[neg[0]], ma=/^p(\d+)_(\d+)$/.exec(ka||''), mb=/^p(\d+)_(\d+)$/.exec(kb||'');
+      if(!ninety&&ma&&mb&&!asGoal){ var u=[+ma[1],+ma[2],+mb[1],+mb[2]].filter(function(v,i,a){ return a.indexOf(v)===i; }); if(u.length===3) return andList(u.map(function(i){ return e.lab(i); }))+' are collinear'; }
+      var sa=String(nm[0]), sb=String(nm[1]); if(!ninety&&!asGoal&&/^[A-Z]'*[A-Z]'*$/.test(sa)&&/^[A-Z]'*[A-Z]'*$/.test(sb)){ var la=sa.match(/[A-Z]'*/g), lb=sb.match(/[A-Z]'*/g), un=la.concat(lb).filter(function(v,i,a){ return a.indexOf(v)===i; }); if(un.length===3) return andList(un)+' are collinear'; }
+      if(!ninety&&nm[0]===nm[1]) return '';
+      return ninety?nm[0]+' ⟂ '+nm[1]:nm[0]+' ∥ '+nm[1]; }
+    return '∡('+nm[0]+', '+nm[2]+') = ∡('+nm[3]+', '+nm[1]+')'+(ninety?' + 90°':''); };
+  var used2=function(){ var s={}; out.forEach(function(b){ b.rows.forEach(function(p){ if(p.src!=='given') s[pf.indexOf(p.f)+1]=1; }); }); return Object.keys(s).map(Number).sort(function(a,b){ return a-b; }); };
+  var HS=new GeoProver.Span(); F.forEach(function(h){ if(h.hyp) (h.aRows||[]).forEach(function(hr){ HS.add(hr.v,[h.id]); }); });
+  var lines=[], plain=true, goal=[], usedF=[], twice=false;
+  for(var o=0;o<out.length;o++){ var blk=out[o];
+    for(var q=0;q<blk.rows.length;q++){ var c=blk.coef[q], mult=Math.round(Math.abs(c)); if(Math.abs(Math.abs(c)-mult)>1e-9||mult<1||mult>3) plain=false; if(mult!==1) twice=true;
+      var t=say(blk.rows[q].row,c<0?-1:1); if(t==='') continue; if(!t) return {steps:used2()};
+      var given=blk.rows[q].src==='given'||!!HS.implied(blk.rows[q].row.v);
+      if(!given&&blk.rows[q].f) usedF.push(blk.rows[q].f);
+      lines.push(t+' ('+(given?'by construction':blk.rows[q].src)+(mult===2?', taken twice':mult===3?', taken three times':'')+')'); }
+    var gt=say(blk.goal,1,true); if(!gt) return {steps:used2()}; goal.push(gt); }
+  return {lines:lines,goal:goal.join(' and '),plain:plain,twice:twice,usedF:usedF}; }
+function conclText(r,pf,how){ var claim=sayFact(r.goal.text).replace(/^Triangles/,'triangles'), fc=null;
+  var good=function(x){ return x&&x.lines&&x.lines.length&&x.plain&&x.lines.length<=8; };
+  try{ fc=finalChase(r,pf,true); if(!good(fc)){ var f2=finalChase(r,pf,false); if(good(f2)||!fc) fc=f2; } }catch(err){ fc=null; }
+  if(fc&&fc.lines&&fc.lines.length&&fc.plain&&fc.lines.length<=8) return 'Write ∡(ℓ, m) for the directed angle from line m to line ℓ, modulo 180°. We have '+fc.lines.join(', ')+'. '+(fc.twice?'Adding these, each as many times as marked, gives ':'Adding these gives ')+fc.goal+', so '+claim+'.';
+  if(fc&&(fc.steps||fc.lines)){ var st=fc.steps||[]; if(!st.length&&fc.lines) st=fc.lines.map(function(t){ var m=/\(step (\d+)\)$/.exec(t); return m?+m[1]:0; }).filter(Boolean).filter(function(v,i,a){ return a.indexOf(v)===i; });
+    if(st.length) return 'Combining step'+(st.length>1?'s ':' ')+andList(st.map(String))+' with the construction, '+(how==='angle'?'an ':'a ')+how+' chase shows that '+claim+'.'; }
+  return pf.length?'Putting these together, a short '+how+' chase shows that '+claim+'.':'A short '+how+' chase from the construction shows that '+claim+'.'; }
 var HSTEPS=['Nudge','Construction','Key steps','Outline'];
 /* hints are shown one at a time: a track of four steps, the open step below it, and Back / Next */
 function reduceMo(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
@@ -1747,6 +1817,20 @@ function renderHint(){
   /* a last step that contains the claim (the circle through all the points, say) says the claim again */
   var gl=goalLabels(r), holds=function(f){ if(f.type!=='centre'&&f.type!=='cyc') return false; var q=factPts(r,f); return gl.length>=2&&gl.every(function(l){ return q.indexOf(l)>=0; }); };
   pf=pf.filter(function(f,i){ return !(i===pf.length-1&&(sameClaim(f.text)||holds(f))); });
+  /* keep only the steps the written-out finish uses, and the steps those rest on */
+  if(!r.trimDone){ r.trimDone=true; try{ var fc0=finalChase(r,pf,true); if(!(fc0&&fc0.lines&&fc0.plain&&fc0.lines.length<=8)) fc0=finalChase(r,pf,false);
+    if(fc0&&fc0.lines&&fc0.plain&&fc0.usedF){ var ids={}, st=fc0.usedF.slice(), F0=r.engine.facts, hy0=F0.filter(function(f){ return f.hyp; });
+      /* does a step's need follow from the construction and these earlier steps? */
+      var follows=function(need,list){ var A=new GeoProver.Span(), L=new GeoProver.Span();
+        hy0.concat(list).forEach(function(f){ (f.aRows||[]).forEach(function(q){ A.add(q.v,[f.id]); }); (f.lRows||[]).forEach(function(q){ L.add(q.v,[f.id]); }); });
+        return (need.a||[]).every(function(q){ return A.implied(q.v); })&&(need.l||[]).every(function(q){ return L.implied(q.v); }); };
+      while(st.length){ var f1=st.pop(); if(ids[f1.id]) continue; ids[f1.id]=1;
+        var before=pf.filter(function(q){ return q.id<f1.id; }), need=f1.need||{};
+        if(!follows(need,before)) { before.forEach(function(q){ st.push(q); }); continue; }
+        for(var bi=before.length-1;bi>=0;bi--){ var tr=before.slice(0,bi).concat(before.slice(bi+1)); if(follows(need,tr)) before=tr; }
+        before.forEach(function(q){ st.push(q); }); }
+      var kept=pf.filter(function(f){ return ids[f.id]; }); if(kept.length&&kept.length<pf.length) r.proofTrim=kept; } }catch(err){} }
+  if(r.proofTrim) pf=r.proofTrim;
   /* the circle worth drawing is the one closest to the claim */
   var circ=r.circ!==undefined?r.circ:pf.map(function(f,i){ var ok=(f.type==='centre'||f.type==='cyc')&&!circleDrawn(factPts(r,f).slice(f.type==='centre'?1:0));
     return {f:f,s:ok?goalOverlap(r,f)*10+(f.type==='centre'?1:0)+(basicStep(r,f)?0:5)+i*0.01:-1}; }).filter(function(x){return x.s>=0;}).sort(function(a,b){ return b.s-a.s; }).map(function(x){return x.f;})[0]||null;
@@ -1778,8 +1862,8 @@ function renderHint(){
       +'<p class="hc-small">Prove these steps in order and the claim follows. Hover over or tap a step to see it in the figure.</p><ol class="hc-list">'+hard.map(function(f){ return '<li tabindex="0" data-step="'+pf.indexOf(f)+'">'+subHTML(cap(sayFact(f.text)))+'.</li>'; }).join('')+'</ol>'
                             :'<p class="hc-big">No intermediate steps are needed. The claim follows directly from the construction.</p>';
   if(view===4){ var giv=function(list){ var k=keyGivens(list||[]); return k.length?'<details><summary>From the construction</summary>'+subHTML(k.map(function(t){ return cap(sayFact(t))+'.'; }).join(' '))+'</details>':''; };
-    body=noteHTML+'<ol class="hc-outline">'+pf.map(function(f,i){ return '<li tabindex="0" data-step="'+i+'">'+subHTML(cap(sayStep(r,f)))+giv(f.using)+'</li>'; }).join('')
-      +'<li class="concl" tabindex="0" data-step="goal">'+subHTML(pf.length?'Putting these together, a short '+how+' chase shows that '+sayFact(r.goal.text).replace(/^Triangles/,'triangles')+'.':'A short '+how+' chase from the construction shows that '+sayFact(r.goal.text).replace(/^Triangles/,'triangles')+'.')+giv(r.engine.finalUsing)+'</li></ol>'; }
+    var ct=constructionText(r); body=noteHTML+(ct?'<p class="hc-small">'+subHTML(ct)+'</p>':'')+'<ol class="hc-outline">'+pf.map(function(f,i){ return '<li tabindex="0" data-step="'+i+'">'+subHTML(cap(sayStep(r,f)))+giv(f.using)+'</li>'; }).join('')
+      +'<li class="concl" tabindex="0" data-step="goal">'+subHTML(conclText(r,pf,how))+giv(r.engine.finalUsing)+'</li></ol>'; }
   var track='<ol class="hc-track" aria-label="Hint steps">'+HSTEPS.map(function(t,i){ var k=i+1;
     return '<li><button type="button" data-v="'+k+'" aria-current="'+(k===view?'step':'false')+'" class="'+(k===view?'now':k<=lvl?'seen':'')+'"'+(k>lvl?' disabled':'')+'><b>'+k+'</b>'+t+'</button></li>'; }).join('')+'</ol>';
   var next=lvl<4?'<button class="btn2" id="hintnext">'+(lvl===0?'Show hint 1: nudge':'Reveal hint '+(lvl+1)+': '+HSTEPS[lvl].toLowerCase())+'</button>':'';
