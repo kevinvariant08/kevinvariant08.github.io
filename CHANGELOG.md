@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-24. The PDFs of all 58 Pathways units, ESAT Sets A to F, TMUA Sets B to D and the original geometry problems use a plain LaTeX layout in Latin Modern, like the KMO solutions. They no longer carry a watermark, so do not run tools/watermark-pdfs.py on them. Figures are black and white unless the colours tell objects apart.
+- 2026-12-24. Olympiad library: a second group of original geometry problems (Elementary, Intermediate and Advanced, 15 problems) with solutions, difficulty ratings and 7-point marking schemes. The figures in the first group are larger.
+- 2026-12-24. Pathways: BMO2 2020/21 Problem 2 is a new example in L4-X7 and BMO2 2022/23 Problem 2 is a new example in L4-CO1.
 - 2026-12-23. Olympiad library: a new section of original geometry problems in three sets (Elementary, Intermediate and Advanced, 29 problems), each with a separate solutions booklet with figures, difficulty ratings and 7-point marking schemes, as watermarked PDFs under CC BY-NC-ND 4.0. Olympiad Mock I drops the New label.
 - 2026-12-02. Mock interviews: ten new probability problems (ball-passing round a ring of bags, card swaps, a walk on a cube, Bayes after a hidden swap, a die that must keep climbing, couples at a round table, an obtuse broken stick, Monty Hall with a clueless host, cycles of a random permutation, and covering the centre of a circle), each with five parts, hints, mark scheme, two sample transcripts and deeper questions. Every numerical answer was checked by an independent Monte Carlo simulation (at least 1,000,000 trials, within 0.5%); scripts and results are in tools/interview-verification/.
 - 2026-12-01. Home page: the Phantom Point picture now shows IMO 2024 Problem 4 proved in 20 steps, and "Try a problem" opens that problem.

@@ -17,6 +17,11 @@ import html, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'kvformat'))
+from greyfig import grey_pdf
+from linebreak import split_inline
+GREY = tempfile.mkdtemp()
+
 def load(kind, paper, path=None):
     if path: qs = json.load(open(path, encoding='utf-8'))
     else:
@@ -31,6 +36,9 @@ def tex(s, figs):
         i = re.search(r'data-id="([A-Za-z0-9\-]+)"|diagrams/([A-Za-z0-9\-]+)\.svg', m.group(0))   # data-id: locked papers embed the SVG
         if not i: return ''
         p = os.path.abspath(os.path.join(figs, (i.group(1) or i.group(2)) + '.pdf'))
+        svg = p[:-4] + '.svg'
+        if os.path.exists(svg):
+            p = os.path.join(GREY, os.path.basename(p)); grey_pdf(svg, p)
         return ('\n\n\\begin{center}\\includegraphics[max width=0.8\\linewidth,max height=8.5cm]{%s}\\end{center}\n\n' % p) if os.path.exists(p) else ''
     s = re.sub(r'<figure class="sol-fig"[^>]*>.*?</figure>', figure, s, flags=re.S)
     s = s.replace('\\"', '"')
@@ -50,13 +58,24 @@ def tex(s, figs):
     s = re.sub(r'_{4,}', r'\\rule{2.5cm}{0.4pt}', s)
     s = re.sub(r'(\n\s*){3,}', '\n\n', s)
     s = re.sub(r'^\s*\\\\\s*', '', s, flags=re.M)        # a line break at the start of a paragraph is an error in LaTeX
+    # \left ... \right cannot break across lines, so long inline formulas use \bigl ... \bigr
+    big = lambda m: m.group(0).replace('\\left(', '\\bigl(').replace('\\right)', '\\bigr)') if m.group(1) and len(m.group(1)) > 60 and 'frac' not in m.group(1) else m.group(0)
+    s = re.sub(r'\\\$|\$\$.*?\$\$|\$((?:\\.|[^$\\])+)\$', big, s, flags=re.S)
     return s.strip()
+
+def fit_displays(s):
+    """a long one-line display is scaled down when, and only when, it is wider than the text"""
+    def f(m):
+        b = m.group(1)
+        if len(b) < 45 or '&' in b or '\\begin' in b or '\\tag' in b: return m.group(0)
+        return r'\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle ' + b.strip() + r'$}\]'
+    return re.sub(r'(?<!\\)\\\[(.*?)(?<!\\)\\\]', f, s, flags=re.S)
+
 
 STY = os.path.join(ROOT, 'tools', 'kvformat')
 META = json.load(open(os.path.join(STY, 'mock-meta.json'), encoding='utf-8'))
 PRE = r"""\documentclass[11pt,a4paper]{article}
 \usepackage{kevinvariant}
-\usepackage{colortbl}\arrayrulecolor{kvgrey}
 \kvset{%(series)s}{%(head)s}{}
 \begin{document}
 """
@@ -68,7 +87,7 @@ def grid(ans, n=None):
         qs = ' & '.join(str(i) if i <= n else '' for i in cells)
         an = ' & '.join((ans[i - 1] if ans else '') if i <= n else '' for i in cells)
         rows.append('\\begin{tabular}{|>{\\sffamily\\bfseries\\small\\color{kvink}}c|*{10}{>{\\centering\\arraybackslash}p{0.85cm}|}}\\hline\n'
-                    '\\rowcolor{kvintrobg}Q & ' + ''.join('\\sffamily\\small ' + c + ' & ' for c in qs.split(' & '))[:-3] + ' \\\\ \\hline\n'
+                    'Q & ' + ''.join('\\sffamily\\small ' + c + ' & ' for c in qs.split(' & '))[:-3] + ' \\\\ \\hline\n'
                     'Ans & ' + an + ' \\\\ \\hline\n\\end{tabular}')
     return '\\begin{center}\\renewcommand{\\arraystretch}{1.55}\n' + '\\\\[6pt]\n'.join(rows) + '\\end{center}\n'
 
@@ -77,7 +96,7 @@ def names(kind, paper):
     if kind == 'ESAT':
         mod = {'P': 'Physics', 'C': 'Chemistry', 'B': 'Biology'}.get(n, 'Mathematics ' + n)
         return 'ESAT Mock Set %s' % s, mod, 'Engineering and Science Admissions Test', 'ESAT Mocks'
-    return 'TMUA Mock Set %s' % s, 'Paper ' + n, 'TMUA $\\cdot$ ' + (
+    return 'TMUA Mock Set %s' % s, 'Paper ' + n, (
         'Applications of Mathematical Knowledge' if n == '1' else 'Mathematical Reasoning'), 'TMUA Mocks'
 
 def plain(t):
@@ -98,7 +117,7 @@ def compile_tex(body, out, paper):
     try:
         shutil.copy(os.path.join(STY, 'kevinvariant.sty'), tmp)
         shutil.copy(os.path.join(ROOT, 'apple-touch-icon.png'), os.path.join(tmp, 'kv-logo.png'))
-        open(os.path.join(tmp, 's.tex'), 'w', encoding='utf-8').write(body)
+        open(os.path.join(tmp, 's.tex'), 'w', encoding='utf-8').write(split_inline(fit_displays(body)))
         for _ in range(2):
             r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 's.tex'], cwd=tmp, capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
@@ -110,12 +129,12 @@ def compile_tex(body, out, paper):
 def build(kind, paper, out, figs, path=None, date=None):
     qs = load(kind, paper, path); title, part, test, series = names(kind, paper)
     m = META.get(paper, {}); date = date or m.get('date', '')
-    body = PRE % {'series': series, 'head': title + ' $\\cdot$ ' + part + ' $\\cdot$ Solutions'}
+    body = PRE % {'series': series, 'head': title + ', ' + part + ', Solutions'}
     body += '\\kvtitle{KEVINVARIANT}{%s, %s}{Worked solutions}{%s}{%s}\n' % (title, part, test, date)
     body += '\\begin{kvintro}\\kvminihead{Answer key}\\vspace{-4pt}' + grid([q['ans'] for q in qs])
-    body += 'Each solution gives an intended route and names the trap the question was built around. Diagrams show the configuration each solution works with.\\end{kvintro}\n'
+    body += '\\end{kvintro}\n'
     for q in qs:
-        body += '\\par\\needspace{4\\baselineskip}\\bigskip\\noindent\\kvq{%d}\\ \\ {\\sffamily\\small\\color{kvgrey}Answer} {\\sffamily\\bfseries %s}\\par\n%s\n' % (q['n'], q['ans'], tex(q['sol'], figs))
+        body += '\\par\\needspace{4\\baselineskip}\\bigskip\\noindent\\kvq{%d}\\ \\textbf{%s}\\par\n%s\n' % (q['n'], q['ans'], tex(q['sol'], figs))
     body += '\\end{document}\n'
     compile_tex(body, out, paper)
     print('%s: %s (%d questions, %d diagrams)' % (paper, out, len(qs), sum('sol-fig' in q['sol'] for q in qs)))
@@ -124,7 +143,7 @@ def build_paper(kind, paper, out, figs, path=None, date=None):
     qs = load(kind, paper, path); title, part, test, series = names(kind, paper)
     m = META.get(paper, {}); date = date or m.get('date', ''); n = len(qs)
     mins = 75 if kind == 'TMUA' else 40
-    body = PRE % {'series': series, 'head': title + ' $\\cdot$ ' + part}
+    body = PRE % {'series': series, 'head': title + ', ' + part}
     body += '\\kvtitle{KEVINVARIANT}{%s, %s}{Question paper}{%s}{%s}\n' % (title, part, test, date)
     body += ('\\begin{kvintro}\\normalsize\\begin{tabular}{@{}>{\\sffamily\\small\\color{kvgrey}}l@{\\quad}l@{\\qquad\\qquad}>{\\sffamily\\small\\color{kvgrey}}l@{\\quad}l@{}}'
              'Time allowed & %d minutes & Name & \\rule{4.2cm}{0.4pt}\\\\[6pt]Questions & %d multiple choice & Date sat & \\rule{4.2cm}{0.4pt}\\\\[6pt]'
@@ -132,7 +151,7 @@ def build_paper(kind, paper, out, figs, path=None, date=None):
     body += '\\kvminihead{Instructions}\n' + m.get('instr', '') + '\n' + grid(None, n) + '\n\\newpage\n'
     for q in qs:
         body += '\\par\\needspace{7\\baselineskip}\\bigskip\\noindent\\kvq{%d}\\ \\ %s\n%s' % (q['n'], tex(q['q'], figs), options(q['opts'], figs))
-    body += '\\vfill\\begin{center}{\\sffamily\\small\\color{kvgrey}End of paper. Solutions are in the matching Worked solutions PDF.}\\end{center}\n\\end{document}\n'
+    body += '\\vfill\\begin{center}{\\sffamily\\small\\color{kvgrey}END OF PAPER}\\end{center}\n\\end{document}\n'
     compile_tex(body, out, paper)
     print('%s: %s (%d questions)' % (paper, out, n))
 
