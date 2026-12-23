@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-24. The TMUA Notes, Olympiad Mocks I and II, Hu Collection Parts 1 and 2, Binomial Coefficients and the marked scripts use the same plain LaTeX layout. Olympiad Mock I solutions: two missing conjugate bars added in Problem 6, Claim 6, and the figure for Problem 2, Claim 4 corrected.
 - 2026-12-24. The PDFs of all 58 Pathways units, ESAT Sets A to F, TMUA Sets B to D and the original geometry problems use a plain LaTeX layout in Latin Modern, like the KMO solutions. They no longer carry a watermark, so do not run tools/watermark-pdfs.py on them. Figures are black and white unless the colours tell objects apart.
 - 2026-12-24. Olympiad library: a second group of original geometry problems (Elementary, Intermediate and Advanced, 15 problems) with solutions, difficulty ratings and 7-point marking schemes. The figures in the first group are larger.
 - 2026-12-24. Pathways: BMO2 2020/21 Problem 2 is a new example in L4-X7 and BMO2 2022/23 Problem 2 is a new example in L4-CO1.

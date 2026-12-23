@@ -5,7 +5,7 @@
   var SN={NT:'Number theory',AL:'Algebra',CO:'Combinatorics',GE:'Geometry'};
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
-  function ensurePath(){ return window.KV_PATH?Promise.resolve(window.KV_PATH):loadScript('pathways-data.js?v=20261224a').then(function(){ return window.KV_PATH; }); }
+  function ensurePath(){ return window.KV_PATH?Promise.resolve(window.KV_PATH):loadScript('pathways-data.js?v=20261224b').then(function(){ return window.KV_PATH; }); }
 
   /* Calls back once with (auth, user). auth is null when accounts cannot load (no config, library blocked, offline). */
   function session(cb){
