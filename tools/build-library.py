@@ -79,7 +79,7 @@ tm_mocks = from_rows(tm, "sets", "tmua", "mock", "tmua.html")
 tm_notes = from_cards(tm, "notes", "tmua")
 es_mocks = from_rows(es, "sets", "esat", "mock", "esat.html")
 ol_mocks = from_rows(ol, "mocks", "olympiad", "mock", "olympiad.html")
-ol_sols = from_rows(ol, "solutions", "olympiad", "solutions", "olympiad.html")
+ol_orig = from_rows(ol, "original", "olympiad", "problems", "olympiad.html")
 ol_hu = from_rows(ol, "hu", "olympiad", "notes", "olympiad.html")
 
 n_notes = sum(len(r) for _, r in tm_notes)
@@ -95,15 +95,15 @@ sections = [
      es_mocks, None),
     ("oly-mocks", "Olympiad mock papers",
      "Original mocks to sit under the stated time limit.", ol_mocks, None),
-    ("oly-solutions", "Solutions to official competitions",
-     "Original write-ups of real competition papers. Try the official problems first, then compare.", ol_sols, None),
+    ("oly-original", "Original geometry problems",
+     "Problem sets at three levels, with solutions and marking schemes in separate booklets.", ol_orig, None),
     ("hu-collection", "The HU Collection handouts",
      'Problem sets and handouts at olympiad level. The <a href="pathways.html">Pathways course</a> has a further handout for every unit, sorted by level.', ol_hu, None),
 ]
 
 jump = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t, *_ in sections)
 body = "".join(block(sid, t, intro, rows, sub) for sid, t, intro, rows, sub in sections)
-total = len(tm_mocks) + n_notes + len(es_mocks) + len(ol_mocks) + len(ol_sols) + len(ol_hu)
+total = len(tm_mocks) + n_notes + len(es_mocks) + len(ol_mocks) + len(ol_orig) + len(ol_hu)
 
 PAGE = f'''<!DOCTYPE html>
 <html lang="en">
@@ -111,13 +111,13 @@ PAGE = f'''<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Library | Kevinvariant</title>
-  <meta name="description" content="Every mock paper, set of topic notes, solution write-up and handout on Kevinvariant in one searchable list: TMUA, ESAT and olympiad.">
+  <meta name="description" content="Every mock paper, set of topic notes, problem set and handout on Kevinvariant in one searchable list: TMUA, ESAT and olympiad.">
   <link rel="icon" href="/favicon.ico?v=4" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=5">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="style.css?v=20261118a">
+  <link rel="stylesheet" href="style.css?v=20261217o">
   <script>try{{if(localStorage.getItem('kv_mode')==='dark')document.documentElement.setAttribute('data-mode','dark')}}catch(e){{}}</script>
   <style>
     .lockline{{color:var(--ink-faint);font-size:.9rem}}
@@ -141,14 +141,14 @@ PAGE = f'''<!DOCTYPE html>
   <main class="page" data-sec="book">
     <header class="hub-head">
       <h1>Library</h1>
-      <p class="lede">Every mock paper, set of topic notes, solution write-up and handout on the site, {total} entries in one list. Search by name or topic, or narrow the list by exam and type.</p>
+      <p class="lede">Every mock paper, set of topic notes, problem set and handout on the site, {total} entries in one list. Search by name or topic, or narrow the list by exam and type.</p>
       <ul class="jump">{jump}</ul>
     </header>
 
     <div class="lib-ctl" role="search">
       <input type="search" id="lib-q" placeholder="Search, for example: Set K, trigonometry, AMC, geometry" aria-label="Search the library">
       <div class="lib-seg" role="group" aria-label="Exam" data-key="exam"><button type="button" data-v="all" aria-pressed="true">All exams</button><button type="button" data-v="tmua" aria-pressed="false">TMUA</button><button type="button" data-v="esat" aria-pressed="false">ESAT</button><button type="button" data-v="olympiad" aria-pressed="false">Olympiad</button></div>
-      <div class="lib-seg" role="group" aria-label="Type" data-key="type"><button type="button" data-v="all" aria-pressed="true">All types</button><button type="button" data-v="mock" aria-pressed="false">Mock papers</button><button type="button" data-v="notes" aria-pressed="false">Notes and handouts</button><button type="button" data-v="solutions" aria-pressed="false">Solutions</button></div>
+      <div class="lib-seg" role="group" aria-label="Type" data-key="type"><button type="button" data-v="all" aria-pressed="true">All types</button><button type="button" data-v="mock" aria-pressed="false">Mock papers</button><button type="button" data-v="notes" aria-pressed="false">Notes and handouts</button><button type="button" data-v="problems" aria-pressed="false">Problem sets</button></div>
       <label class="lib-free"><input type="checkbox" id="lib-free"> Free only</label>
     </div>
     <p class="lib-count" id="lib-count" aria-live="polite"></p>
@@ -158,7 +158,7 @@ PAGE = f'''<!DOCTYPE html>
     <p style="margin-top:1.2rem">Have a code for a locked paper? <a href="unlock.html">Redeem a code</a>.</p>
   </main>
 
-<script src="site.js?v=20261118b"></script>
+<script src="site.js?v=20261223a"></script>
 <script src="locks.js?v=20261118b"></script>
 <script>
 /* Flip locked entries to "Unlocked" for accounts that have redeemed them. */
@@ -199,4 +199,4 @@ with open(os.path.join(ROOT, "library.html"), "w", encoding="utf-8") as f:
     f.write(PAGE)
 print(f"library.html: {total} entries "
       f"(TMUA {len(tm_mocks)} sets, {n_notes} notes; ESAT {len(es_mocks)}; "
-      f"olympiad {len(ol_mocks)} mocks, {len(ol_sols)} solutions, {len(ol_hu)} handouts)")
+      f"olympiad {len(ol_mocks)} mocks, {len(ol_orig)} original sets, {len(ol_hu)} handouts)")

@@ -7,7 +7,7 @@
   var GROUPS=[
     {label:'Pathways', sec:'path', items:[
       {href:'pathways.html', name:'Pathways course', note:'Five levels, from JMC to IMO selection'},
-      {href:'olympiad.html', name:'Olympiad library', note:'Mock papers, solutions, the HU Collection'},
+      {href:'olympiad.html', name:'Olympiad library', note:'Mock papers, original problems, the HU Collection'},
       {href:'sandbox.html', name:'Phantom Point', note:'Find the construction, then the proof'},
       {href:'book.html', name:'Beyond the Incenter', note:'Kevin\u2019s olympiad geometry book'}]},
     {label:'Calendar', sec:'cal', href:'calendar.html'},
