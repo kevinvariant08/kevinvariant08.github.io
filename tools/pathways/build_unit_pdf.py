@@ -60,7 +60,7 @@ def html_tex(h, figdir=None):
             elif tag == 'strong': out.append('}' if close else r'\textbf{')
             elif tag == 'em': out.append('}' if close else r'\emph{')
             elif tag == 'h3': out.append('}\n' if close else '\n\\subsection{')
-            elif tag == 'br': out.append('\\\\\n')
+            elif tag == 'br': out.append('\\\\[5pt]\n' if 'gap' in t else '\\\\\n')
             elif tag in ('ul', 'ol'):
                 env = 'itemize' if tag == 'ul' else 'enumerate'
                 out.append('\n\\end{%s}\n' % env if close else '\n\\begin{%s}\n' % env)
@@ -78,10 +78,24 @@ def html_tex(h, figdir=None):
                 src = re.search(r'src="([^"?]+)', t).group(1)
                 svg = os.path.join(ROOT, src); pdf = os.path.join(figdir, os.path.basename(src)[:-4] + '.pdf')
                 subprocess.run(['rsvg-convert', '-f', 'pdf', '-o', pdf, svg], check=True)
-                out.append('\\begin{center}\\includegraphics[width=0.55\\linewidth]{%s}\\end{center}\n' % pdf)
+                fw = re.search(r'data-pdfw="([0-9.]+)"', t)
+                out.append('\\begin{center}\\includegraphics[width=%s\\linewidth]{%s}\\end{center}\n' % (fw.group(1) if fw else '0.55', pdf))
+            elif tag == 'span' and cls == 'mohs' and not close:
+                dm = re.search(r'data-m="(\d+)"', t)
+                if dm: out.append(mohs_tex(dm.group(1)))
             # figure, span and anything else: drop the tag, keep the content
     tex = ''.join(out)
     return re.sub(r'\n{3,}', '\n\n', tex)
+
+
+def mohs_tex(m):
+    if m is None or m == '':
+        return ''
+    m = int(m); k = round(m / 5)
+    col = 'mohsg' if m <= 10 else 'mohsy' if m <= 20 else 'mohso' if m <= 30 else 'mohsr' if m <= 40 else 'mohsp'
+    cells = ''.join(r'\fill[%s] (%.2f,0) rectangle +(0.13,0.17);' % (col if i < k else 'white', i * 0.15) for i in range(10))
+    return (r'\quad\tikz[baseline=0.2ex]{\draw[kvgrey!60,line width=0.3pt] (-0.02,-0.02) rectangle (1.50,0.19);' + cells +
+            r'}\,{\scriptsize\sffamily\color{kvgrey}%dM}' % m)
 
 
 def stars(n):
@@ -93,12 +107,12 @@ PRE = r'''\documentclass[10.5pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{mathpazo}
 \usepackage[scaled=0.92]{helvet}
-\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{amsmath,amssymb,graphicx,xcolor,tikz}
 \usepackage[most]{tcolorbox}
 \usepackage{titlesec,fancyhdr,enumitem,lastpage,microtype}
 \usepackage[hidelinks]{hyperref}
 \definecolor{kvink}{HTML}{1B1E33}\definecolor{kvgreen}{HTML}{2A7A54}\definecolor{kvgrey}{HTML}{6B7084}
-\definecolor{kvstar}{HTML}{3F49B0}\definecolor{kvlink}{HTML}{2F3FA8}
+\definecolor{kvstar}{HTML}{3F49B0}\definecolor{mohsg}{HTML}{3F9C6A}\definecolor{mohsy}{HTML}{D6A92B}\definecolor{mohso}{HTML}{E07B2E}\definecolor{mohsr}{HTML}{C8423B}\definecolor{mohsp}{HTML}{7A3B9C}\definecolor{kvlink}{HTML}{2F3FA8}
 \definecolor{c7C82C8}{HTML}{7C82C8}\definecolor{cB4D0C3}{HTML}{B4D0C3}\definecolor{cB8BCE0}{HTML}{B8BCE0}\definecolor{cC9677F}{HTML}{C9677F}\definecolor{cDDDEE5}{HTML}{DDDEE5}\definecolor{cE8B7C4}{HTML}{E8B7C4}\definecolor{cF2F7F5}{HTML}{F2F7F5}\definecolor{cF7F7FC}{HTML}{F7F7FC}\definecolor{cF8F8F9}{HTML}{F8F8F9}\definecolor{cFCF6F8}{HTML}{FCF6F8}
 \linespread{1.05}\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
 \setlist{itemsep=0.25em,topsep=0.3em}
@@ -116,10 +130,10 @@ PRE = r'''\documentclass[10.5pt,a4paper]{article}
 \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\headrule}{{\color{kvink}\hrule height 0.5pt}}
 \fancyhead[L]{\small\sffamily{\color{kvgreen}\textbf{Kevinvariant}}\color{kvgrey}\ $\cdot$ Pathways}
 \fancyhead[R]{\small\sffamily\color{kvgrey}<<LEVEL>> $\cdot$ <<STRAND>>}
-\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}<<ID>> $\cdot$ \copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant08.github.io $\cdot$ CC BY-NC-ND 4.0}
+\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}<<ID>> $\cdot$ \copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant.com $\cdot$ CC BY-NC-ND 4.0}
 \fancyfoot[R]{\scriptsize\sffamily\color{kvgrey}\thepage\,/\,\pageref{LastPage}}
 \fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}
-\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}\copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant08.github.io $\cdot$ CC BY-NC-ND 4.0}
+\fancyfoot[L]{\scriptsize\sffamily\color{kvgrey}\copyright\ <<YEAR>> Kevin Hu $\cdot$ kevinvariant.com $\cdot$ CC BY-NC-ND 4.0}
 \fancyfoot[R]{\scriptsize\sffamily\color{kvgrey}\thepage\,/\,\pageref{LastPage}}}
 \begin{document}
 '''
@@ -149,16 +163,17 @@ def build(uid, out_dir=None):
          r'\begin{sumbox}\small %s\par\textbf{By the end you can} %s.\par\textbf{Prerequisites:} %s.\quad \textbf{Contests:} %s.\quad \textbf{Time:} about %d minutes.\end{sumbox}'
          % (text_tex(u['blurb']), html_tex(outc), text_tex(pre_names), text_tex(', '.join(u['contests'])), u['minutes']),
          r'\section{Lesson}', html_tex(u['lesson'], tmp),
+         (r'\subsection*{Revision card}\begin{sumbox}\small ' + html_tex(u['summary']).strip() + r'\end{sumbox}') if u.get('summary') else '',
          r'\section{Practice problems}',
-         r'The problems are roughly in order of difficulty, from %s to %s. Hints are in Section 4 and full solutions in Section 5.'
+         r'The problems below are arranged roughly in order of difficulty, from %s up to %s. If you get stuck, the hints are collected in Section 4, and full solutions are given in Section 5.'
          % (stars(min(p['stars'] for p in u['practice'])), stars(max(p['stars'] for p in u['practice'])))]
     for i, p in enumerate(u['practice'], 1):
-        t.append(r'\par\medskip{\sffamily\bfseries Problem %d}%s\quad %s' % (i, stars(p['stars']), html_tex(p['q']).strip()))
+        t.append(r'\par\medskip{\sffamily\bfseries Problem %d}%s%s\quad %s' % (i, stars(p['stars']), mohs_tex(p.get('mohs')), html_tex(p['q']).strip()))
     t += [r'\section{Contest ladder}',
-          r'Real past problems on the ideas of this unit, easiest first. Each source is a link to the official paper or the AoPS wiki; the note under it says where to start, not how to finish.',
+          r'These are real past problems that use the ideas of this unit, arranged from easiest to hardest. Each title links to the official paper or to the AoPS wiki, and the note underneath tells you where to begin without giving away the rest of the solution.',
           r'\begin{enumerate}[itemsep=0.6em]']
     for l in u['ladder']:
-        t.append(r'\item \href{%s}{\textbf{\color{kvlink}%s}}%s\\ {\small\itshape\color{kvgrey}%s}' % (l['url'].replace('%', r'\%').replace('#', r'\#'), text_tex(l['src']), stars(l['stars']), html_tex(l['note']).strip()))
+        t.append(r'\item \href{%s}{\textbf{\color{kvlink}%s}}%s\\ {\small\itshape\color{kvgrey}%s}' % (l['url'].replace('%', r'\%').replace('#', r'\#'), text_tex(l['src']), stars(l['stars']) + mohs_tex(l.get('mohs')), html_tex(l['note']).strip()))
     t += [r'\end{enumerate}', r'\section{Hints}', r'\begin{enumerate}[label=\textbf{\arabic*.}]']
     t += [r'\item ' + html_tex(p['hint']).strip() for p in u['practice']]
     t += [r'\end{enumerate}', r'\section{Solutions}']

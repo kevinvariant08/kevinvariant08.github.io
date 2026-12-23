@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="152.900" height="112.900" viewBox="0 0 152.900 112.900">
+<rect x="66.450" y="26.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<rect x="66.450" y="46.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<rect x="86.450" y="46.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<path d="M 6.450 26.450 L 146.450 26.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 6.450 46.450 L 146.450 46.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 6.450 66.450 L 146.450 66.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 6.450 86.450 L 146.450 86.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 26.450 6.450 L 26.450 106.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 46.450 6.450 L 46.450 106.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 66.450 6.450 L 66.450 106.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 86.450 6.450 L 86.450 106.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 106.450 6.450 L 106.450 106.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 126.450 6.450 L 126.450 106.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<rect x="6.450" y="6.450" width="140.0" height="100.0" fill="none" stroke="black" stroke-width="0.99628"/>
+<circle cx="16.450" cy="16.450" r="2.4" fill="black"/>
+<circle cx="56.450" cy="16.450" r="2.4" fill="black"/>
+<circle cx="96.450" cy="16.450" r="2.4" fill="black"/>
+<circle cx="136.450" cy="16.450" r="2.4" fill="black"/>
+<circle cx="16.450" cy="56.450" r="2.4" fill="black"/>
+<circle cx="56.450" cy="56.450" r="2.4" fill="black"/>
+<circle cx="96.450" cy="56.450" r="2.4" fill="black"/>
+<circle cx="136.450" cy="56.450" r="2.4" fill="black"/>
+<circle cx="16.450" cy="96.450" r="2.4" fill="black"/>
+<circle cx="56.450" cy="96.450" r="2.4" fill="black"/>
+<circle cx="96.450" cy="96.450" r="2.4" fill="black"/>
+<circle cx="136.450" cy="96.450" r="2.4" fill="black"/>
+<polygon points="66.450,26.450 86.450,26.450 86.450,46.450 106.450,46.450 106.450,66.450 66.450,66.450" fill="none" stroke="rgb(21.174622%, 25.097656%, 65.879822%)" stroke-width="1.29515" stroke-linejoin="round"/>
+</svg>

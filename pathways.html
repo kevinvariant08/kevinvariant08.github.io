@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=5">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="style.css?v=20261118a">
+  <link rel="stylesheet" href="style.css?v=20261217o">
   <script>try{if(localStorage.getItem('kv_mode')==='dark')document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>
 </head>
 <body data-theme-v2>
@@ -19,7 +19,7 @@
   <main class="page pw" data-sec="path">
     <header class="hub-head">
       <h1>Competition maths, in order</h1>
-      <p class="lede">Five levels, from the JMC and AMC 8 up to BMO2 and the USAMO: <span class="kv-nunits">58</span> units so far. Each unit is a lesson on one topic, six practice problems with hints and full solutions, and a list of real past contest problems on that topic in order of difficulty. Everything is free, and your progress is saved as you work.</p>
+      <p class="lede">Five levels, from the JMC and AMC 8 up to BMO2 and the USAMO, with <span class="kv-nunits">58</span> units so far. Pick your level, then work through its units one at a time. Everything is free, and your progress is saved as you go.</p>
     </header>
 
     <nav class="lv-steps" id="steps" aria-label="The five levels"></nav>
@@ -36,16 +36,17 @@
     <section aria-labelledby="how-h">
       <h2 id="how-h">How a unit works</h2>
       <ol class="pw-how">
-        <li><b>Lesson.</b> One topic, with the theorems stated and proved and three or four worked examples. The examples show the first attempts that fail as well as the one that works.</li>
-        <li><b>Practice.</b> Six problems rated from one to four stars, each with a hint and a full solution. You mark each one as &ldquo;got it&rdquo; or &ldquo;not yet&rdquo;. <a href="index.html#demo">Try one from Level 3 on the home page.</a></li>
-        <li><b>Contest ladder.</b> Eight to twelve real UKMT, BMO, AMC and AIME problems on the same topic, easiest first, each linked to the official paper or the AoPS wiki rather than copied here.</li>
+        <li><b>Lesson</b><span>One topic, with the results proved and worked examples that show the first attempts as well as the one that works.</span></li>
+        <li><b>Contest problems</b><span>Real olympiad problems on the topic, solved the way you would write them up.</span></li>
+        <li><b>Practice</b><span>Ten to thirteen problems rated by stars and on the MOHS scale, each with a hint and a full solution. <a href="index.html#demo">Try one</a>.</span></li>
+        <li><b>Contest ladder</b><span>Eight to twelve real past problems, easiest first, linked to the official paper or the AoPS wiki.</span></li>
       </ol>
       <p class="sub-intro">If you sign in, your progress syncs across your devices; otherwise it stays in this browser. <a href="calendar.html">See every competition date in the calendar.</a></p>
     </section>
   </main>
 
-  <script src="path.js?v=20261114a"></script>
-  <script src="pathways-data.js?v=20261112c"></script>
+  <script src="path.js?v=20261215a"></script>
+  <script src="pathways-data.js?v=20261218a"></script>
   <script>
   (function(){
     var D=window.KV_PATH, P=window.KV_PROGRESS;
@@ -58,13 +59,15 @@
       b.addEventListener('click',function(){ P.setLevel(p[1]); paintPick(); if(location.hash==='#level-'+p[1]) paint(); else location.hash='level-'+p[1]; });
       pick.appendChild(b); });
 
+    function timeTxt(m){ var k=Math.max(1,Math.round(m/90)); return k===1?'About '+Math.round(m/15)*15+' min':k+' sittings of about '+Math.round(m/k/15)*15+' min'; }
     function unitTile(u){
-      if(u.status!=='ready') return '<div class="pw-unit soon"><span class="pw-strand">'+esc(D.strands[u.strand])+'</span><b>'+esc(u.title)+'</b><span class="pw-st">Coming soon</span></div>';
-      var s=P.score(u.id,u.np,u.nl), st=s>=1?'Done: review unit':P.started(u.id)?'Continue ('+Math.round(s*100)+'% done)':'Start unit';
-      var name=(s>=1?'Review':P.started(u.id)?'Continue':'Start')+' unit '+u.id+': '+u.title+(P.started(u.id)&&s<1?', '+Math.round(s*100)+'% done':s>=1?', done':'');
-      return '<a class="pw-unit'+(s>=1?' done':'')+(u.extra?' extra':'')+'" href="unit.html?u='+u.id+'" aria-label="'+esc(name+(u.extra?' (extra, beyond the textbook)':''))+'"><span class="pw-strand">'+esc(D.strands[u.strand])+'</span>'+(u.extra?'<span class="pw-xtag">Extra</span>':'')+'<b>'+esc(u.title)+'</b><span class="pw-blurb">'+esc(u.blurb)+'</span>'
-        +'<span class="pw-meta"><span>About '+Math.round(u.minutes/15)*15+' min</span><span class="pw-st'+(s>=1?' ok':'')+'">'+st+'</span></span>'
-        +'<span class="pw-bar" aria-hidden="true"><i style="width:'+Math.round(s*100)+'%"></i></span></a>';
+      if(u.status!=='ready') return '<div class="pw-row soon"><span class="pw-rt"><b>'+esc(u.title)+'</b></span><span class="pw-rm"><span class="pw-st">Coming soon</span></span></div>';
+      var s=P.score(u.id,u.np,u.nl), pc=Math.round(s*100), st=s>=1?'Done':P.started(u.id)?pc+'% done':'Start';
+      var name=(s>=1?'Review':P.started(u.id)?'Continue':'Start')+' unit: '+u.title+(P.started(u.id)&&s<1?', '+pc+'% done':s>=1?', done':'');
+      return '<a class="pw-row'+(s>=1?' done':'')+'" href="unit.html?u='+u.id+'" aria-label="'+esc(name)+'">'
+        +'<span class="pw-rt"><b>'+esc(u.title)+'</b><span class="pw-rs">'+esc(u.blurb)+'</span></span>'
+        +'<span class="pw-rm"><span class="pw-time">'+timeTxt(u.minutes)+'</span><span class="pw-st'+(s>=1?' ok':'')+'">'+st+'</span></span>'
+        +'<span class="pw-bar" aria-hidden="true"><i style="width:'+pc+'%"></i></span></a>';
     }
     var ORDER=['NT','AL','CO','GE','ST'];
     function shown(){ var m=/^#level-([1-5])$/.exec(location.hash); return m?+m[1]:(P.level()||1); }
@@ -78,9 +81,9 @@
       var cur=shown(), mine=P.level(), L=D.levels[cur-1];
       steps(cur);
       var core=L.units.filter(function(u){ return !u.extra; }), extra=L.units.filter(function(u){ return u.extra; });
-      var cols=ORDER.filter(function(k){ return k!=='ST'; }).map(function(k){ var us=core.filter(function(u){ return u.strand===k; }).concat(extra.filter(function(u){ return u.strand===k; })); return us.length?'<div class="pw-scol"><h3 class="pw-shead">'+esc(D.strands[k])+'</h3>'+us.map(unitTile).join('')+'</div>':''; }).join('');
-      var st=core.filter(function(u){ return u.strand==='ST'; });
-      var groups='<div class="pw-strands">'+cols+'</div>'+(st.length?'<div class="pw-scol pw-strat"><h3 class="pw-shead">Strategy</h3><div class="pw-units">'+st.map(unitTile).join('')+'</div></div>':'');
+      var secs=ORDER.map(function(k){ var us=core.filter(function(u){ return u.strand===k; }); return us.length?'<section class="pw-sec"><h3 class="pw-shead">'+esc(D.strands[k])+' <span>'+us.length+(us.length===1?' unit':' units')+'</span></h3><div class="pw-rows">'+us.map(unitTile).join('')+'</div></section>':''; }).join('');
+      var ex=extra.length?'<details class="pw-extra"><summary><b>Going further</b><span>'+extra.length+' optional '+(extra.length===1?'unit':'units')+' for when the core units feel comfortable</span></summary><div class="pw-rows">'+ORDER.map(function(k){ return extra.filter(function(u){ return u.strand===k; }).map(unitTile).join(''); }).join('')+'</div></details>':'';
+      var groups='<p class="pw-corehead"><b>'+core.length+' core units</b> in '+['','one topic','two topics','three topics','four topics','five topics'][ORDER.filter(function(k){ return core.some(function(u){ return u.strand===k; }); }).length]+(extra.length?', plus '+extra.length+' optional':'')+'. Each topic stands on its own, so start with whichever you need most.</p>'+secs+ex;
       var prev=D.levels[cur-2], next=D.levels[cur];
       document.getElementById('levels').innerHTML='<section class="pw-level" data-lv="'+L.n+'" id="level-'+L.n+'" aria-labelledby="lh-'+L.n+'">'
         +'<div class="pw-lhead"><span class="lv-num big">'+L.n+'</span><div><h2 id="lh-'+L.n+'">Level '+L.n+': '+esc(L.name)+(mine===L.n?' <span class="chip">Your level</span>':'')+'</h2>'
@@ -95,6 +98,6 @@
     window.addEventListener('kv-path',function(){ paint(); });
   })();
   </script>
-  <script src="site.js?v=20261130a" defer></script>
+  <script src="site.js?v=20261223a" defer></script>
 </body>
 </html>

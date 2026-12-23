@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="249.6" height="256.4" viewBox="0 0 249.6 256.4">
+<path d="M22.80 128.20 L226.80 128.20 L226.80 26.20 L22.80 26.20 Z" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.80 26.20 L50.13 128.20" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226.80 26.20 L50.13 128.20" fill="none" stroke="black" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50.13 128.20 L226.80 26.20 L226.80 230.20 Z" fill="none" stroke="rgb(0,0,140)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226.80 26.20 L226.80 230.20" fill="none" stroke="rgb(140,140,140)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<circle cx="22.80" cy="128.20" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="226.80" cy="128.20" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="226.80" cy="26.20" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="22.80" cy="26.20" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="50.13" cy="128.20" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<circle cx="226.80" cy="230.20" r="1.6" fill="#e5e5e5" stroke="black" stroke-width="0.4"/>
+<text x="13.80" y="142.20" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">A</text>
+<text x="236.80" y="138.20" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">B</text>
+<text x="235.80" y="22.20" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">C</text>
+<text x="13.80" y="22.20" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">D</text>
+<text x="48.13" y="145.20" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">M</text>
+<text x="236.80" y="242.20" text-anchor="middle" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" font-style="italic" font-size="11">C'</text>
+</svg>

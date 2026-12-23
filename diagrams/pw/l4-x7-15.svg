@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="92.900" height="92.900" viewBox="0 0 92.900 92.900">
+<rect x="6.450" y="66.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<rect x="46.450" y="46.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<rect x="66.450" y="6.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<rect x="26.450" y="26.450" width="20.0" height="20.0" fill="rgb(87.388611%, 88.015747%, 94.538879%)"/>
+<path d="M 6.450 26.450 L 86.450 26.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 6.450 46.450 L 86.450 46.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 6.450 66.450 L 86.450 66.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 26.450 6.450 L 26.450 86.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 46.450 6.450 L 46.450 86.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<path d="M 66.450 6.450 L 66.450 86.450" stroke="rgb(64.99939%, 64.99939%, 64.99939%)" stroke-width="0.29887" fill="none"/>
+<rect x="6.450" y="6.450" width="80.0" height="80.0" fill="none" stroke="black" stroke-width="0.99628"/>
+<text x="16.450" y="80.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">1</text>
+<text x="56.450" y="60.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">1</text>
+<text x="76.450" y="20.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">1</text>
+<text x="36.450" y="40.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">1</text>
+<text x="16.450" y="60.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">2</text>
+<text x="56.450" y="80.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">2</text>
+<text x="76.450" y="40.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">2</text>
+<text x="36.450" y="20.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">2</text>
+<text x="16.450" y="40.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">3</text>
+<text x="36.450" y="80.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">3</text>
+<text x="76.450" y="60.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">3</text>
+<text x="56.450" y="20.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">3</text>
+<text x="16.450" y="20.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">4</text>
+<text x="36.450" y="60.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">4</text>
+<text x="76.450" y="80.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">4</text>
+<text x="56.450" y="40.250" font-family="serif" font-size="11" text-anchor="middle" fill="black">4</text>
+<polygon points="16.450,76.450 56.450,56.450 76.450,16.450 36.450,36.450" fill="none" stroke="rgb(21.174622%, 25.097656%, 65.879822%)" stroke-width="1.29515" stroke-linejoin="round"/>
+</svg>

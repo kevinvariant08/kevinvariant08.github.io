@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=5">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="style.css?v=20261118a">
+  <link rel="stylesheet" href="style.css?v=20261217o">
   <script>try{if(localStorage.getItem('kv_mode')==='dark')document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>
   <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
@@ -129,7 +129,7 @@
     .cbt-filt{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
     .cbt-filt button[aria-pressed="true"]{background:#1d4e89;color:#fff;border-color:#1d4e89}
     @media (max-width:560px){.cbt-main{padding:18px 14px 30px}.cbt-btn{min-width:0;padding:7px 11px}.cbt-top .meta{gap:12px}}
-  </style>
+  .hu .breaknote{margin-top:1rem;padding:.6rem .8rem;border:1px dashed var(--rule);font-size:.93rem}.hu .breaknote button{margin-left:.5rem}</style>
 </head>
 <body data-theme-v2>
   <nav id="sitenav"><div class="nav-links"><a href="index.html">Home</a> <a href="drill.html">Drill</a> <a href="arena.html">Arena</a> <a href="bank.html">Question bank</a></div></nav>
@@ -307,7 +307,7 @@ function resumePaper(){
 document.getElementById('pause').addEventListener('click',pausePaper);
 document.getElementById('resume').addEventListener('click',resumePaper);
 function stopTiming(){ if(S&&!S.paused&&S.shownAt!=null){ var id=S.ids[S.i]; S.secs[id]=(S.secs[id]||0)+(Date.now()-S.shownAt)/1000; S.shownAt=null; } }
-function show(i){
+function show(i){ var bn=document.querySelector("#stage .breaknote"); if(bn) bn.remove();
   if(S.mode==='paper'){ cbtShow(i); return; }
   stopTiming(); S.i=i; S.shownAt=Date.now();
   var q=byId(S.ids[i]);
@@ -355,7 +355,12 @@ async function explain(q,chosen,btn){
     var out=document.getElementById('aiout'); out.innerHTML='<div class="ai">'+esc(txt)+'</div>'; typeset(out); btn.classList.add('hidden');
   }catch(e){ btn.textContent='Unavailable: '+e.message; }
 }
-function checkNow(conf){ var q=byId(S.ids[S.i]); if(!S.ans[q.id]||S.checked[q.id]) return; stopTiming(); S.checked[q.id]=true; S.conf=S.conf||{}; if(typeof conf==='number') S.conf[q.id]=conf; logAnswer(q,S.ans[q.id],S.secs[q.id]||0,S.mode,conf); S.shownAt=Date.now(); show(S.i); }
+function drillTired(){ if(!S||S.mode==='paper'||S.breakShown) return; var h=S.ids.filter(function(id){return S.checked[id];}).map(function(id){return {ok:S.ans[id]===byId(id).ans,secs:S.secs[id]||0};}), n=h.length; if(n<10||S.i>=S.ids.length-1) return;
+  var last=h.slice(-5), early=h.slice(0,n-5), acc=function(a){return a.filter(function(x){return x.ok;}).length/a.length;}, pace=function(a){return a.reduce(function(s,x){return s+x.secs;},0)/a.length;};
+  var slump=acc(last)<=acc(early)-0.25&&pace(last)<0.7*pace(early); if(!slump&&n<15) return; S.breakShown=true;
+  var d=document.createElement('div'); d.className='breaknote'; d.innerHTML=(slump?'Your last five answers were quicker and less accurate than the ones before.':'That is '+n+' questions in this sitting.')+' This is usually tiredness rather than difficulty, and a ten-minute break helps the next few stick. <button class="btn2 quiet" type="button">Stop here for now</button>';
+  d.querySelector('button').addEventListener('click',finishDrill); var st=document.getElementById('stage'); st.appendChild(d); }
+function checkNow(conf){ var q=byId(S.ids[S.i]); if(!S.ans[q.id]||S.checked[q.id]) return; stopTiming(); S.checked[q.id]=true; S.conf=S.conf||{}; if(typeof conf==='number') S.conf[q.id]=conf; logAnswer(q,S.ans[q.id],S.secs[q.id]||0,S.mode,conf); S.shownAt=Date.now(); show(S.i); drillTired(); }
 document.getElementById('check').addEventListener('click',function(){ checkNow(null); });
 /* keys 1, 2 and 3 give Guess, Unsure and Sure */
 document.addEventListener('keydown',function(e){ if(!S||S.mode==='paper'||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -519,7 +524,7 @@ function finishDrill(){
   var n=S.ids.length, c=S.ids.filter(function(id){return S.checked[id]&&S.ans[id]===byId(id).ans;}).length, tot=S.ids.reduce(function(a,id){return a+(S.secs[id]||0);},0);
   var R=document.getElementById('review'); R.classList.remove('hidden'); document.getElementById('stage').classList.add('hidden');
   var trapMsg=(S.mode==='trap'&&TRAP)?'<p>'+trapResult(TRAP,c,n)+'</p>':'';
-  R.innerHTML='<h2>Drill finished</h2><div class="score"><div><div class="big">'+c+'<span style="font-size:1.2rem;color:var(--faint)">/'+n+'</span></div><div class="lab">correct</div></div><div><div class="big">'+fmt(tot)+'</div><div class="lab">total time</div></div></div>'+trapMsg+'<p class="tally">Your technique accuracies on the <a href="progress.html">Progress</a> page have been updated.</p><div class="row"><button class="btn2" id="back2">Back to the Drill menu</button></div>';
+  R.innerHTML='<h2>Drill finished</h2><div class="score"><div><div class="big">'+c+'<span style="font-size:1.2rem;color:var(--faint)">/'+n+'</span></div><div class="lab">correct</div></div><div><div class="big">'+fmt(tot)+'</div><div class="lab">total time</div></div></div>'+trapMsg+'<p class="tally">Your technique accuracies on the <a href="progress.html">Progress</a> page have been updated. Anything you got wrong is now in your <a href="review.html">review queue</a>.</p><p class="tally">Also free on Kevinvariant: <a href="pathways.html">olympiad Pathways units</a>, <a href="interviews.html">mock Oxbridge interviews</a> and <a href="marker.html">proof marking</a>.</p><div class="row"><button class="btn2" id="back2">Back to the Drill menu</button></div>';
   document.getElementById('back2').addEventListener('click',function(){ R.classList.add('hidden'); document.getElementById('hub').classList.remove('hidden'); renderHub(); });
   S=null; window.scrollTo({top:0});
 }
@@ -564,7 +569,7 @@ function trapResult(T,c,n){ var H=window.HU_REWARDS, need=n>=5?n-1:n;
     start('trap',ids.slice(0,5)); }
   go(); })();
 </script>
-<script src="site.js?v=20261130a"></script>
+<script src="site.js?v=20261223a"></script>
 <script src="locks.js?v=20261118b"></script>
 </body>
 </html>

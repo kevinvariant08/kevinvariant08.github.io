@@ -19,7 +19,7 @@ ROOT = os.path.dirname(HERE)
 KNOT = ImageReader(os.path.join(HERE, 'watermark', 'knot_wm.png'))
 TILE = ImageReader(os.path.join(HERE, 'watermark', 'tile_small.png'))
 LABEL = 'Kevinvariant'
-SITE = 'kevinvariant08.github.io'
+SITE = 'kevinvariant.com'
 _cache = {}
 
 def overlay(w, h):

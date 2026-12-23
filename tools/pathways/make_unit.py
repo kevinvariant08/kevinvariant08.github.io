@@ -29,6 +29,8 @@ def main():
                prereqs=U['prereqs'], outcomes=U['outcomes'], contests=U['contests'], lesson=U['lesson'],
                practice=[dict(stars=p['stars'], q=p['q'], hint=p['hint'], ans=p.get('ans'), sol=p['sol']) for p in U['practice']],
                ladder=U['ladder'], pdf='units/%s.pdf?v=%s' % (uid, ver))
+    for k in ('lessons', 'summary'):  # optional: lesson split into steps with checkpoints, and the revision card
+        if U.get(k): out[k] = U[k]
     json.dump(out, open(os.path.join(ROOT, 'units', uid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     L = next(l for l in D['levels'] if l['n'] == U['level'])
     entry = dict(id=uid, strand=U['strand'], title=U['title'], blurb=U['blurb'], minutes=U['minutes'], status='ready',
