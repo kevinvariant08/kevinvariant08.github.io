@@ -1,0 +1,434 @@
+[
+ {
+  "id": "A2-1",
+  "paper": "A2",
+  "n": 1,
+  "q": "<p>Consider the statement <div class=\"c\">For every real number $x$, there exists a real number $y$ such that if $x&lt;y$ then $x^2&lt;y^2$.</div></p><p>Which of the following is the negation of this statement?</p>",
+  "opts": [
+   "There exists a real number $x$ such that for every real number $y$, if $x&lt;y$ then $x^2\\ge y^2$.",
+   "For every real number $x$, there exists a real number $y$ such that $x&lt;y$ and $x^2\\ge y^2$.",
+   "There exists a real number $x$ such that for every real number $y$, $x&lt;y$ and $x^2\\ge y^2$.",
+   "There exist real numbers $x$ and $y$ such that $x&lt;y$ and $x^2\\ge y^2$.",
+   "There exists a real number $x$ such that for every real number $y$, $x\\ge y$ or $x^2\\ge y^2$.",
+   "For every real number $x$, there exists a real number $y$ such that $x\\ge y$ or $x^2\\ge y^2$."
+  ],
+  "ans": "C",
+  "sol": "<p>The statement has the shape &ldquo;for every $x$ there exists $y$ such that (if $A$ then $B$)&rdquo;. Negating it swaps each quantifier and negates the inside: &ldquo;there exists $x$ such that for every $y$, not (if $A$ then $B$)&rdquo;. An implication fails exactly when its hypothesis holds and its conclusion fails, so &ldquo;not (if $A$ then $B$)&rdquo; is &ldquo;$A$ and not $B$&rdquo;. The negation is therefore: there exists $x$ such that for every $y$, $x&lt;y$ and $x^2\\ge y^2$. As a sanity check, the original statement is true (given $x$, take $y=x-1$, so the hypothesis $x&lt;y$ fails and the implication holds), and the negation is visibly false, since no $x$ satisfies $x&lt;y$ for every $y$. Option A keeps the implication, B keeps the wrong quantifier order, D has two existentials, and E, F negate a different statement.</p>",
+  "tags": [
+   "log"
+  ],
+  "rating": 5.6
+ },
+ {
+  "id": "A2-2",
+  "paper": "A2",
+  "n": 2,
+  "q": "<p>Consider the following statement about real numbers $x$ and $y$.<div class=\"c\">If $x+y$ and $xy$ are both integers, then $x$ and $y$ are both integers.</div></p><p>Which of the following are counterexamples to this statement? <ol class=\"stmts\" type=\"I\"><li>$x=\\sqrt2$ and $y=-\\sqrt2$</li><li>$x=\\frac12$ and $y=\\frac12$</li><li>$x=\\frac32$ and $y=\\frac12$</li><li>$x=2+\\sqrt3$ and $y=2-\\sqrt3$</li></ol></p>",
+  "opts": [
+   "none of them",
+   "I only",
+   "IV only",
+   "I and IV only",
+   "I, III and IV only",
+   "II and III only",
+   "I, II and IV only",
+   "I, II, III and IV"
+  ],
+  "ans": "D",
+  "sol": "<p>A counterexample must satisfy the hypothesis and fail the conclusion. In I, $x+y=0$ and $xy=-2$ are integers while neither $x$ nor $y$ is: a counterexample. In II the product is $\\frac14$, and in III it is $\\frac34$, so in both the hypothesis fails and nothing is tested. In IV, $x+y=4$ and $xy=4-3=1$, both integers, while $x$ and $y$ are irrational: a counterexample.</p>",
+  "tags": [
+   "log",
+   "prf"
+  ],
+  "rating": 4.6
+ },
+ {
+  "id": "A2-3",
+  "paper": "A2",
+  "n": 3,
+  "q": "<p>A door is fitted with three switches, coloured red, blue and green, each of which is either on or off. Whether the door is locked or unlocked depends only on the positions of the three switches. It is known that:<div class=\"c\">If the green switch is on, or the red switch is on and the blue switch is off, then the door is unlocked.</div></p><p>Which one of the following statements must be true?</p>",
+  "opts": [
+   "If the door is unlocked, then the green switch is on, or the red switch is on and the blue switch is off.",
+   "If the door is locked, then the green switch is off, the red switch is off and the blue switch is on.",
+   "If the door is locked, then the green switch is off and the red switch is off.",
+   "If the green switch is off and the blue switch is on, then the door is locked.",
+   "If the door is locked, then the green switch is off, and either the red switch is off or the blue switch is on.",
+   "If the door is unlocked and the green switch is off, then the red switch is on and the blue switch is off."
+  ],
+  "ans": "E",
+  "sol": "<p>Write $R$, $B$, $G$ for &ldquo;the red, blue, green switch is on&rdquo; and $U$ for &ldquo;the door is unlocked&rdquo;. The given fact is $\\bigl(G\\text{ or }(R\\text{ and not }B)\\bigr)\\Rightarrow U$. The only thing that must follow is its contrapositive, not $U\\Rightarrow\\text{not}\\bigl(G\\text{ or }(R\\text{ and not }B)\\bigr)$, and by De Morgan the right-hand side is $(\\text{not }G)$ and $\\bigl((\\text{not }R)\\text{ or }B\\bigr)$. That is option E. Option A is the converse. Options B and C draw conclusions stronger than the contrapositive allows: with the red and blue switches both on and the green off, the hypothesis is false and the door may be locked, which contradicts C. Options D and F are converse-type statements and need not hold.</p>",
+  "tags": [
+   "log"
+  ],
+  "rating": 5.2
+ },
+ {
+  "id": "A2-4",
+  "paper": "A2",
+  "n": 4,
+  "q": "<p>Let $S$ be the statement \\[x>2\\text{ only if }x^2>4,\\]</p><p>where $x$ is a real number. Which of the following statements are logically equivalent to $S$? <ol class=\"stmts\" type=\"I\"><li>$x^2>4$ is a necessary condition for $x>2$.</li><li>$x>2$ is a necessary condition for $x^2>4$.</li><li>$x^2\\le4$ unless $x>2$.</li><li>$x\\le2$ unless $x^2>4$.</li></ol></p>",
+  "opts": [
+   "I only",
+   "I and IV only",
+   "IV only",
+   "I and II only",
+   "II and III only",
+   "I, III and IV only",
+   "III and IV only",
+   "I, II, III and IV"
+  ],
+  "ans": "B",
+  "sol": "<p>&ldquo;$A$ only if $B$&rdquo; means $A\\Rightarrow B$, so $S$ is $x>2\\Rightarrow x^2>4$. Statement I says $x^2>4$ is necessary for $x>2$, which is the same implication. Statement II reverses it, and is false ($x=-3$). With the stated reading of &ldquo;unless&rdquo;, III is &ldquo;if $x\\le2$ then $x^2\\le4$&rdquo;, the inverse of $S$, and false ($x=-3$ again). Statement IV is &ldquo;if $x^2\\le4$ then $x\\le2$&rdquo;, the contrapositive of $S$, and equivalent to it.</p>",
+  "tags": [
+   "ns",
+   "log"
+  ],
+  "rating": 5.3
+ },
+ {
+  "id": "A2-5",
+  "paper": "A2",
+  "n": 5,
+  "q": "<p>Let $b$ and $c$ be real numbers, and let $P$ be the statement <div class=\"c\">the equation $x^2+bx+c=0$ has two distinct positive real roots.</div></p><p>Which one of the following is a sufficient but not necessary condition for $P$?</p>",
+  "opts": [
+   "$b&lt;0$ and $c>0$",
+   "$b^2>4c$ and $c>0$",
+   "$b&lt;0$ and $b^2>4c$",
+   "$c\\ge0$ and $b+2\\sqrt c&lt;0$",
+   "$b&lt;0$, $c>0$ and $b^2>4c$",
+   "$b\\le-4$ and $0&lt;c\\le3$"
+  ],
+  "ans": "F",
+  "sol": "<p>The equation has two distinct positive real roots exactly when the discriminant is positive, the sum of the roots $-b$ is positive and the product $c$ is positive: that is, $b&lt;0$, $c>0$ and $b^2>4c$. Option E is this condition, so it is necessary and sufficient. Options A, B and C each drop one of the three requirements, so each is necessary but not sufficient (for A take $b=-1$, $c=1$; for B take $b=5$, $c=1$; for C take $b=-1$, $c=-1$). Option D looks equivalent but is not: with $c=0$ and $b=-1$ it holds, yet the roots are $0$ and $1$, so it is necessary but not sufficient. Option F forces $b&lt;0$, $c>0$ and $b^2\\ge16>12\\ge4c$, so it is sufficient, and $b=-5$, $c=6$ (roots $2$ and $3$) shows it is not necessary.</p>",
+  "tags": [
+   "ns",
+   "quad"
+  ],
+  "rating": 6.4
+ },
+ {
+  "id": "A2-6",
+  "paper": "A2",
+  "n": 6,
+  "q": "<p>In a group of $40$ students, $30$ study French, $32$ study German and $34$ study Spanish. What is the smallest possible number of students who study all three languages?</p>",
+  "opts": [
+   "$6$",
+   "$10$",
+   "$12$",
+   "$14$",
+   "$16$",
+   "$18$",
+   "$20$"
+  ],
+  "ans": "E",
+  "sol": "<p>Count the students who miss each language: $10$ do not study French, $8$ do not study German and $6$ do not study Spanish. A student who fails to study all three belongs to at least one of these groups, so at most $10+8+6=24$ students miss a language, and at least $40-24=16$ study all three. The bound is attained when the three groups are disjoint.</p>",
+  "tags": [
+   "cnt",
+   "ext"
+  ],
+  "rating": 4.8
+ },
+ {
+  "id": "A2-7",
+  "paper": "A2",
+  "n": 7,
+  "q": "<p>Let $a$, $b$ and $c$ be positive real numbers, and consider the statements \\[\\begin{gathered}P:\\text{ there is a triangle whose side lengths are }a,b\\text{ and }c;\\\\ Q:\\ a^2+b^2+c^2&lt;2(ab+bc+ca).\\end{gathered}\\]</p><p>Which of the following best describes the relationship between $P$ and $Q$?</p>",
+  "opts": [
+   "$P$ is necessary and sufficient for $Q$.",
+   "$P$ is necessary but not sufficient for $Q$.",
+   "$P$ is sufficient but not necessary for $Q$.",
+   "$P$ is neither necessary nor sufficient for $Q$."
+  ],
+  "ans": "C",
+  "sol": "<p>If $a$, $b$, $c$ are the sides of a triangle then $a&lt;b+c$, so $a^2&lt;ab+ac$, and similarly $b^2&lt;ab+bc$ and $c^2&lt;ac+bc$. Adding gives $Q$, so $P$ is sufficient for $Q$. It is not necessary: $a=b=1$, $c=3$ gives $1+1+9=11&lt;14=2(1+3+3)$, but $1+1&lt;3$ so no triangle exists.</p>",
+  "tags": [
+   "ns",
+   "ineq"
+  ],
+  "rating": 6.4
+ },
+ {
+  "id": "A2-8",
+  "paper": "A2",
+  "n": 8,
+  "q": "<p>The function $f$ is defined for all real $x$ by \\[f(x)=|x-1|+|x+1|-2|x|.\\]</p><p>Which of the following statements are true? <ol class=\"stmts\" type=\"I\"><li>$f(-x)=f(x)$ for all real $x$.</li><li>The equation $f(x)=1$ has exactly two real solutions.</li><li>The equation $f(x)=0$ has exactly two real solutions.</li><li>$f(x)\\le2$ for all real $x$, with equality for exactly one value of $x$.</li></ol></p>",
+  "opts": [
+   "I only",
+   "I and II only",
+   "I and IV only",
+   "II and III only",
+   "I, III and IV only",
+   "II, III and IV only",
+   "I, II, III and IV",
+   "I, II and IV only"
+  ],
+  "ans": "H",
+  "sol": "<p>For $x\\ge1$ all three moduli open positively and $f(x)=0$; the same holds for $x\\le-1$. For $0\\le x\\le1$, $f(x)=(1-x)+(x+1)-2x=2-2x$, and by symmetry $f(x)=2+2x$ on $-1\\le x\\le0$. So the graph is a tent of height $2$ on $[-1,1]$ and zero outside. Statement I holds since $f(-x)$ is the same expression with the first two terms swapped. Statement II: $2-2|x|=1$ gives $x=\\pm\\frac12$ only. Statement III fails, since $f(x)=0$ for every $x$ with $|x|\\ge1$. Statement IV holds, with equality only at $x=0$.</p>",
+  "tags": [
+   "trans",
+   "root"
+  ],
+  "rating": 5.3
+ },
+ {
+  "id": "A2-9",
+  "paper": "A2",
+  "n": 9,
+  "q": "<p>How many of the following six statements about real numbers are true?<br> (i) For every real $x$ there exists a real $y$ such that $x^2+y^2=1$.<br> (ii) There exists a real $y$ such that for every real $x$, $xy=x$.<br> (iii) For every real $x$ there exists a real $y$ such that $x+y^3=0$.<br> (iv) There exists a real $x$ such that for every real $y$, $x\\le y^2$.<br> (v) For every real $y$ there exists a real $x$ such that $x^2&lt;y$.<br> (vi) There exists a real $x$ such that for every real $y$, $x^2&lt;y^2+1$.</p>",
+  "opts": [
+   "$1$",
+   "$2$",
+   "$3$",
+   "$4$",
+   "$5$",
+   "$6$"
+  ],
+  "ans": "D",
+  "sol": "<p>(i) is false: for $x=2$ we would need $y^2=-3$. (ii) is true with $y=1$. (iii) is true with $y=-x^{1/3}$. (iv) is true with $x=0$, since $0\\le y^2$ for all $y$. (v) is false: for $y=0$ there is no $x$ with $x^2&lt;0$. (vi) is true with $x=0$. Four statements are true.</p>",
+  "tags": [
+   "log"
+  ],
+  "rating": 5.4
+ },
+ {
+  "id": "A2-10",
+  "paper": "A2",
+  "n": 10,
+  "q": "<p>The following three facts are known about the students of a school.<div class=\"c\">Every member of the chess club is in Year 12 or in Year 13.<br> No Year 12 student studies Art.<br> Some members of the chess club study Art.</div></p><p>Which of the following statements can be deduced from these facts? <ol class=\"stmts\" type=\"I\"><li>Some Year 13 students study Art.</li><li>No Year 12 student is a member of the chess club.</li><li>Some members of the chess club are in Year 13.</li><li>Every member of the chess club who studies Art is in Year 13.</li></ol></p>",
+  "opts": [
+   "I only",
+   "I, III and IV only",
+   "I and III only",
+   "III and IV only",
+   "I, II and III only",
+   "II, III and IV only",
+   "I, II, III and IV",
+   "none of them"
+  ],
+  "ans": "B",
+  "sol": "<p>By the third fact there is a chess club member who studies Art. By the second fact this student is not in Year 12, so by the first fact they are in Year 13. This gives I and III at once, and the same argument applied to an arbitrary Art-studying member gives IV. Statement II does not follow: the facts say nothing against a Year 12 student who does not study Art being in the club.</p>",
+  "tags": [
+   "log"
+  ],
+  "rating": 4.6
+ },
+ {
+  "id": "A2-11",
+  "paper": "A2",
+  "n": 11,
+  "q": "<p>The real numbers $a$, $b$ and $c$ satisfy $a>b>c>0$. Which of the following statements are necessarily true? <ol class=\"stmts\" type=\"I\"><li>$a^2-b^2>b^2-c^2$</li><li>$\\dfrac ab+\\dfrac bc>2$</li><li>$(a-b)(b-c)\\le\\left(\\dfrac{a-c}{2}\\right)^2$</li><li>$\\sqrt a-\\sqrt b>\\sqrt b-\\sqrt c$</li></ol></p>",
+  "opts": [
+   "none of them",
+   "II and III only",
+   "II only",
+   "III only",
+   "I and III only",
+   "I, II and III only",
+   "II, III and IV only",
+   "I, II, III and IV"
+  ],
+  "ans": "B",
+  "sol": "<p>Statement II holds because $a/b>1$ and $b/c>1$. Statement III is AM-GM applied to the positive numbers $a-b$ and $b-c$, whose sum is $a-c$. Statement I fails for $a=4$, $b=3$, $c=1$, where the two sides are $7$ and $8$. Statement IV fails for $a=1.21$, $b=1$, $c=0.01$, where the two sides are $0.1$ and $0.9$.</p>",
+  "tags": [
+   "ineq"
+  ],
+  "rating": 5.5
+ },
+ {
+  "id": "A2-12",
+  "paper": "A2",
+  "n": 12,
+  "q": "<p>The polynomial $f$ satisfies $\\displaystyle\\int_0^1f(x)\\,dx=0$. Which of the following statements must be true? <ol class=\"stmts\" type=\"I\"><li>$f(c)=0$ for some $c$ with $0\\le c\\le1$.</li><li>$\\displaystyle\\int_0^1\\bigl(f(x)\\bigr)^2\\,dx=0$.</li><li>$\\displaystyle\\int_0^1x\\,f(x)\\,dx=0$.</li><li>$\\displaystyle\\int_0^1f(1-x)\\,dx=0$.</li></ol></p>",
+  "opts": [
+   "I and IV only",
+   "I only",
+   "IV only",
+   "I and II only",
+   "I, III and IV only",
+   "II and III only",
+   "I, II, III and IV",
+   "none of them"
+  ],
+  "ans": "A",
+  "sol": "<p>If $f$ had no zero on $[0,1]$ then, being a polynomial, it would keep one sign throughout the interval and its integral could not be zero, so I holds. Statement IV holds by the substitution $u=1-x$, which maps $[0,1]$ onto itself and reverses orientation. Statements II and III both fail for $f(x)=2x-1$, which integrates to zero on $[0,1]$ while $\\int_0^1(2x-1)^2\\,dx=\\frac13$ and $\\int_0^1x(2x-1)\\,dx=\\frac16$.</p>",
+  "tags": [
+   "fint"
+  ],
+  "rating": 5.4
+ },
+ {
+  "id": "A2-13",
+  "paper": "A2",
+  "n": 13,
+  "q": "<p>Let $n$ be a positive integer, and consider the statements \\[P:\\ n^2+1\\text{ is divisible by }5;\\quad Q:\\ n^4-1\\text{ is divisible by }5;\\quad R:\\ n^2-1\\text{ is divisible by }5.\\]</p><p>Which one of the following is correct?</p>",
+  "opts": [
+   "$Q$ holds if and only if at least one of $P$ and $R$ holds.",
+   "$P$ is a necessary condition for $Q$.",
+   "$R$ is a necessary condition for $Q$.",
+   "$Q$ is a sufficient condition for $P$.",
+   "$Q$ is a necessary condition for $P$, and $R$ is a necessary condition for $Q$.",
+   "Neither $P$ nor $R$ is a sufficient condition for $Q$."
+  ],
+  "ans": "A",
+  "sol": "<p>Since $n^4-1=(n^2-1)(n^2+1)$ and $5$ is prime, $5$ divides $n^4-1$ exactly when it divides one of the factors, so $Q$ holds if and only if $P$ or $R$ holds: option A is correct. To see that the others fail, note that squares leave remainder $0$, $1$ or $4$ on division by $5$, so $P$ means $n\\equiv\\pm2$, $R$ means $n\\equiv\\pm1$ and $Q$ means $n\\not\\equiv0$. Then $n=1$ satisfies $Q$ but not $P$ (against B and D), $n=2$ satisfies $Q$ but not $R$ (against C and the second half of E), and $P$ alone is sufficient for $Q$ (against F).</p>",
+  "tags": [
+   "ns",
+   "mod"
+  ],
+  "rating": 5.6
+ },
+ {
+  "id": "A2-14",
+  "paper": "A2",
+  "n": 14,
+  "q": "<p>A student attempts to prove the following statement.<div class=\"c\"><em>If a sequence of real numbers $u_1,u_2,u_3,\\dots$ satisfies $u_{n+1}>u_n$ for every positive integer $n$, then for every real number $M$ there is a term of the sequence that is greater than $M$.</em></div></p><p>The attempted proof is given line by line.</p><p>(1) Suppose that $u_{n+1}>u_n$ for every positive integer $n$.<br> (2) For each $n$, let $d_n=u_{n+1}-u_n$, so that $d_n>0$.<br> (3) Let $d$ be the smallest of the numbers $d_1,d_2,d_3,\\dots$; then $d>0$.<br> (4) Then $u_n=u_1+d_1+d_2+\\cdots+d_{n-1}\\ge u_1+(n-1)d$ for every $n\\ge2$.<br> (5) Given any real number $M$, choose an integer $n$ with $n>1+\\dfrac{M-u_1}{d}$; then $u_1+(n-1)d>M$.<br> (6) Hence, for this $n$, $u_n>M$.<br> (7) Since $M$ was arbitrary, the terms of the sequence exceed any given real number.</p><p>Which one of the following is correct?</p>",
+  "opts": [
+   "The first mistake is in line (2), and the statement is false.",
+   "The first mistake is in line (3), and the statement is true.",
+   "The first mistake is in line (3), and the statement is false.",
+   "The first mistake is in line (4), and the statement is false.",
+   "The first mistake is in line (5), and the statement is true.",
+   "The first mistake is in line (5), and the statement is false.",
+   "The first mistake is in line (6), and the statement is false.",
+   "The proof is valid, and the statement is true."
+  ],
+  "ans": "C",
+  "sol": "<p>The statement is false: $u_n=1-\\frac1n$ is increasing but every term is below $1$. Lines (1) and (2) are correct. Line (3) is the first mistake: an infinite collection of positive numbers need not have a smallest member. For the sequence above the differences are $\\frac{1}{n(n+1)}$, which get arbitrarily small without ever reaching a minimum. Everything after line (3) is correct reasoning from a quantity $d$ that need not exist.</p>",
+  "tags": [
+   "prf",
+   "ser"
+  ],
+  "rating": 6.0
+ },
+ {
+  "id": "A2-15",
+  "paper": "A2",
+  "n": 15,
+  "q": "<p>Let $a$, $b$ and $c$ be integers. Which of the following statements must be true? <ol class=\"stmts\" type=\"I\"><li>If $a+b+c$ is even, then at least one of $a$, $b$ and $c$ is even.</li><li>If $a+b$, $b+c$ and $c+a$ are all even, then $a$, $b$ and $c$ are all even.</li><li>If $a^2+b^2$ is divisible by $3$, then $a$ and $b$ are both divisible by $3$.</li><li>If $abc$ is divisible by $4$, then at least one of $a$, $b$ and $c$ is divisible by $4$.</li></ol></p>",
+  "opts": [
+   "I only",
+   "I and III only",
+   "III only",
+   "I and II only",
+   "I, III and IV only",
+   "II and IV only",
+   "I, II and III only",
+   "none of them"
+  ],
+  "ans": "B",
+  "sol": "<p>Statement I is true. If $a$, $b$ and $c$ were all odd, their sum would be odd, so an even sum forces at least one of them to be even. Statement II is false, since $a=b=c=1$ makes all three pairwise sums equal to $2$. Statement III is true. Every integer leaves remainder $0$, $1$ or $2$ on division by $3$, and the squares $0^2,1^2,2^2$ leave remainders $0$, $1$ and $1$. So $a^2+b^2$ leaves remainder $0+0$, $0+1$ or $1+1$, and it is divisible by $3$ only in the first case, when $a$ and $b$ are both multiples of $3$. Statement IV is false, since $a=b=2$, $c=1$ gives $abc=4$ with none of the three divisible by $4$. The answer is I and III only.</p>",
+  "tags": [
+   "mod",
+   "log"
+  ],
+  "rating": 5.4
+ },
+ {
+  "id": "A2-16",
+  "paper": "A2",
+  "n": 16,
+  "q": "<p>A sequence is defined by $u_1=1$ and \\[u_{n+1}=u_n+\\frac{1}{u_n}\\qquad\\text{for }n\\ge1.\\]</p><p>Which of the following statements are true? <ol class=\"stmts\" type=\"I\"><li>$u_{n+1}>u_n$ for every positive integer $n$.</li><li>$u_n^2\\ge2n$ for every positive integer $n$.</li><li>$u_n\\le n$ for every positive integer $n$.</li><li>$u_n>100$ for some positive integer $n$.</li></ol></p>",
+  "opts": [
+   "I only",
+   "I and III only",
+   "I and IV only",
+   "I, II and III only",
+   "I, II and IV only",
+   "I, III and IV only",
+   "I, II, III and IV",
+   "II and IV only"
+  ],
+  "ans": "F",
+  "sol": "<p>Every term is positive, so $u_{n+1}-u_n=1/u_n>0$ and I holds. Statement II fails at the boundary: $u_1^2=1&lt;2$. Statement III holds by induction, since $u_1=1$ and if $u_n\\le n$ then $u_{n+1}=u_n+1/u_n\\le n+1$, using $u_n\\ge u_1=1$. For IV, square the recurrence: $u_{n+1}^2=u_n^2+2+1/u_n^2>u_n^2+2$, so $u_n^2>2n-1$ for $n\\ge2$, and $u_n$ exceeds $100$ as soon as $2n-1>10000$.</p>",
+  "tags": [
+   "ser",
+   "ineq"
+  ],
+  "rating": 6.8
+ },
+ {
+  "id": "A2-17",
+  "paper": "A2",
+  "n": 17,
+  "q": "<p>The polynomial $f$ has the property that $f'(x)>0$ for every real $x$ except $x=2$, where $f'(2)=0$. Which of the following statements must be true? <ol class=\"stmts\" type=\"I\"><li>$f(x)&lt;f(y)$ whenever $x&lt;y$.</li><li>$f''(2)>0$.</li><li>The equation $f(x)=0$ has exactly one real solution.</li><li>$f$ has odd degree.</li></ol></p>",
+  "opts": [
+   "I only",
+   "I and III only",
+   "I and IV only",
+   "I, II and III only",
+   "I, II and IV only",
+   "I, II, III and IV",
+   "I, III and IV only",
+   "none of them"
+  ],
+  "ans": "G",
+  "sol": "<p>Since $f'\\ge0$ everywhere and vanishes at a single point, $f$ is strictly increasing, giving I. For II, $f'$ has a minimum at $x=2$, so $f''(2)=0$, and $f''(2)>0$ is impossible. For IV, $f'$ is a non-constant polynomial that is positive for all large $|x|$ in both directions, so it has even degree, and $f$ has odd degree. For III, a strictly increasing function has at most one root, and a polynomial of odd degree has at least one.</p>",
+  "tags": [
+   "diff",
+   "poly"
+  ],
+  "rating": 6.3
+ },
+ {
+  "id": "A2-18",
+  "paper": "A2",
+  "n": 18,
+  "q": "<p>A student attempts to prove the following statement.<div class=\"c\"><em>If $p$ is a polynomial such that $p(n)=2^n$ for each integer $n$ with $0\\le n\\le10$, then $p(11)=2^{11}$.</em></div></p><p>The attempted proof is given line by line.</p><p>(1) Define $q(x)=p(x)-2^x$ for all real $x$.<br> (2) Then $q(n)=0$ for $n=0,1,2,\\dots,10$, so $q$ has at least $11$ distinct roots.<br> (3) A non-zero polynomial with at least $11$ distinct roots has degree at least $11$.<br> (4) The polynomial $p$ is determined by its values at the $11$ points $0,1,\\dots,10$, so $p$ has degree at most $10$, and hence so does $q$.<br> (5) By (3) and (4), $q$ must be the zero polynomial.<br> (6) So $p(x)=2^x$ for all real $x$, and in particular $p(11)=2^{11}$.</p><p>Which one of the following is correct?</p>",
+  "opts": [
+   "The first mistake is in line (1), and the statement is false.",
+   "The first mistake is in line (2), and the statement is false.",
+   "The first mistake is in line (3), and the statement is false.",
+   "The first mistake is in line (3), and the statement is true.",
+   "The first mistake is in line (4), and the statement is false.",
+   "The first mistake is in line (4), and the statement is true.",
+   "The first mistake is in line (5), and the statement is false.",
+   "The proof is valid, and the statement is true."
+  ],
+  "ans": "E",
+  "sol": "<p>Lines (1) and (2) are correct: $q$ is a function with eleven zeros. Line (3) is a true fact about polynomials. Line (4) is the first mistake. Knowing $p$ at eleven points does not bound its degree. If $p$ satisfies the condition, then so does \\[p(x)+x(x-1)(x-2)\\cdots(x-10),\\] because the added product is zero at $x=0,1,\\dots,10$, and this polynomial has degree $11$ when $p$ has degree at most $10$. The line also treats $q$ as a polynomial, which it is not, and line (5) compounds this by applying (3) to $q$. The statement itself is false. A polynomial of degree at most $10$ can be fitted through the eleven points $(n,2^n)$, just as a quadratic can be fitted through any three points with different $x$-coordinates, so some $p$ satisfies the condition. The two polynomials $p(x)$ and $p(x)+x(x-1)\\cdots(x-10)$ both satisfy the condition, and their values at $11$ differ by $11\\times10\\times\\cdots\\times1=11!\\ne0$. They cannot both equal $2^{11}$ at $x=11$, so the conclusion fails for at least one of them.</p>",
+  "tags": [
+   "prf",
+   "poly"
+  ],
+  "rating": 7.2
+ },
+ {
+  "id": "A2-19",
+  "paper": "A2",
+  "n": 19,
+  "q": "<p>Five statements $S_1,S_2,S_3,S_4,S_5$ are written on a board. For each $k=1,2,3,4,5$, the statement $S_k$ reads:<div class=\"c\">&ldquo;At least $k$ of the statements $S_1,S_2,S_3,S_4,S_5$ are false.&rdquo;</div></p><p>Which one of the following is correct?</p>",
+  "opts": [
+   "Exactly one of the statements is true.",
+   "Exactly two of the statements are true.",
+   "Exactly three of the statements are true.",
+   "Exactly four of the statements are true.",
+   "All five statements are false.",
+   "All five statements are true.",
+   "There is no way to assign truth values to the five statements consistently."
+  ],
+  "ans": "G",
+  "sol": "<p>Suppose exactly $f$ of the five statements are false. Then $S_k$ is true precisely when $f\\ge k$, so the true statements are $S_1,\\dots,S_f$ and the false ones are $S_{f+1},\\dots,S_5$. Hence exactly $5-f$ statements are false. Consistency requires $5-f=f$, which no integer satisfies. So no assignment of truth values is consistent. (The familiar version of this puzzle uses &ldquo;exactly $k$&rdquo;, which does have a consistent solution; the change to &ldquo;at least&rdquo; is what breaks it.)</p>",
+  "tags": [
+   "log"
+  ],
+  "rating": 6.2
+ },
+ {
+  "id": "A2-20",
+  "paper": "A2",
+  "n": 20,
+  "q": "<p>Let $f$ and $g$ be functions defined for all real numbers and taking real values, and consider the statements \\[P:\\ f(g(x))=x\\text{ for every real }x;\\qquad Q:\\ g(f(x))=x\\text{ for every real }x.\\]</p><p>Which one of the following is correct?</p>",
+  "opts": [
+   "$P$ implies $Q$, but $Q$ does not imply $P$.",
+   "$Q$ implies $P$, but $P$ does not imply $Q$.",
+   "$P$ and $Q$ are equivalent.",
+   "Neither of $P$ and $Q$ implies the other."
+  ],
+  "ans": "D",
+  "sol": "<p>Neither implication holds. Let $g(x)=2^x$, and let $f(x)=\\log_2x$ for $x>0$ with $f(x)=0$ for $x\\le0$. Then $f(g(x))=\\log_22^x=x$ for every $x$, so $P$ holds, but $g(f(-1))=g(0)=1\\ne-1$, so $Q$ fails. Swapping the roles of $f$ and $g$ in this example gives $Q$ without $P$. The underlying point is that $P$ says $g$ is injective and $f$ is surjective, while $Q$ says the reverse; only when both hold is one function the inverse of the other.</p>",
+  "tags": [
+   "log"
+  ],
+  "rating": 7.3
+ }
+]

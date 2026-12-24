@@ -102,10 +102,10 @@ def names(kind, paper):
 def plain(t):
     return re.sub(r'\\[a-zA-Z]+|[{}$^_\\]', '', t)
 
-def options(opts, figs):
+def options(opts, figs, cols=None):
     o = [tex(x, figs) for x in opts]; L = 'ABCDEFGHIJ'
     w = max(len(plain(x)) for x in o)
-    cols = 3 if w <= 24 and len(o) % 2 == 0 or w <= 24 and len(o) > 4 else 2 if w <= 48 else 1
+    cols = cols or (3 if w <= 24 and len(o) % 2 == 0 or w <= 24 and len(o) > 4 else 2 if w <= 48 else 1)
     cell = lambda k: '{\\sffamily\\bfseries\\color{kvgreen}%s}\\enspace %s' % (L[k], o[k])
     if cols == 1:
         return '\\begin{enumerate}[label={\\sffamily\\bfseries\\color{kvgreen}\\Alph*},leftmargin=2em,itemsep=3pt,topsep=4pt]\n' + ''.join('\\item ' + x + '\n' for x in o) + '\\end{enumerate}\n'
@@ -150,7 +150,7 @@ def build_paper(kind, paper, out, figs, path=None, date=None):
              'Calculators & not permitted & Score & \\rule{1.6cm}{0.4pt}\\ / %d\\end{tabular}\\end{kvintro}\n') % (mins, n, n)
     body += '\\kvminihead{Instructions}\n' + m.get('instr', '') + '\n' + grid(None, n) + '\n\\newpage\n'
     for q in qs:
-        body += '\\par\\needspace{7\\baselineskip}\\bigskip\\noindent\\kvq{%d}\\ \\ %s\n%s' % (q['n'], tex(q['q'], figs), options(q['opts'], figs))
+        body += '\\par\\needspace{7\\baselineskip}\\bigskip\\noindent\\kvq{%d}\\ \\ %s\n%s' % (q['n'], tex(q['q'], figs), options(q['opts'], figs, q.get('cols')))
     body += '\\vfill\\begin{center}{\\sffamily\\small\\color{kvgrey}END OF PAPER}\\end{center}\n\\end{document}\n'
     compile_tex(body, out, paper)
     print('%s: %s (%d questions)' % (paper, out, n))

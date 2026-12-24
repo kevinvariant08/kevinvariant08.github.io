@@ -63,6 +63,14 @@
   "date": "29 October 2026",
   "instr": "Answer all 27 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers, so answer every question. Calculators are not permitted. Take the gravitational field strength $g$ to be $10\\,\\mathrm{N\\,kg^{-1}}$ unless a question says otherwise. This paper is deliberately longer than the time allows: move on from any question that is costing you more than two minutes, and come back to it at the end."
  },
+ "A1": {
+  "date": "12 September 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions. \n\n\\textbf{Difficulty note.} The questions sit at the hard end of the TMUA range, and some will take longer than the four minutes or so that the live test allows per question. Every question uses content from the TMUA specification. Score by what you get right, not by what you finish."
+ },
+ "A2": {
+  "date": "12 September 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions. \n\nThe following conventions are used throughout. ``$A$ only if $B$'' means ``if $A$ then $B$''. ``$A$ unless $B$'' means ``if $B$ does not hold, then $A$ holds''. A counterexample to a statement of the form ``if $A$ then $B$'' is a case in which $A$ holds and $B$ fails. In a question that asks for the first mistake in an argument, a line counts as a mistake if it asserts something false or draws a conclusion that does not follow from the lines before it.\n\n\\textbf{Difficulty note.} Several questions contain a detail that is easy to skim past, such as an isolated case or a quantifier in the wrong place, so read each question twice before choosing."
+ },
  "B1": {
   "date": "18 September 2026",
   "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians and all logarithms may be taken to any fixed base. Record your answers as letters on the grid below before consulting the solutions. \n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification, and most of the harder questions are in the second half of the paper. These need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."

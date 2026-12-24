@@ -1,0 +1,419 @@
+[
+ {
+  "id": "A1-1",
+  "paper": "A1",
+  "n": 1,
+  "q": "<p>Find the sum of all real solutions of the equation \\[\\left(x^2-5x+5\\right)^{x^2-9x+20}=1.\\]</p>",
+  "opts": [
+   "$5$",
+   "$9$",
+   "$10$",
+   "$12$",
+   "$15$",
+   "$16$"
+  ],
+  "ans": "E",
+  "sol": "<p>A power equals $1$ in three ways: the base is $1$, or the base is $-1$ and the exponent is an even integer, or the exponent is $0$ and the base is non-zero. Base $1$ means $x^2-5x+4=0$, giving $x=1$ or $x=4$. Base $-1$ means $x^2-5x+6=0$, giving $x=2$ or $x=3$; the exponents there are $6$ and $2$, both even, so both count. Exponent $0$ means $x^2-9x+20=0$, giving $x=4$ or $x=5$, and the bases $1$ and $5$ are non-zero. The base is never zero at any of these points. The solutions are $1,2,3,4,5$ with sum $15$.</p>",
+  "tags": [
+   "quad",
+   "exp"
+  ],
+  "rating": 5.8
+ },
+ {
+  "id": "A1-2",
+  "paper": "A1",
+  "n": 2,
+  "q": "<p>How many positive divisors of $2^6\\times3^4$ are perfect squares but not perfect cubes?</p>",
+  "opts": [
+   "$8$",
+   "$10$",
+   "$12$",
+   "$14$",
+   "$24$",
+   "$35$"
+  ],
+  "ans": "B",
+  "sol": "<p>A divisor has the form $2^a3^b$ with $0\\le a\\le6$ and $0\\le b\\le4$. It is a square when both exponents are even, so $a\\in\\{0,2,4,6\\}$ and $b\\in\\{0,2,4\\}$, giving $12$ squares. It is also a cube when both exponents are multiples of $6$, so $a\\in\\{0,6\\}$ and $b=0$, giving $2$ sixth powers. That leaves $12-2=10$.</p>",
+  "tags": [
+   "cnt"
+  ],
+  "rating": 4.6
+ },
+ {
+  "id": "A1-3",
+  "paper": "A1",
+  "n": 3,
+  "q": "<p>Find the complete set of values of $k$ for which \\[-3&lt;\\frac{x^2+kx+1}{x^2+x+1}&lt;3\\] for every real number $x$.</p>",
+  "opts": [
+   "$-1&lt;k&lt;7$",
+   "$-11&lt;k&lt;5$",
+   "$-11&lt;k&lt;7$",
+   "$-5&lt;k&lt;1$",
+   "$-1&lt;k&lt;5$",
+   "all real values of $k$"
+  ],
+  "ans": "E",
+  "sol": "<p>The denominator $x^2+x+1$ is positive for all $x$, so both inequalities can be multiplied out safely. The right-hand inequality becomes $2x^2+(3-k)x+2>0$ for all $x$, which needs discriminant $(3-k)^2-16&lt;0$, so $-1&lt;k&lt;7$. The left-hand inequality becomes $4x^2+(k+3)x+4>0$ for all $x$, which needs $(k+3)^2-64&lt;0$, so $-11&lt;k&lt;5$. Both must hold, giving $-1&lt;k&lt;5$.</p>",
+  "tags": [
+   "quad",
+   "ineq"
+  ],
+  "rating": 5.8
+ },
+ {
+  "id": "A1-4",
+  "paper": "A1",
+  "n": 4,
+  "q": "<p>A sequence is defined by $u_1=2$ and \\[u_{n+1}=\\frac{u_n-1}{u_n+1}\\qquad\\text{for }n\\ge1.\\]</p><p>Find the value of $\\displaystyle\\sum_{n=1}^{100}u_n$.</p>",
+  "opts": [
+   "$-\\dfrac{175}{6}$",
+   "$-\\dfrac{50}{3}$",
+   "$-\\dfrac{29}{6}$",
+   "$-\\dfrac{7}{6}$",
+   "$\\dfrac{50}{3}$",
+   "$\\dfrac{175}{6}$"
+  ],
+  "ans": "A",
+  "sol": "<p>Computing directly, $u_1=2$, $u_2=\\frac13$, $u_3=-\\frac12$, $u_4=-3$ and $u_5=2$ again, so the sequence has period $4$. One full cycle sums to $2+\\frac13-\\frac12-3=-\\frac76$, and $100$ terms make exactly $25$ cycles, so the sum is $-\\frac{175}{6}$.</p>",
+  "tags": [
+   "ser",
+   "inv"
+  ],
+  "rating": 5.6
+ },
+ {
+  "id": "A1-5",
+  "paper": "A1",
+  "n": 5,
+  "q": "<p>The real numbers $a$ and $b$ satisfy $a>b>1$, $ab=256$ and \\[\\log_a b+\\log_b a=\\frac{10}{3}.\\]</p><p>Find the value of $a-b$.</p>",
+  "opts": [
+   "$-60$",
+   "$12$",
+   "$48$",
+   "$60$",
+   "$62$",
+   "$252$"
+  ],
+  "ans": "D",
+  "sol": "<p>Write $t=\\log_a b$, so that $\\log_b a=\\frac1t$ and $t+\\frac1t=\\frac{10}{3}$, giving $t=3$ or $t=\\frac13$. Since $a>b>1$ we need $b=a^t&lt;a$, so $t&lt;1$ and $t=\\frac13$, that is $b=a^{1/3}$. Then $ab=a^{4/3}=256=2^8$, so $a=2^6=64$ and $b=4$. Hence $a-b=60$. The other root $t=3$ gives $(a,b)=(4,64)$, which has $a&lt;b$ and is excluded.</p>",
+  "tags": [
+   "exp"
+  ],
+  "rating": 5.0
+ },
+ {
+  "id": "A1-6",
+  "paper": "A1",
+  "n": 6,
+  "q": "<p>How many solutions does the equation \\[\\sin^2x+\\sin^22x=\\cos^2x+\\cos^22x\\] have in the interval $0^\\circ\\le x&lt;360^\\circ$?</p>",
+  "opts": [
+   "$2$",
+   "$4$",
+   "$5$",
+   "$6$",
+   "$8$",
+   "$12$"
+  ],
+  "ans": "D",
+  "sol": "<p>Moving everything to one side and pairing, $\\sin^2x-\\cos^2x$ is $-\\cos2x$ and $\\sin^22x-\\cos^22x$ is $-\\cos4x$, so the equation is $\\cos2x+\\cos4x=0$. Writing $\\cos4x=2\\cos^22x-1$, we get $2\\cos^22x+\\cos2x-1=0$, which factorises as $(2\\cos2x-1)(\\cos2x+1)=0$. For $0^\\circ\\le x&lt;360^\\circ$ we have $0^\\circ\\le2x&lt;720^\\circ$. Then $\\cos2x=\\frac12$ gives $2x=60^\\circ,300^\\circ,420^\\circ,660^\\circ$, that is $x=30^\\circ,150^\\circ,210^\\circ,330^\\circ$, and $\\cos2x=-1$ gives $2x=180^\\circ,540^\\circ$, that is $x=90^\\circ,270^\\circ$. These are all different, so there are $6$ solutions in total.</p>",
+  "tags": [
+   "trg"
+  ],
+  "rating": 5.6
+ },
+ {
+  "id": "A1-7",
+  "paper": "A1",
+  "n": 7,
+  "q": "<p>A cubic polynomial $p(x)$ satisfies \\[p(1)=1,\\qquad p(2)=2,\\qquad p(3)=3,\\qquad p(4)=5.\\]</p><p>Find the value of $p(5)$.</p>",
+  "opts": [
+   "$7$",
+   "$8$",
+   "$9$",
+   "$10$",
+   "$11$",
+   "$12$"
+  ],
+  "ans": "C",
+  "sol": "<p>The polynomial $p(x)-x$ is cubic and vanishes at $x=1,2,3$, so $p(x)-x=a(x-1)(x-2)(x-3)$ for some constant $a$. Putting $x=4$ gives $5-4=6a$, so $a=\\frac16$. Then $p(5)=5+\\frac16\\cdot4\\cdot3\\cdot2=9$.</p>",
+  "tags": [
+   "poly"
+  ],
+  "rating": 5.4
+ },
+ {
+  "id": "A1-8",
+  "paper": "A1",
+  "n": 8,
+  "q": "<p>How many real solutions does the equation \\[\\left|x^2-2x\\right|=|x-1|\\] have?</p>",
+  "opts": [
+   "$0$",
+   "$1$",
+   "$2$",
+   "$3$",
+   "$4$",
+   "$6$"
+  ],
+  "ans": "E",
+  "sol": "<p>Substitute $u=x-1$. Then $x^2-2x=(x-1)^2-1=u^2-1$, and the equation reads $\\left|u^2-1\\right|=|u|$, so $u^2-1=u$ or $u^2-1=-u$. These are $u^2-u-1=0$ and $u^2+u-1=0$, each with discriminant $5$, giving four distinct real values of $u$ and hence four real solutions for $x$.</p>",
+  "tags": [
+   "root",
+   "sym"
+  ],
+  "rating": 5.2
+ },
+ {
+  "id": "A1-9",
+  "paper": "A1",
+  "n": 9,
+  "q": "<p>Three fair six-sided dice are rolled. Given that the total score is $10$, find the probability that the three scores are all different.</p>",
+  "opts": [
+   "$\\dfrac13$",
+   "$\\dfrac12$",
+   "$\\dfrac59$",
+   "$\\dfrac23$",
+   "$\\dfrac34$",
+   "$\\dfrac56$"
+  ],
+  "ans": "D",
+  "sol": "<p>The ordered triples $(a,b,c)$ of dice scores with $a+b+c=10$ number $27$: there are $\\binom92=36$ ways to write $10$ as an ordered sum of three positive integers, and $3\\times\\binom32=9$ of these have a part exceeding $6$. Among the $27$, the triples with all scores different come from the sets $\\{1,3,6\\}$, $\\{1,4,5\\}$ and $\\{2,3,5\\}$, each in $6$ orders, giving $18$. The conditional probability is $\\frac{18}{27}=\\frac23$.</p>",
+  "tags": [
+   "cnt"
+  ],
+  "rating": 5.0
+ },
+ {
+  "id": "A1-10",
+  "paper": "A1",
+  "n": 10,
+  "q": "<p>Find the coefficient of $x^2$ in the expansion of \\[(1+x)^2+(1+x)^3+(1+x)^4+\\cdots+(1+x)^{20}.\\]</p>",
+  "opts": [
+   "$1140$",
+   "$1330$",
+   "$1540$",
+   "$1771$",
+   "$2870$",
+   "$3080$"
+  ],
+  "ans": "B",
+  "sol": "<p>The coefficient of $x^2$ in $(1+x)^k$ is $\\binom k2$, so the required coefficient is $\\sum_{k=2}^{20}\\binom k2=\\binom{21}3=1330$ by the hockey-stick identity. Alternatively, the sum is a geometric series equal to $\\frac{(1+x)^{21}-(1+x)^2}{x}$, and the coefficient of $x^2$ there is the coefficient of $x^3$ in $(1+x)^{21}$, namely $\\binom{21}3$.</p>",
+  "tags": [
+   "bin",
+   "tel"
+  ],
+  "rating": 5.2
+ },
+ {
+  "id": "A1-11",
+  "paper": "A1",
+  "n": 11,
+  "q": "<p>The normal to the curve $y=x^2$ at the point $P(a,a^2)$, where $a>0$, meets the curve again at the point $Q$.</p><p>Find the least possible value of the $y$-coordinate of $Q$ as $a$ varies.</p>",
+  "opts": [
+   "$\\sqrt2$",
+   "$\\dfrac32$",
+   "$2$",
+   "$\\dfrac94$",
+   "$2\\sqrt2$",
+   "$4$"
+  ],
+  "ans": "C",
+  "sol": "<p>The gradient of the curve at $P$ is $2a$, so the normal has gradient $-\\frac{1}{2a}$ and equation $y-a^2=-\\frac{1}{2a}(x-a)$. Meeting this with $y=x^2$ gives $(x-a)(x+a)=-\\frac{1}{2a}(x-a)$, and discarding the root $x=a$ leaves $x=-a-\\frac{1}{2a}$ for $Q$. Its $y$-coordinate is \\[\\left(a+\\frac{1}{2a}\\right)^2=a^2+1+\\frac{1}{4a^2}=\\left(a-\\frac{1}{2a}\\right)^2+2,\\] which is at least $2$, with equality when $a=\\frac{1}{2a}$, that is $a=\\frac{1}{\\sqrt2}$. The least $y$-coordinate is therefore $2$.</p>",
+  "tags": [
+   "diff",
+   "ineq",
+   "coord"
+  ],
+  "rating": 6.2
+ },
+ {
+  "id": "A1-12",
+  "paper": "A1",
+  "n": 12,
+  "q": "<p>Find the area of the finite region enclosed by the line $y=5$ and the curve $y=\\left|x^2-4\\right|$.</p>",
+  "opts": [
+   "$14$",
+   "$\\dfrac{46}{3}$",
+   "$16$",
+   "$\\dfrac{52}{3}$",
+   "$\\dfrac{74}{3}$",
+   "$\\dfrac{44}{3}$"
+  ],
+  "ans": "F",
+  "sol": "<p>The line meets the curve where $x^2-4=5$, so at $x=\\pm3$; the branch $4-x^2=5$ has no solutions. The area is $\\int_{-3}^{3}\\left(5-\\left|x^2-4\\right|\\right)dx=30-\\int_{-3}^{3}\\left|x^2-4\\right|dx$. By symmetry the last integral is $2\\left(\\int_0^2(4-x^2)\\,dx+\\int_2^3(x^2-4)\\,dx\\right)=2\\left(\\frac{16}{3}+\\frac73\\right)=\\frac{46}{3}$, so the area is $30-\\frac{46}{3}=\\frac{44}{3}$.</p>",
+  "tags": [
+   "arint"
+  ],
+  "rating": 5.7
+ },
+ {
+  "id": "A1-13",
+  "paper": "A1",
+  "n": 13,
+  "q": "<p>A list of six positive integers has mean $7$ and median $6$. When the largest number in the list is removed, the remaining five numbers have mean $5.6$ and median $6$.</p><p>What is the least possible range of the original list of six numbers?</p>",
+  "opts": [
+   "$8$",
+   "$9$",
+   "$10$",
+   "$11$",
+   "$12$",
+   "$13$"
+  ],
+  "ans": "B",
+  "sol": "<p>Write the list in order as $a\\le b\\le c\\le d\\le e\\le f$. The total is $6\\times7=42$ and the five numbers left after removing $f$ total $5\\times5.6=28$, so $f=14$. The median of the five remaining numbers is $c$, so $c=6$, and the original median is $\\frac{c+d}{2}=6$, so $d=6$ as well. Hence $a+b+e=28-12=16$ with $a\\le b\\le6$ and $e\\ge6$. The range is $14-a$, so we want $a$ as large as possible. Since $a\\le b$ and $e\\ge6$, we have $2a\\le a+b=16-e\\le10$, so $a\\le5$. The list $5,5,6,6,6,14$ satisfies every condition, so the least range is $14-5=9$. The tempting answer $8$ comes from taking $a=6$, but then $a+b+e\\ge18$, which is too large.</p>",
+  "tags": [
+   "sym"
+  ],
+  "rating": 5.4
+ },
+ {
+  "id": "A1-14",
+  "paper": "A1",
+  "n": 14,
+  "q": "<p>How many real numbers $x$ satisfy \\[\\sqrt{x+3-4\\sqrt{x-1}}+\\sqrt{x+8-6\\sqrt{x-1}}=1\\ ?\\]</p>",
+  "opts": [
+   "$0$",
+   "$1$",
+   "$2$",
+   "$3$",
+   "$4$",
+   "infinitely many"
+  ],
+  "ans": "F",
+  "sol": "<p>We need $x\\ge1$; put $t=\\sqrt{x-1}\\ge0$, so $x=t^2+1$. Then $x+3-4\\sqrt{x-1}=t^2-4t+4=(t-2)^2$ and $x+8-6\\sqrt{x-1}=(t-3)^2$, so the equation is $|t-2|+|t-3|=1$. The sum of distances from $t$ to $2$ and to $3$ equals $1$ exactly when $t$ lies between them, so $2\\le t\\le3$, that is $5\\le x\\le10$. Every $x$ in that interval works.</p>",
+  "tags": [
+   "sym",
+   "root"
+  ],
+  "rating": 6.3
+ },
+ {
+  "id": "A1-15",
+  "paper": "A1",
+  "n": 15,
+  "q": "<p>Let $\\lfloor t\\rfloor$ denote the largest integer that is less than or equal to $t$. Find the value of \\[\\sum_{n=1}^{100}\\left\\lfloor\\sqrt n\\right\\rfloor.\\]</p>",
+  "opts": [
+   "$615$",
+   "$625$",
+   "$635$",
+   "$645$",
+   "$655$",
+   "$671$"
+  ],
+  "ans": "B",
+  "sol": "<p>For $k=1,2,\\dots,9$, the value $\\lfloor\\sqrt n\\rfloor$ equals $k$ for $k^2\\le n\\le(k+1)^2-1$, which is $2k+1$ values of $n$. These contribute $\\sum_{k=1}^{9}k(2k+1)=2\\sum k^2+\\sum k=2\\cdot285+45=615$. The term $n=100$ contributes $10$, giving $625$.</p>",
+  "tags": [
+   "ser",
+   "cnt"
+  ],
+  "rating": 5.4
+ },
+ {
+  "id": "A1-16",
+  "paper": "A1",
+  "n": 16,
+  "q": "<p>The function $\\mathrm{f}$ is defined for all real $x$ by \\[\\mathrm{f}(x)=\\frac{2^{x+2}}{4^x-2^x+4}.\\]</p><p>Which one of the following is the set of all values taken by $\\mathrm{f}(x)$?</p>",
+  "opts": [
+   "$0&lt;\\mathrm{f}(x)\\le1$",
+   "$0&lt;\\mathrm{f}(x)&lt;\\dfrac43$",
+   "$-\\dfrac45\\le\\mathrm{f}(x)\\le\\dfrac43$",
+   "$0&lt;\\mathrm{f}(x)\\le\\dfrac43$",
+   "$0\\le\\mathrm{f}(x)\\le\\dfrac43$",
+   "$\\mathrm{f}(x)\\le\\dfrac43$"
+  ],
+  "ans": "D",
+  "sol": "<p>Let $t=2^x$, so $t$ takes every positive value and $\\mathrm{f}(x)=\\dfrac{4t}{t^2-t+4}$. The denominator is $\\left(t-\\frac12\\right)^2+\\frac{15}{4}>0$, so $\\mathrm{f}(x)>0$ for every $x$. A value $y>0$ is taken exactly when $yt^2-(y+4)t+4y=0$ has a positive root. The product of the roots is $4$ and their sum is $\\frac{y+4}{y}$, both positive, so any real roots are positive, and real roots exist when $(y+4)^2-16y^2\\ge0$. For $y>0$ this is $y+4\\ge4y$, that is $y\\le\\frac43$. At $y=\\frac43$ we get $t=2$, so $x=1$ and the value $\\frac43$ is attained. As $t\\to0$ or $t\\to\\infty$ the values tend to $0$ without reaching it, so the set of values is $0&lt;\\mathrm{f}(x)\\le\\frac43$. Option C is the trap: the discriminant condition alone gives $-\\frac45\\le y\\le\\frac43$, but the negative values need a negative $t$, which $2^x$ never is.</p>",
+  "tags": [
+   "exp",
+   "quad",
+   "ineq"
+  ],
+  "rating": 6.2
+ },
+ {
+  "id": "A1-17",
+  "paper": "A1",
+  "n": 17,
+  "q": "<p>Find the complete set of values of $x$ in the interval $0\\le x\\le2\\pi$ for which \\[\\sin x\\ge\\cos2x.\\]</p>",
+  "opts": [
+   "$\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$",
+   "$\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$ or $x=\\dfrac{3\\pi}2$",
+   "$0\\le x\\le\\dfrac\\pi6$ or $\\dfrac{5\\pi}6\\le x\\le2\\pi$",
+   "$\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$ or $\\dfrac{7\\pi}6\\le x\\le\\dfrac{11\\pi}6$",
+   "$\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$ or $x=\\dfrac{7\\pi}6$ or $x=\\dfrac{11\\pi}6$",
+   "$x=\\dfrac\\pi6$ or $x=\\dfrac{5\\pi}6$ or $x=\\dfrac{3\\pi}2$"
+  ],
+  "ans": "B",
+  "sol": "<p>Using $\\cos2x=1-2\\sin^2x$, the inequality becomes $2\\sin^2x+\\sin x-1\\ge0$. Writing $s=\\sin x$, the quadratic $2s^2+s-1=(2s-1)(s+1)$ has roots $s=-1$ and $s=\\frac12$, so it is non-negative when $s\\le-1$ or $s\\ge\\frac12$. Since $\\sin x\\ge-1$ always, we need $\\sin x\\ge\\frac12$ or $\\sin x=-1$. On $[0,2\\pi]$ the first gives $\\frac\\pi6\\le x\\le\\frac{5\\pi}6$ and the second gives the single point $x=\\frac{3\\pi}2$. Forgetting the isolated point is the common slip.</p>",
+  "tags": [
+   "trg",
+   "ineq"
+  ],
+  "rating": 5.7,
+  "cols": 1
+ },
+ {
+  "id": "A1-18",
+  "paper": "A1",
+  "n": 18,
+  "q": "<p>The circle $C$ has equation $x^2+y^2=4$, and $O$ is the origin. A straight line through the point $P(1,0)$ meets $C$ at two points $A$ and $B$.</p><p>Find the maximum possible area of triangle $OAB$.</p>",
+  "opts": [
+   "$1$",
+   "$\\dfrac32$",
+   "$\\sqrt3$",
+   "$2$",
+   "$2\\sqrt3$",
+   "$4$"
+  ],
+  "ans": "C",
+  "sol": "<p>Let $d$ be the perpendicular distance from $O$ to the line. Since the line passes through $P$, which is at distance $1$ from $O$, we have $0\\le d\\le1$. The chord has length $2\\sqrt{4-d^2}$, so the area is $d\\sqrt{4-d^2}=\\sqrt{d^2(4-d^2)}$. As a function of $d^2$ this is a downward parabola with vertex at $d^2=2$, so on $0\\le d\\le1$ it is increasing and the maximum is at $d=1$, giving area $\\sqrt3$. The tempting answer $2$ would require a right angle at $O$, which needs $d=\\sqrt2$, out of reach.</p>",
+  "tags": [
+   "circ",
+   "ineq"
+  ],
+  "rating": 6.4
+ },
+ {
+  "id": "A1-19",
+  "paper": "A1",
+  "n": 19,
+  "q": "<p>A straight line $\\ell$ is a tangent to the curve \\[y=x^4-4x^3+2x^2\\] at two distinct points. Find the gradient of $\\ell$.</p>",
+  "opts": [
+   "$-4$",
+   "$-8$",
+   "$-2$",
+   "$-1$",
+   "$2$",
+   "$4$",
+   "No such line exists."
+  ],
+  "ans": "A",
+  "sol": "<p>If $\\ell$ has equation $y=mx+c$ and touches the curve at $x=p$ and $x=q$, then $x^4-4x^3+2x^2-mx-c=(x-p)^2(x-q)^2$ identically. Expanding the right-hand side and comparing coefficients of $x^3$ gives $p+q=2$, and comparing $x^2$ gives $p^2+4pq+q^2=2$, so $(p+q)^2+2pq=2$ and $pq=-1$. The coefficient of $x$ on the right is $-2pq(p+q)=4$, so $-m=4$ and $m=-4$. For completeness, $c=-p^2q^2=-1$, and $p,q$ are the real roots of $t^2-2t-1=0$, so the line $y=-4x-1$ does exist.</p>",
+  "tags": [
+   "poly",
+   "diff"
+  ],
+  "rating": 6.5
+ },
+ {
+  "id": "A1-20",
+  "paper": "A1",
+  "n": 20,
+  "q": "<p>The function $f$ is defined by $f(x)=x^3+x$ for $x\\ge0$, and $f^{-1}$ denotes its inverse function. Find the value of \\[\\int_0^{10}f^{-1}(x)\\,dx.\\]</p>",
+  "opts": [
+   "$6$",
+   "$8$",
+   "$10$",
+   "$12$",
+   "$14$",
+   "$20$"
+  ],
+  "ans": "E",
+  "sol": "<p>Since $f(2)=10$ and $f$ is increasing, $f^{-1}$ maps $[0,10]$ onto $[0,2]$. The graph of $f^{-1}$ is the reflection of the graph of $f$ in $y=x$, so the area under $f^{-1}$ from $0$ to $10$ equals the area between the graph of $f$ and the $y$-axis for $0\\le y\\le10$, which is the $2\\times10$ rectangle minus the area under $f$ from $0$ to $2$. Hence $\\int_0^{10}f^{-1}(x)\\,dx=20-\\int_0^2\\left(x^3+x\\right)dx=20-(4+2)=14$.</p>",
+  "tags": [
+   "arint",
+   "sym"
+  ],
+  "rating": 6.5
+ }
+]
