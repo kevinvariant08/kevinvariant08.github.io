@@ -94,5 +94,69 @@
  "D2": {
   "date": "24 September 2026",
   "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Throughout, ``must be true'' means true in every case allowed by the information given, and a counterexample must satisfy the hypothesis while failing the conclusion."
+ },
+ "E1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions."
+ },
+ "E2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions."
+ },
+ "F1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions."
+ },
+ "F2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions."
+ },
+ "G1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "G2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "H1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "H2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "I1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "I2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "J1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "J2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "K1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "K2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "L1": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
+ },
+ "L2": {
+  "date": "25 December 2026",
+  "instr": "Answer all 20 questions. Each question has exactly one correct option and is worth one mark. No marks are deducted for wrong answers. Unless a question says otherwise, all angles are in radians. Throughout, ``must be true'' means true in every case allowed by the given information, and a counterexample must satisfy the hypothesis while failing the conclusion. Record your answers as letters on the grid below before consulting the solutions.\n\n\\textbf{Difficulty note.} Every question uses content from the TMUA specification. This paper sits above the live test: the later questions need several careful steps, so finishing in 75 minutes is meant to be difficult. Score by what you get right, not by what you finish."
  }
 }
