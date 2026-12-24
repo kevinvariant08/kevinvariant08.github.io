@@ -13,7 +13,7 @@
    "$16$"
   ],
   "ans": "E",
-  "sol": "<p>A power equals $1$ in three ways: the base is $1$, or the base is $-1$ and the exponent is an even integer, or the exponent is $0$ and the base is non-zero. Base $1$ means $x^2-5x+4=0$, giving $x=1$ or $x=4$. Base $-1$ means $x^2-5x+6=0$, giving $x=2$ or $x=3$; the exponents there are $6$ and $2$, both even, so both count. Exponent $0$ means $x^2-9x+20=0$, giving $x=4$ or $x=5$, and the bases $1$ and $5$ are non-zero. The base is never zero at any of these points. The solutions are $1,2,3,4,5$ with sum $15$.</p>",
+  "sol": "<p>For real numbers, a power can equal $1$ in three cases. The base is $1$, or the base is $-1$ and the exponent is an even integer, or the exponent is $0$ and the base is not zero. We check each case in turn.</p><p>If the base is $1$, then $x^2-5x+5=1$, that is $x^2-5x+4=0$. Thus $x=1$ or $x=4$.</p><p>If the base is $-1$, then $x^2-5x+6=0$, so $x=2$ or $x=3$. The exponent $x^2-9x+20$ equals $6$ when $x=2$ and $2$ when $x=3$. Both are even, which means that both values are solutions.</p><p>If the exponent is $0$, then $x^2-9x+20=0$, so $x=4$ or $x=5$. The base equals $1$ at $x=4$ and $5$ at $x=5$, neither of which is zero.</p><p>The different solutions are $1,2,3,4,5$, where we count $x=4$ only once. Their sum is $15$. This is option E.</p>",
   "tags": [
    "quad",
    "exp"
@@ -34,7 +34,7 @@
    "$35$"
   ],
   "ans": "B",
-  "sol": "<p>A divisor has the form $2^a3^b$ with $0\\le a\\le6$ and $0\\le b\\le4$. It is a square when both exponents are even, so $a\\in\\{0,2,4,6\\}$ and $b\\in\\{0,2,4\\}$, giving $12$ squares. It is also a cube when both exponents are multiples of $6$, so $a\\in\\{0,6\\}$ and $b=0$, giving $2$ sixth powers. That leaves $12-2=10$.</p>",
+  "sol": "<p>Every positive divisor of $2^6\\times3^4$ has the form $2^a3^b$, where $0\\le a\\le6$ and $0\\le b\\le4$.</p><p>Such a number is a perfect square when both exponents are even. Thus $a\\in\\{0,2,4,6\\}$ and $b\\in\\{0,2,4\\}$, and we have $4\\times3=12$ square divisors.</p><p>We must remove the squares that are also cubes. A cube has both exponents divisible by $3$, so for a number that is both a square and a cube, both exponents are divisible by $6$. This means that $a\\in\\{0,6\\}$ and $b=0$, which is $2$ divisors.</p><p>Consequently the number of squares that are not cubes is $12-2=10$. This is option B.</p>",
   "tags": [
    "cnt"
   ],
@@ -54,7 +54,7 @@
    "all real values of $k$"
   ],
   "ans": "E",
-  "sol": "<p>The denominator $x^2+x+1$ is positive for all $x$, so both inequalities can be multiplied out safely. The right-hand inequality becomes $2x^2+(3-k)x+2>0$ for all $x$, which needs discriminant $(3-k)^2-16&lt;0$, so $-1&lt;k&lt;7$. The left-hand inequality becomes $4x^2+(k+3)x+4>0$ for all $x$, which needs $(k+3)^2-64&lt;0$, so $-11&lt;k&lt;5$. Both must hold, giving $-1&lt;k&lt;5$.</p>",
+  "sol": "<p>The denominator satisfies $x^2+x+1=\\left(x+\\frac12\\right)^2+\\frac34$, and is therefore positive for every real $x$. It follows that we may multiply both inequalities by the denominator without changing their direction.</p><p>For the right-hand inequality we have $x^2+kx+1&lt;3x^2+3x+3$, that is \\[2x^2+(3-k)x+2&gt;0.\\] This quadratic has a positive leading coefficient. Therefore the quadratic is positive for every $x$ exactly when its discriminant is negative, which means $(3-k)^2-16&lt;0$. We obtain $-4&lt;3-k&lt;4$, that is $-1&lt;k&lt;7$.</p><p>For the left-hand inequality we have $-3x^2-3x-3&lt;x^2+kx+1$, that is \\[4x^2+(k+3)x+4&gt;0.\\] In the same way we need $(k+3)^2-64&lt;0$. Then $-8&lt;k+3&lt;8$, and we get $-11&lt;k&lt;5$.</p><p>Both inequalities must hold, so we take the values of $k$ common to the two ranges, namely $-1&lt;k&lt;5$. This is option E.</p>",
   "tags": [
    "quad",
    "ineq"
@@ -75,7 +75,7 @@
    "$\\dfrac{175}{6}$"
   ],
   "ans": "A",
-  "sol": "<p>Computing directly, $u_1=2$, $u_2=\\frac13$, $u_3=-\\frac12$, $u_4=-3$ and $u_5=2$ again, so the sequence has period $4$. One full cycle sums to $2+\\frac13-\\frac12-3=-\\frac76$, and $100$ terms make exactly $25$ cycles, so the sum is $-\\frac{175}{6}$.</p>",
+  "sol": "<p>We work out the first few terms from the rule $u_{n+1}=\\dfrac{u_n-1}{u_n+1}$. Starting with $u_1=2$, we get \\[u_2=\\frac13,\\qquad u_3=-\\frac12,\\qquad u_4=-3,\\qquad u_5=2.\\]</p><p>Since $u_5=u_1$ and each term depends only on the term before, the sequence repeats every $4$ terms.</p><p>The sum of one block of four terms is \\[2+\\frac13-\\frac12-3=-\\frac76.\\] Among the first $100$ terms we have exactly $25$ such blocks. The required sum is $25\\times\\left(-\\frac76\\right)=-\\frac{175}{6}$. This is option A.</p>",
   "tags": [
    "ser",
    "inv"
@@ -96,7 +96,7 @@
    "$252$"
   ],
   "ans": "D",
-  "sol": "<p>Write $t=\\log_a b$, so that $\\log_b a=\\frac1t$ and $t+\\frac1t=\\frac{10}{3}$, giving $t=3$ or $t=\\frac13$. Since $a>b>1$ we need $b=a^t&lt;a$, so $t&lt;1$ and $t=\\frac13$, that is $b=a^{1/3}$. Then $ab=a^{4/3}=256=2^8$, so $a=2^6=64$ and $b=4$. Hence $a-b=60$. The other root $t=3$ gives $(a,b)=(4,64)$, which has $a&lt;b$ and is excluded.</p>",
+  "sol": "<p>Let $t=\\log_a b$. Then $\\log_b a=\\dfrac1t$, and the equation becomes $t+\\dfrac1t=\\dfrac{10}{3}$. Multiplying by $3t$ and rearranging, we get \\[3t^2-10t+3=0,\\qquad\\text{that is}\\qquad(3t-1)(t-3)=0.\\]</p><p>Since $a&gt;b&gt;1$, we have $0&lt;\\log_a b&lt;\\log_a a=1$. Consequently $t=\\frac13$, which means $b=a^{1/3}$.</p><p>Substituting into $ab=256$, we obtain $a^{4/3}=2^8$. Raising both sides to the power $\\frac34$, we find $a=2^6=64$, and then $b=4$. Hence $a-b=60$, which is option D.</p><p>The other root $t=3$ leads to $a=4$ and $b=64$. Then $a-b=-60$, but these values break the condition $a&gt;b$.</p>",
   "tags": [
    "exp"
   ],
@@ -116,7 +116,7 @@
    "$12$"
   ],
   "ans": "D",
-  "sol": "<p>Moving everything to one side and pairing, $\\sin^2x-\\cos^2x$ is $-\\cos2x$ and $\\sin^22x-\\cos^22x$ is $-\\cos4x$, so the equation is $\\cos2x+\\cos4x=0$. Writing $\\cos4x=2\\cos^22x-1$, we get $2\\cos^22x+\\cos2x-1=0$, which factorises as $(2\\cos2x-1)(\\cos2x+1)=0$. For $0^\\circ\\le x&lt;360^\\circ$ we have $0^\\circ\\le2x&lt;720^\\circ$. Then $\\cos2x=\\frac12$ gives $2x=60^\\circ,300^\\circ,420^\\circ,660^\\circ$, that is $x=30^\\circ,150^\\circ,210^\\circ,330^\\circ$, and $\\cos2x=-1$ gives $2x=180^\\circ,540^\\circ$, that is $x=90^\\circ,270^\\circ$. These are all different, so there are $6$ solutions in total.</p>",
+  "sol": "<p>We move all the terms to one side and pair them by angle: \\[(\\cos^2x-\\sin^2x)+(\\cos^22x-\\sin^22x)=0.\\] By the double angle formula $\\cos^2\\theta-\\sin^2\\theta=\\cos2\\theta$, the equation is \\[\\cos2x+\\cos4x=0.\\]</p><p>Since $\\cos4x=2\\cos^22x-1$, we have $2\\cos^22x+\\cos2x-1=0$, which factorises as \\[(2\\cos2x-1)(\\cos2x+1)=0.\\]</p><p>Note that $0^\\circ\\le x&lt;360^\\circ$ means $0^\\circ\\le2x&lt;720^\\circ$, and we look for $2x$ over two full turns.</p><p>If $\\cos2x=\\frac12$, then $2x=60^\\circ,300^\\circ,420^\\circ,660^\\circ$, which means $x=30^\\circ,150^\\circ,210^\\circ,330^\\circ$.</p><p>If $\\cos2x=-1$, then $2x=180^\\circ,540^\\circ$, whence $x=90^\\circ,270^\\circ$.</p><p>These six values are all different. Thus there are $6$ solutions, and the answer is D.</p>",
   "tags": [
    "trg"
   ],
@@ -136,7 +136,7 @@
    "$12$"
   ],
   "ans": "C",
-  "sol": "<p>The polynomial $p(x)-x$ is cubic and vanishes at $x=1,2,3$, so $p(x)-x=a(x-1)(x-2)(x-3)$ for some constant $a$. Putting $x=4$ gives $5-4=6a$, so $a=\\frac16$. Then $p(5)=5+\\frac16\\cdot4\\cdot3\\cdot2=9$.</p>",
+  "sol": "<p>We are given that $p(x)=x$ at $x=1,2,3$. Then the cubic $p(x)-x$ is zero at these three points. By the factor theorem, \\[p(x)-x=a(x-1)(x-2)(x-3)\\] for some constant $a$.</p><p>We use the fourth condition to find $a$. Putting $x=4$, we get $5-4=a\\cdot3\\cdot2\\cdot1$, and therefore $a=\\frac16$.</p><p>Now we put $x=5$ and obtain \\[p(5)=5+\\frac16\\cdot4\\cdot3\\cdot2=9.\\] This is option C.</p>",
   "tags": [
    "poly"
   ],
@@ -156,7 +156,7 @@
    "$6$"
   ],
   "ans": "E",
-  "sol": "<p>Substitute $u=x-1$. Then $x^2-2x=(x-1)^2-1=u^2-1$, and the equation reads $\\left|u^2-1\\right|=|u|$, so $u^2-1=u$ or $u^2-1=-u$. These are $u^2-u-1=0$ and $u^2+u-1=0$, each with discriminant $5$, giving four distinct real values of $u$ and hence four real solutions for $x$.</p>",
+  "sol": "<p>Two real numbers have the same modulus exactly when they are equal or one is the negative of the other. Hence \\[x^2-2x=x-1\\qquad\\text{or}\\qquad x^2-2x=-(x-1).\\]</p><p>The first equation is $x^2-3x+1=0$, with roots $x=\\dfrac{3\\pm\\sqrt5}{2}$. The second is $x^2-x-1=0$, with roots $x=\\dfrac{1\\pm\\sqrt5}{2}$.</p><p>These four numbers are all different. It follows that the equation has $4$ real solutions, which is option E.</p>",
   "tags": [
    "root",
    "sym"
@@ -177,7 +177,7 @@
    "$\\dfrac56$"
   ],
   "ans": "D",
-  "sol": "<p>The ordered triples $(a,b,c)$ of dice scores with $a+b+c=10$ number $27$: there are $\\binom92=36$ ways to write $10$ as an ordered sum of three positive integers, and $3\\times\\binom32=9$ of these have a part exceeding $6$. Among the $27$, the triples with all scores different come from the sets $\\{1,3,6\\}$, $\\{1,4,5\\}$ and $\\{2,3,5\\}$, each in $6$ orders, giving $18$. The conditional probability is $\\frac{18}{27}=\\frac23$.</p>",
+  "sol": "<p>All ordered outcomes of the three dice are equally likely. We count the outcomes with total $10$, and then count how many of these have three different scores.</p><p>We list the sets of three scores from $1$ to $6$ with total $10$. With three different scores we have $\\{1,3,6\\}$, $\\{1,4,5\\}$ and $\\{2,3,5\\}$. With a repeated score we have $\\{2,2,6\\}$, $\\{2,4,4\\}$ and $\\{3,3,4\\}$.</p><p>Three different scores can be shared among the dice in $3!=6$ ways, whereas a set with one repeated score can be arranged in only $3$ ways. Hence there are $3\\times6=18$ outcomes with all scores different and $3\\times3=9$ outcomes with a repeat.</p><p>The required probability is \\[\\frac{18}{18+9}=\\frac23.\\] This is option D.</p><p>If we counted the six sets as equally likely, we would get $\\frac12$. This is wrong because the sets do not occur equally often.</p>",
   "tags": [
    "cnt"
   ],
@@ -197,7 +197,7 @@
    "$3080$"
   ],
   "ans": "B",
-  "sol": "<p>The coefficient of $x^2$ in $(1+x)^k$ is $\\binom k2$, so the required coefficient is $\\sum_{k=2}^{20}\\binom k2=\\binom{21}3=1330$ by the hockey-stick identity. Alternatively, the sum is a geometric series equal to $\\frac{(1+x)^{21}-(1+x)^2}{x}$, and the coefficient of $x^2$ there is the coefficient of $x^3$ in $(1+x)^{21}$, namely $\\binom{21}3$.</p>",
+  "sol": "<p>The expression is a geometric series with first term $(1+x)^2$ and common ratio $1+x$. The powers run from $2$ to $20$, so there are $19$ terms. For $x\\ne0$ its sum is \\[\\frac{(1+x)^2\\left((1+x)^{19}-1\\right)}{(1+x)-1}=\\frac{(1+x)^{21}-(1+x)^2}{x}.\\]</p><p>Because we divide by $x$, the coefficient of $x^2$ in the sum is the coefficient of $x^3$ in the numerator. The term $(1+x)^2$ has no $x^3$ term. Hence the coefficient is \\[\\binom{21}{3}=\\frac{21\\times20\\times19}{6}=1330.\\] This is option B.</p>",
   "tags": [
    "bin",
    "tel"
@@ -218,7 +218,7 @@
    "$4$"
   ],
   "ans": "C",
-  "sol": "<p>The gradient of the curve at $P$ is $2a$, so the normal has gradient $-\\frac{1}{2a}$ and equation $y-a^2=-\\frac{1}{2a}(x-a)$. Meeting this with $y=x^2$ gives $(x-a)(x+a)=-\\frac{1}{2a}(x-a)$, and discarding the root $x=a$ leaves $x=-a-\\frac{1}{2a}$ for $Q$. Its $y$-coordinate is \\[\\left(a+\\frac{1}{2a}\\right)^2=a^2+1+\\frac{1}{4a^2}=\\left(a-\\frac{1}{2a}\\right)^2+2,\\] which is at least $2$, with equality when $a=\\frac{1}{2a}$, that is $a=\\frac{1}{\\sqrt2}$. The least $y$-coordinate is therefore $2$.</p>",
+  "sol": "<p>Since $\\dfrac{dy}{dx}=2x$, the gradient of the curve at $P$ is $2a$. The normal is perpendicular to the tangent. Its gradient is therefore $-\\dfrac{1}{2a}$ and its equation is \\[y-a^2=-\\frac{1}{2a}(x-a).\\]</p><p>To find where the normal meets the curve again, we substitute $y=x^2$: \\[(x-a)(x+a)=-\\frac{1}{2a}(x-a).\\] At $Q$ we have $x\\ne a$, so we may divide by $x-a$. We obtain $x+a=-\\dfrac{1}{2a}$, that is $x=-a-\\dfrac{1}{2a}$.</p><p>Consequently the $y$-coordinate of $Q$ is \\[\\left(a+\\frac{1}{2a}\\right)^2=a^2+1+\\frac{1}{4a^2}=\\left(a-\\frac{1}{2a}\\right)^2+2.\\]</p><p>A square is never negative, so this value is at least $2$. Equality holds when $a=\\dfrac{1}{2a}$, that is $a=\\dfrac{1}{\\sqrt2}$, which is allowed since $a&gt;0$. The least value is $2$, and the answer is C.</p>",
   "tags": [
    "diff",
    "ineq",
@@ -240,7 +240,7 @@
    "$\\dfrac{44}{3}$"
   ],
   "ans": "F",
-  "sol": "<p>The line meets the curve where $x^2-4=5$, so at $x=\\pm3$; the branch $4-x^2=5$ has no solutions. The area is $\\int_{-3}^{3}\\left(5-\\left|x^2-4\\right|\\right)dx=30-\\int_{-3}^{3}\\left|x^2-4\\right|dx$. By symmetry the last integral is $2\\left(\\int_0^2(4-x^2)\\,dx+\\int_2^3(x^2-4)\\,dx\\right)=2\\left(\\frac{16}{3}+\\frac73\\right)=\\frac{46}{3}$, so the area is $30-\\frac{46}{3}=\\frac{44}{3}$.</p>",
+  "sol": "<p>First we find where the line meets the curve, which means solving $\\left|x^2-4\\right|=5$. From $x^2-4=5$ we get $x=\\pm3$. The case $x^2-4=-5$ has no real solutions.</p><p>Between $x=-3$ and $x=3$ the line lies on or above the curve. The area is therefore \\[\\int_{-3}^{3}\\left(5-\\left|x^2-4\\right|\\right)dx=30-\\int_{-3}^{3}\\left|x^2-4\\right|dx.\\]</p><p>The expression $x^2-4$ changes sign at $x=\\pm2$, so we split the integral there. By symmetry about the $y$-axis, \\[\\int_{-3}^{3}\\left|x^2-4\\right|dx=2\\left(\\int_0^2(4-x^2)\\,dx+\\int_2^3(x^2-4)\\,dx\\right).\\]</p><p>The two integrals equal $\\dfrac{16}{3}$ and $\\dfrac73$, so the total is $2\\times\\dfrac{23}{3}=\\dfrac{46}{3}$. Consequently the area is $30-\\dfrac{46}{3}=\\dfrac{44}{3}$. This is option F.</p>",
   "tags": [
    "arint"
   ],
@@ -260,7 +260,7 @@
    "$13$"
   ],
   "ans": "B",
-  "sol": "<p>Write the list in order as $a\\le b\\le c\\le d\\le e\\le f$. The total is $6\\times7=42$ and the five numbers left after removing $f$ total $5\\times5.6=28$, so $f=14$. The median of the five remaining numbers is $c$, so $c=6$, and the original median is $\\frac{c+d}{2}=6$, so $d=6$ as well. Hence $a+b+e=28-12=16$ with $a\\le b\\le6$ and $e\\ge6$. The range is $14-a$, so we want $a$ as large as possible. Since $a\\le b$ and $e\\ge6$, we have $2a\\le a+b=16-e\\le10$, so $a\\le5$. The list $5,5,6,6,6,14$ satisfies every condition, so the least range is $14-5=9$. The tempting answer $8$ comes from taking $a=6$, but then $a+b+e\\ge18$, which is too large.</p>",
+  "sol": "<p>Let the numbers in order be $a\\le b\\le c\\le d\\le e\\le f$. The six numbers have total $6\\times7=42$. After we remove $f$, the other five have total $5\\times5.6=28$. Hence $f=42-28=14$.</p><p>The median of the five remaining numbers is the third one, that is $c=6$. The median of the original six numbers is $\\dfrac{c+d}{2}=6$, and therefore $d=6$ as well.</p><p>It follows that $a+b+e=28-c-d=16$, where $a\\le b\\le6$ and $e\\ge6$.</p><p>The range is $14-a$, and we want $a$ to be as large as possible. Since $e\\ge6$, we have $a+b\\le10$. We also have $a\\le b$, which means $2a\\le a+b\\le10$ and $a\\le5$.</p><p>The list $5,5,6,6,6,14$ satisfies every condition. So the least range is $14-5=9$, which is option B.</p><p>The answer $8$ comes from taking $a=6$. This is impossible, because then $a+b+e$ would be at least $18$.</p>",
   "tags": [
    "sym"
   ],
@@ -280,7 +280,7 @@
    "infinitely many"
   ],
   "ans": "F",
-  "sol": "<p>We need $x\\ge1$; put $t=\\sqrt{x-1}\\ge0$, so $x=t^2+1$. Then $x+3-4\\sqrt{x-1}=t^2-4t+4=(t-2)^2$ and $x+8-6\\sqrt{x-1}=(t-3)^2$, so the equation is $|t-2|+|t-3|=1$. The sum of distances from $t$ to $2$ and to $3$ equals $1$ exactly when $t$ lies between them, so $2\\le t\\le3$, that is $5\\le x\\le10$. Every $x$ in that interval works.</p>",
+  "sol": "<p>We need $x\\ge1$ for $\\sqrt{x-1}$ to be defined. Let $t=\\sqrt{x-1}$, where $t\\ge0$ and $x=t^2+1$.</p><p>The expressions under the outer square roots become perfect squares: \\[x+3-4\\sqrt{x-1}=t^2-4t+4=(t-2)^2,\\] \\[x+8-6\\sqrt{x-1}=t^2-6t+9=(t-3)^2.\\]</p><p>Since $\\sqrt{y^2}=|y|$, the equation is \\[|t-2|+|t-3|=1.\\] The left-hand side is the sum of the distances from $t$ to $2$ and to $3$. These two points are $1$ apart, and the sum equals $1$ exactly when $t$ lies between them, and is larger otherwise.</p><p>Thus $2\\le t\\le3$. Then $4\\le x-1\\le9$, that is $5\\le x\\le10$. Every real number in this interval is a solution, and we have infinitely many solutions. This is option F.</p><p>Writing $\\sqrt{(t-2)^2}$ as $t-2$ without the modulus is the mistake to avoid here.</p>",
   "tags": [
    "sym",
    "root"
@@ -301,7 +301,7 @@
    "$671$"
   ],
   "ans": "B",
-  "sol": "<p>For $k=1,2,\\dots,9$, the value $\\lfloor\\sqrt n\\rfloor$ equals $k$ for $k^2\\le n\\le(k+1)^2-1$, which is $2k+1$ values of $n$. These contribute $\\sum_{k=1}^{9}k(2k+1)=2\\sum k^2+\\sum k=2\\cdot285+45=615$. The term $n=100$ contributes $10$, giving $625$.</p>",
+  "sol": "<p>We group the values of $n$ according to the value of $\\lfloor\\sqrt n\\rfloor$. We have $\\lfloor\\sqrt n\\rfloor=k$ exactly when $k^2\\le n&lt;(k+1)^2$. The number of such integers $n$ is $(k+1)^2-k^2=2k+1$.</p><p>For $k=1,2,\\dots,9$ these blocks cover $n=1$ to $n=99$. Their total contribution is \\[\\sum_{k=1}^{9}k(2k+1)=2\\sum_{k=1}^{9}k^2+\\sum_{k=1}^{9}k=2\\times285+45=615.\\]</p><p>The last term, $n=100$, contributes $\\sqrt{100}=10$. The full sum is $625$, which is option B.</p>",
   "tags": [
    "ser",
    "cnt"
@@ -322,7 +322,7 @@
    "$\\mathrm{f}(x)\\le\\dfrac43$"
   ],
   "ans": "D",
-  "sol": "<p>Let $t=2^x$, so $t$ takes every positive value and $\\mathrm{f}(x)=\\dfrac{4t}{t^2-t+4}$. The denominator is $\\left(t-\\frac12\\right)^2+\\frac{15}{4}>0$, so $\\mathrm{f}(x)>0$ for every $x$. A value $y>0$ is taken exactly when $yt^2-(y+4)t+4y=0$ has a positive root. The product of the roots is $4$ and their sum is $\\frac{y+4}{y}$, both positive, so any real roots are positive, and real roots exist when $(y+4)^2-16y^2\\ge0$. For $y>0$ this is $y+4\\ge4y$, that is $y\\le\\frac43$. At $y=\\frac43$ we get $t=2$, so $x=1$ and the value $\\frac43$ is attained. As $t\\to0$ or $t\\to\\infty$ the values tend to $0$ without reaching it, so the set of values is $0&lt;\\mathrm{f}(x)\\le\\frac43$. Option C is the trap: the discriminant condition alone gives $-\\frac45\\le y\\le\\frac43$, but the negative values need a negative $t$, which $2^x$ never is.</p>",
+  "sol": "<p>Let $t=2^x$. As $x$ runs over all real numbers, $t$ takes every positive value, and \\[\\mathrm{f}(x)=\\frac{4t}{t^2-t+4}.\\]</p><p>The denominator equals $\\left(t-\\frac12\\right)^2+\\frac{15}{4}$, which is positive. The numerator is also positive, and we have $\\mathrm{f}(x)&gt;0$ for every $x$.</p><p>Now let $y&gt;0$. The number $y$ is a value of $\\mathrm{f}$ exactly when the equation $\\dfrac{4t}{t^2-t+4}=y$, that is \\[yt^2-(y+4)t+4y=0,\\] has a positive root $t$. The product of the roots is $4$ and their sum is $\\dfrac{y+4}{y}$. Both are positive, so any real roots are positive.</p><p>Thus we only need the roots to be real, which means $(y+4)^2-16y^2\\ge0$. Since $y&gt;0$, this is equivalent to $y+4\\ge4y$, that is $y\\le\\dfrac43$.</p><p>The set of values is therefore $0&lt;\\mathrm{f}(x)\\le\\dfrac43$, and the answer is D. The value $\\dfrac43$ is attained at $t=2$, that is $x=1$, while $0$ is never attained.</p><p>We would reach option C by using the discriminant alone, as we would then get $-\\frac45\\le y\\le\\frac43$. A negative value of $y$ would need a negative $t$, but $2^x$ is always positive.</p>",
   "tags": [
    "exp",
    "quad",
@@ -344,7 +344,7 @@
    "$x=\\dfrac\\pi6$ or $x=\\dfrac{5\\pi}6$ or $x=\\dfrac{3\\pi}2$"
   ],
   "ans": "B",
-  "sol": "<p>Using $\\cos2x=1-2\\sin^2x$, the inequality becomes $2\\sin^2x+\\sin x-1\\ge0$. Writing $s=\\sin x$, the quadratic $2s^2+s-1=(2s-1)(s+1)$ has roots $s=-1$ and $s=\\frac12$, so it is non-negative when $s\\le-1$ or $s\\ge\\frac12$. Since $\\sin x\\ge-1$ always, we need $\\sin x\\ge\\frac12$ or $\\sin x=-1$. On $[0,2\\pi]$ the first gives $\\frac\\pi6\\le x\\le\\frac{5\\pi}6$ and the second gives the single point $x=\\frac{3\\pi}2$. Forgetting the isolated point is the common slip.</p>",
+  "sol": "<p>Using $\\cos2x=1-2\\sin^2x$, the inequality $\\sin x\\ge\\cos2x$ becomes $2\\sin^2x+\\sin x-1\\ge0$. This factorises as \\[(2\\sin x-1)(\\sin x+1)\\ge0.\\]</p><p>We know that $\\sin x+1\\ge0$ for every $x$. If $\\sin x+1=0$, then the product is zero and the inequality holds. Otherwise $\\sin x+1&gt;0$, and we need $2\\sin x-1\\ge0$, that is $\\sin x\\ge\\frac12$.</p><p>On the interval $0\\le x\\le2\\pi$, the condition $\\sin x\\ge\\frac12$ holds for $\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$. The condition $\\sin x=-1$ holds only at $x=\\dfrac{3\\pi}2$.</p><p>Hence the solution set is $\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$ together with the single point $x=\\dfrac{3\\pi}2$. This is option B.</p><p>Option A misses this single point, which happens if we divide by $\\sin x+1$ without checking when it is zero.</p>",
   "tags": [
    "trg",
    "ineq"
@@ -366,7 +366,7 @@
    "$4$"
   ],
   "ans": "C",
-  "sol": "<p>Let $d$ be the perpendicular distance from $O$ to the line. Since the line passes through $P$, which is at distance $1$ from $O$, we have $0\\le d\\le1$. The chord has length $2\\sqrt{4-d^2}$, so the area is $d\\sqrt{4-d^2}=\\sqrt{d^2(4-d^2)}$. As a function of $d^2$ this is a downward parabola with vertex at $d^2=2$, so on $0\\le d\\le1$ it is increasing and the maximum is at $d=1$, giving area $\\sqrt3$. The tempting answer $2$ would require a right angle at $O$, which needs $d=\\sqrt2$, out of reach.</p>",
+  "sol": "<p>Let $d$ be the perpendicular distance from $O$ to the line. The line passes through $P$, and $OP=1$. The perpendicular distance is the shortest distance from $O$ to the line, which means $0\\le d\\le1$.</p><p>The circle has radius $2$. By Pythagoras, half of the chord $AB$ has length $\\sqrt{4-d^2}$. The triangle $OAB$ has base $AB$ and height $d$, and its area is \\[\\tfrac12\\times2\\sqrt{4-d^2}\\times d=\\sqrt{d^2(4-d^2)}.\\]</p><p>We have \\[d^2(4-d^2)=4-(d^2-2)^2,\\] which increases as $d^2$ increases from $0$ to $2$. Since $d^2\\le1$, the largest value occurs at $d=1$. There the area is $\\sqrt3$, and the answer is C.</p><p>The answer $2$ would need $d=\\sqrt2$, that is a right angle at $O$. No line through $P$ is that far from $O$.</p>",
   "tags": [
    "circ",
    "ineq"
@@ -388,7 +388,7 @@
    "No such line exists."
   ],
   "ans": "A",
-  "sol": "<p>If $\\ell$ has equation $y=mx+c$ and touches the curve at $x=p$ and $x=q$, then $x^4-4x^3+2x^2-mx-c=(x-p)^2(x-q)^2$ identically. Expanding the right-hand side and comparing coefficients of $x^3$ gives $p+q=2$, and comparing $x^2$ gives $p^2+4pq+q^2=2$, so $(p+q)^2+2pq=2$ and $pq=-1$. The coefficient of $x$ on the right is $-2pq(p+q)=4$, so $-m=4$ and $m=-4$. For completeness, $c=-p^2q^2=-1$, and $p,q$ are the real roots of $t^2-2t-1=0$, so the line $y=-4x-1$ does exist.</p>",
+  "sol": "<p>Let $\\ell$ have equation $y=mx+c$, and consider the difference \\[x^4-4x^3+2x^2-mx-c.\\] Since $\\ell$ is a tangent at two distinct points, this quartic has two different repeated roots. Its leading coefficient is $1$, so it is the square of a quadratic with two distinct roots. It follows that \\[x^4-4x^3+2x^2-mx-c=(x^2+px+q)^2\\] for some constants $p$ and $q$.</p><p>Expanding the right-hand side, we get \\[x^4+2px^3+(p^2+2q)x^2+2pqx+q^2.\\]</p><p>Comparing the coefficients of $x^3$, we have $2p=-4$, which means $p=-2$. Comparing the coefficients of $x^2$, we have $4+2q=2$, and $q=-1$. Then from the coefficients of $x$ we have $-m=2pq=4$. This means that $m=-4$, and the answer is A.</p><p>We check that such a line exists. From the constant terms we get $c=-1$, and $x^2-2x-1=0$ has the two distinct real roots $1\\pm\\sqrt2$. So $y=-4x-1$ touches the curve at two points.</p>",
   "tags": [
    "poly",
    "diff"
@@ -409,7 +409,7 @@
    "$20$"
   ],
   "ans": "E",
-  "sol": "<p>Since $f(2)=10$ and $f$ is increasing, $f^{-1}$ maps $[0,10]$ onto $[0,2]$. The graph of $f^{-1}$ is the reflection of the graph of $f$ in $y=x$, so the area under $f^{-1}$ from $0$ to $10$ equals the area between the graph of $f$ and the $y$-axis for $0\\le y\\le10$, which is the $2\\times10$ rectangle minus the area under $f$ from $0$ to $2$. Hence $\\int_0^{10}f^{-1}(x)\\,dx=20-\\int_0^2\\left(x^3+x\\right)dx=20-(4+2)=14$.</p>",
+  "sol": "<p>We have $f(0)=0$ and $f(2)=2^3+2=10$, and $f$ is increasing. Hence $f^{-1}(x)$ increases from $0$ to $2$ as $x$ goes from $0$ to $10$.</p><p>The graph of $f^{-1}$ is the reflection of the graph of $f$ in the line $y=x$. Then the area under $f^{-1}$ from $0$ to $10$ equals the area between the graph of $f$ and the $y$-axis for $0\\le y\\le10$.</p><p>This area is what remains of the rectangle with width $2$ and height $10$ after we remove the area under $f$ from $0$ to $2$. This means that \\[\\int_0^{10}f^{-1}(x)\\,dx=20-\\int_0^2\\left(x^3+x\\right)dx.\\]</p><p>The last integral equals $4+2=6$, so the value is $20-6=14$. This is option E.</p>",
   "tags": [
    "arint",
    "sym"

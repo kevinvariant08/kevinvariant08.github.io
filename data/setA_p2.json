@@ -13,7 +13,7 @@
    "For every real number $x$, there exists a real number $y$ such that $x\\ge y$ or $x^2\\ge y^2$."
   ],
   "ans": "C",
-  "sol": "<p>The statement has the shape &ldquo;for every $x$ there exists $y$ such that (if $A$ then $B$)&rdquo;. Negating it swaps each quantifier and negates the inside: &ldquo;there exists $x$ such that for every $y$, not (if $A$ then $B$)&rdquo;. An implication fails exactly when its hypothesis holds and its conclusion fails, so &ldquo;not (if $A$ then $B$)&rdquo; is &ldquo;$A$ and not $B$&rdquo;. The negation is therefore: there exists $x$ such that for every $y$, $x&lt;y$ and $x^2\\ge y^2$. As a sanity check, the original statement is true (given $x$, take $y=x-1$, so the hypothesis $x&lt;y$ fails and the implication holds), and the negation is visibly false, since no $x$ satisfies $x&lt;y$ for every $y$. Option A keeps the implication, B keeps the wrong quantifier order, D has two existentials, and E, F negate a different statement.</p>",
+  "sol": "<p>The statement has the form &ldquo;for every $x$ there exists $y$ such that, if $A$, then $B$&rdquo;. Here $A$ is $x&lt;y$ and $B$ is $x^2&lt;y^2$.</p><p>To negate the statement, we change &ldquo;for every&rdquo; to &ldquo;there exists&rdquo; and &ldquo;there exists&rdquo; to &ldquo;for every&rdquo;, keep the order of $x$ and $y$, and negate the final part.</p><p>An implication &ldquo;if $A$, then $B$&rdquo; is false only when $A$ is true and $B$ is false. Thus its negation is &ldquo;$A$ and not $B$&rdquo;, which here reads $x&lt;y$ and $x^2\\ge y^2$.</p><p>Therefore the negation is that there exists a real number $x$ such that for every real number $y$, $x&lt;y$ and $x^2\\ge y^2$. This is option C.</p><p>As a check, the original statement is true, because we may take $y=x-1$ and then $x&lt;y$ is false. The negation is false, since no $x$ is less than every real number $y$. Option A is wrong because it keeps an &ldquo;if&rdquo; inside the negation.</p>",
   "tags": [
    "log"
   ],
@@ -35,7 +35,7 @@
    "I, II, III and IV"
   ],
   "ans": "D",
-  "sol": "<p>A counterexample must satisfy the hypothesis and fail the conclusion. In I, $x+y=0$ and $xy=-2$ are integers while neither $x$ nor $y$ is: a counterexample. In II the product is $\\frac14$, and in III it is $\\frac34$, so in both the hypothesis fails and nothing is tested. In IV, $x+y=4$ and $xy=4-3=1$, both integers, while $x$ and $y$ are irrational: a counterexample.</p>",
+  "sol": "<p>A counterexample to &ldquo;if $H$, then $C$&rdquo; is a case where $H$ is true and $C$ is false. Here we need $x+y$ and $xy$ to be integers, while at least one of $x$ and $y$ is not an integer.</p><p>For I, we have $x+y=0$ and $xy=-2$. Both are integers, but $\\sqrt2$ is not. Thus I is a counterexample.</p><p>For II, the product is $\\frac14$, which is not an integer. The hypothesis is false, and II is not a counterexample.</p><p>For III, the product is $\\frac34$. Again the hypothesis is false, and III is not a counterexample, even though $x+y=2$.</p><p>For IV, we have $x+y=4$ and $xy=(2+\\sqrt3)(2-\\sqrt3)=4-3=1$. Both are integers, but $x$ and $y$ are irrational. This means that IV is a counterexample.</p><p>The counterexamples are I and IV only, which is option D.</p>",
   "tags": [
    "log",
    "prf"
@@ -56,7 +56,7 @@
    "If the door is unlocked and the green switch is off, then the red switch is on and the blue switch is off."
   ],
   "ans": "E",
-  "sol": "<p>Write $R$, $B$, $G$ for &ldquo;the red, blue, green switch is on&rdquo; and $U$ for &ldquo;the door is unlocked&rdquo;. The given fact is $\\bigl(G\\text{ or }(R\\text{ and not }B)\\bigr)\\Rightarrow U$. The only thing that must follow is its contrapositive, not $U\\Rightarrow\\text{not}\\bigl(G\\text{ or }(R\\text{ and not }B)\\bigr)$, and by De Morgan the right-hand side is $(\\text{not }G)$ and $\\bigl((\\text{not }R)\\text{ or }B\\bigr)$. That is option E. Option A is the converse. Options B and C draw conclusions stronger than the contrapositive allows: with the red and blue switches both on and the green off, the hypothesis is false and the door may be locked, which contradicts C. Options D and F are converse-type statements and need not hold.</p>",
+  "sol": "<p>We are told that if $H$ is true, then the door is unlocked, where $H$ is &ldquo;the green switch is on, or the red switch is on and the blue switch is off&rdquo;.</p><p>An implication is always equivalent to its contrapositive. Here the contrapositive is that if the door is locked, then $H$ is false.</p><p>For $H$ to be false, both of its parts must be false. Thus the green switch is off, and &ldquo;red on and blue off&rdquo; is false. The second condition means that the red switch is off or the blue switch is on.</p><p>Therefore, if the door is locked, then the green switch is off, and either the red switch is off or the blue switch is on. This is option E.</p><p>We learn nothing from the given fact about the case where $H$ is false, since the door may then be locked or unlocked. For this reason A, D and F need not be true, as each of them draws a conclusion that the fact does not support. Options B and C ask for too much. For example, with red and blue on and green off, the door may be locked although the red switch is on.</p>",
   "tags": [
    "log"
   ],
@@ -78,7 +78,7 @@
    "I, II, III and IV"
   ],
   "ans": "B",
-  "sol": "<p>&ldquo;$A$ only if $B$&rdquo; means $A\\Rightarrow B$, so $S$ is $x>2\\Rightarrow x^2>4$. Statement I says $x^2>4$ is necessary for $x>2$, which is the same implication. Statement II reverses it, and is false ($x=-3$). With the stated reading of &ldquo;unless&rdquo;, III is &ldquo;if $x\\le2$ then $x^2\\le4$&rdquo;, the inverse of $S$, and false ($x=-3$ again). Statement IV is &ldquo;if $x^2\\le4$ then $x\\le2$&rdquo;, the contrapositive of $S$, and equivalent to it.</p>",
+  "sol": "<p>The phrase &ldquo;$A$ only if $B$&rdquo; means $A\\Rightarrow B$. Hence $S$ is the implication $x&gt;2\\Rightarrow x^2&gt;4$, which is true.</p><p>Statement I says that $x^2&gt;4$ is a necessary condition for $x&gt;2$. This means that $x&gt;2$ cannot happen without $x^2&gt;4$, that is $x&gt;2\\Rightarrow x^2&gt;4$. It follows that I is equivalent to $S$.</p><p>Statement II means $x^2&gt;4\\Rightarrow x&gt;2$, which is the converse of $S$. We see from $x=-3$ that II is false, and therefore II is not equivalent to $S$.</p><p>We read &ldquo;$A$ unless $B$&rdquo; as &ldquo;if $B$ is false, then $A$ is true&rdquo;.</p><p>Thus III says that if $x\\le2$, then $x^2\\le4$. The value $x=-3$ shows that III is false, and III is not equivalent to $S$.</p><p>Statement IV says that if $x^2\\le4$, then $x\\le2$. This is the contrapositive of $S$, and therefore IV is equivalent to $S$.</p><p>The answer is I and IV only, which is option B.</p>",
   "tags": [
    "ns",
    "log"
@@ -99,7 +99,7 @@
    "$b\\le-4$ and $0&lt;c\\le3$"
   ],
   "ans": "F",
-  "sol": "<p>The equation has two distinct positive real roots exactly when the discriminant is positive, the sum of the roots $-b$ is positive and the product $c$ is positive: that is, $b&lt;0$, $c>0$ and $b^2>4c$. Option E is this condition, so it is necessary and sufficient. Options A, B and C each drop one of the three requirements, so each is necessary but not sufficient (for A take $b=-1$, $c=1$; for B take $b=5$, $c=1$; for C take $b=-1$, $c=-1$). Option D looks equivalent but is not: with $c=0$ and $b=-1$ it holds, yet the roots are $0$ and $1$, so it is necessary but not sufficient. Option F forces $b&lt;0$, $c>0$ and $b^2\\ge16>12\\ge4c$, so it is sufficient, and $b=-5$, $c=6$ (roots $2$ and $3$) shows it is not necessary.</p>",
+  "sol": "<p>Suppose the discriminant is positive, and there are two distinct real roots. Their sum is $-b$ and their product is $c$. Both roots are positive exactly when the sum and the product are positive. Thus $P$ is equivalent to \\[b&lt;0,\\qquad c&gt;0,\\qquad b^2&gt;4c.\\]</p><p>We want a condition which implies $P$ but is not implied by $P$.</p><p>Option E is exactly the condition above, and is therefore both necessary and sufficient.</p><p>Options A, B and C each leave out one of the three requirements, and we show that none of them is sufficient. For A we may take $b=-1$, $c=1$, which gives no real roots. For B we may take $b=5$, $c=1$, which gives two negative roots. For C we may take $b=-1$, $c=-1$, which gives one negative root.</p><p>Option D is not sufficient either. With $c=0$ and $b=-1$ the condition holds, but the roots are $0$ and $1$, and $0$ is not positive.</p><p>For option F, suppose $b\\le-4$ and $0&lt;c\\le3$. Then $b&lt;0$, $c&gt;0$ and $b^2\\ge16&gt;12\\ge4c$, and $P$ holds. On the other hand, for $b=-5$, $c=6$ we have the roots $2$ and $3$, although F fails. We conclude that F is sufficient but not necessary, and the answer is F.</p>",
   "tags": [
    "ns",
    "quad"
@@ -121,7 +121,7 @@
    "$20$"
   ],
   "ans": "E",
-  "sol": "<p>Count the students who miss each language: $10$ do not study French, $8$ do not study German and $6$ do not study Spanish. A student who fails to study all three belongs to at least one of these groups, so at most $10+8+6=24$ students miss a language, and at least $40-24=16$ study all three. The bound is attained when the three groups are disjoint.</p>",
+  "sol": "<p>We count the students who do not study each language. There are $40-30=10$ who do not study French, $40-32=8$ who do not study German and $40-34=6$ who do not study Spanish.</p><p>A student who does not study all three must be missing at least one language. Thus there are at most $10+8+6=24$ such students. This means that at least $40-24=16$ students study all three.</p><p>The value $16$ can be reached. This happens when no student misses two languages, so that the groups of $10$, $8$ and $6$ students do not overlap. This is option E.</p>",
   "tags": [
    "cnt",
    "ext"
@@ -140,7 +140,7 @@
    "$P$ is neither necessary nor sufficient for $Q$."
   ],
   "ans": "C",
-  "sol": "<p>If $a$, $b$, $c$ are the sides of a triangle then $a&lt;b+c$, so $a^2&lt;ab+ac$, and similarly $b^2&lt;ab+bc$ and $c^2&lt;ac+bc$. Adding gives $Q$, so $P$ is sufficient for $Q$. It is not necessary: $a=b=1$, $c=3$ gives $1+1+9=11&lt;14=2(1+3+3)$, but $1+1&lt;3$ so no triangle exists.</p>",
+  "sol": "<p>First we test whether $P$ implies $Q$. If $a$, $b$, $c$ are the sides of a triangle, then $a&lt;b+c$. Since $a&gt;0$, we may multiply by $a$ to get $a^2&lt;ab+ac$. Similarly, $b^2&lt;ab+bc$ and $c^2&lt;ac+bc$.</p><p>Adding the three inequalities, we obtain \\[a^2+b^2+c^2&lt;2(ab+bc+ca).\\] Hence $P$ is sufficient for $Q$.</p><p>Next we test whether $Q$ implies $P$. Take $a=b=1$ and $c=3$. The left-hand side of $Q$ is $11$ and the right-hand side is $2(1+3+3)=14$, and $Q$ is true. However, $1+1&lt;3$, and there is no triangle with these sides. Thus $P$ is not necessary for $Q$.</p><p>Consequently $P$ is sufficient but not necessary for $Q$, which is option C.</p>",
   "tags": [
    "ns",
    "ineq"
@@ -163,7 +163,7 @@
    "I, II and IV only"
   ],
   "ans": "H",
-  "sol": "<p>For $x\\ge1$ all three moduli open positively and $f(x)=0$; the same holds for $x\\le-1$. For $0\\le x\\le1$, $f(x)=(1-x)+(x+1)-2x=2-2x$, and by symmetry $f(x)=2+2x$ on $-1\\le x\\le0$. So the graph is a tent of height $2$ on $[-1,1]$ and zero outside. Statement I holds since $f(-x)$ is the same expression with the first two terms swapped. Statement II: $2-2|x|=1$ gives $x=\\pm\\frac12$ only. Statement III fails, since $f(x)=0$ for every $x$ with $|x|\\ge1$. Statement IV holds, with equality only at $x=0$.</p>",
+  "sol": "<p>We remove the modulus signs on each interval.</p><p>For $x\\ge1$ we have $f(x)=(x-1)+(x+1)-2x=0$. For $x\\le-1$ we have $f(x)=(1-x)+(-x-1)+2x=0$.</p><p>For $0\\le x\\le1$ we have $f(x)=(1-x)+(x+1)-2x=2-2x$. For $-1\\le x\\le0$ we similarly get $f(x)=2+2x$.</p><p>In summary, $f(x)=2-2|x|$ when $|x|\\le1$, and $f(x)=0$ when $|x|\\ge1$.</p><p>Statement I is true. When we replace $x$ by $-x$, the values of $|x-1|$ and $|x+1|$ are swapped and $|x|$ is unchanged.</p><p>Statement II is true, because $f(x)=1$ means $2-2|x|=1$, that is $x=\\pm\\frac12$.</p><p>Statement III is false, since $f(x)=0$ for every $x$ with $|x|\\ge1$, which is infinitely many values.</p><p>Statement IV is true, as $2-2|x|\\le2$ with equality only at $x=0$.</p><p>Consequently the true statements are I, II and IV only, which is option H.</p>",
   "tags": [
    "trans",
    "root"
@@ -184,7 +184,7 @@
    "$6$"
   ],
   "ans": "D",
-  "sol": "<p>(i) is false: for $x=2$ we would need $y^2=-3$. (ii) is true with $y=1$. (iii) is true with $y=-x^{1/3}$. (iv) is true with $x=0$, since $0\\le y^2$ for all $y$. (v) is false: for $y=0$ there is no $x$ with $x^2&lt;0$. (vi) is true with $x=0$. Four statements are true.</p>",
+  "sol": "<p>We check the six statements one at a time.</p><p>Statement (i) is false. For $x=2$ we would need $y^2=-3$, which no real $y$ satisfies.</p><p>Statement (ii) is true. With $y=1$ we have $xy=x$ for every $x$.</p><p>Statement (iii) is true. Given $x$, we take $y=-\\sqrt[3]{x}$, and then $y^3=-x$.</p><p>Statement (iv) is true. With $x=0$ we have $0\\le y^2$ for every $y$.</p><p>Statement (v) is false. For $y=0$ we would need $x^2&lt;0$, which is impossible.</p><p>Statement (vi) is true. With $x=0$ we have $0&lt;y^2+1$ for every $y$.</p><p>Thus four of the statements are true, and the answer is D.</p>",
   "tags": [
    "log"
   ],
@@ -206,7 +206,7 @@
    "none of them"
   ],
   "ans": "B",
-  "sol": "<p>By the third fact there is a chess club member who studies Art. By the second fact this student is not in Year 12, so by the first fact they are in Year 13. This gives I and III at once, and the same argument applied to an arbitrary Art-studying member gives IV. Statement II does not follow: the facts say nothing against a Year 12 student who does not study Art being in the club.</p>",
+  "sol": "<p>By the third fact, there is at least one member of the chess club who studies Art. We call this student Sam.</p><p>By the second fact, Sam is not in Year 12, because Sam studies Art. By the first fact, Sam is in Year 12 or Year 13, which means that Sam is in Year 13.</p><p>Statement I is true, since Sam is a Year 13 student who studies Art.</p><p>Statement III is also true, since Sam is a member of the chess club in Year 13.</p><p>Statement IV is true, because the same argument applies to every member of the chess club who studies Art.</p><p>Statement II cannot be deduced. A Year 12 student who does not study Art could be in the chess club without breaking any of the three facts.</p><p>We conclude that exactly I, III and IV can be deduced, which is option B.</p>",
   "tags": [
    "log"
   ],
@@ -228,7 +228,7 @@
    "I, II, III and IV"
   ],
   "ans": "B",
-  "sol": "<p>Statement II holds because $a/b>1$ and $b/c>1$. Statement III is AM-GM applied to the positive numbers $a-b$ and $b-c$, whose sum is $a-c$. Statement I fails for $a=4$, $b=3$, $c=1$, where the two sides are $7$ and $8$. Statement IV fails for $a=1.21$, $b=1$, $c=0.01$, where the two sides are $0.1$ and $0.9$.</p>",
+  "sol": "<p>Statement I is false. Take $a=4$, $b=3$, $c=1$. Then $a^2-b^2=7$ and $b^2-c^2=8$.</p><p>Statement II is true. Since $a&gt;b&gt;0$, we have $\\dfrac ab&gt;1$, and since $b&gt;c&gt;0$, we have $\\dfrac bc&gt;1$. Adding these, we get $\\dfrac ab+\\dfrac bc&gt;2$.</p><p>Statement III is true. Let $x=a-b$ and $y=b-c$, and note that $x+y=a-c$. Then \\[\\left(\\frac{x+y}{2}\\right)^2-xy=\\left(\\frac{x-y}{2}\\right)^2\\ge0,\\] which shows that $xy\\le\\left(\\dfrac{a-c}{2}\\right)^2$.</p><p>Statement IV is false. Take $a=1.21$, $b=1$, $c=0.01$. Then $\\sqrt a-\\sqrt b=0.1$ and $\\sqrt b-\\sqrt c=0.9$.</p><p>Therefore only II and III are necessarily true, which is option B.</p>",
   "tags": [
    "ineq"
   ],
@@ -250,7 +250,7 @@
    "none of them"
   ],
   "ans": "A",
-  "sol": "<p>If $f$ had no zero on $[0,1]$ then, being a polynomial, it would keep one sign throughout the interval and its integral could not be zero, so I holds. Statement IV holds by the substitution $u=1-x$, which maps $[0,1]$ onto itself and reverses orientation. Statements II and III both fail for $f(x)=2x-1$, which integrates to zero on $[0,1]$ while $\\int_0^1(2x-1)^2\\,dx=\\frac13$ and $\\int_0^1x(2x-1)\\,dx=\\frac16$.</p>",
+  "sol": "<p>Statement I is true. A polynomial is continuous, so if $f$ had no zero on $[0,1]$, then $f$ would be positive on the whole interval or negative on the whole interval. In either case $\\int_0^1f(x)\\,dx$ would not be zero.</p><p>For statements II and III we try $f(x)=2x-1$, which satisfies $\\int_0^1(2x-1)\\,dx=0$.</p><p>We find $\\int_0^1(2x-1)^2\\,dx=\\frac13$, so II is false.</p><p>We also find $\\int_0^1x(2x-1)\\,dx=\\frac23-\\frac12=\\frac16$, so III is false.</p><p>Statement IV is true. With $u=1-x$ we have $du=-dx$, and the limits $0$ and $1$ become $1$ and $0$. It follows that \\[\\int_0^1f(1-x)\\,dx=\\int_1^0f(u)\\,(-du)=\\int_0^1f(u)\\,du=0.\\]</p><p>The answer is I and IV only, which is option A.</p>",
   "tags": [
    "fint"
   ],
@@ -270,7 +270,7 @@
    "Neither $P$ nor $R$ is a sufficient condition for $Q$."
   ],
   "ans": "A",
-  "sol": "<p>Since $n^4-1=(n^2-1)(n^2+1)$ and $5$ is prime, $5$ divides $n^4-1$ exactly when it divides one of the factors, so $Q$ holds if and only if $P$ or $R$ holds: option A is correct. To see that the others fail, note that squares leave remainder $0$, $1$ or $4$ on division by $5$, so $P$ means $n\\equiv\\pm2$, $R$ means $n\\equiv\\pm1$ and $Q$ means $n\\not\\equiv0$. Then $n=1$ satisfies $Q$ but not $P$ (against B and D), $n=2$ satisfies $Q$ but not $R$ (against C and the second half of E), and $P$ alone is sufficient for $Q$ (against F).</p>",
+  "sol": "<p>We factorise $n^4-1=(n^2-1)(n^2+1)$. Since $5$ is prime, $5$ divides this product exactly when $5$ divides at least one of the two factors. Hence $Q$ holds if and only if at least one of $P$ and $R$ holds. This is the statement in option A.</p><p>To check the other options, we note which values of $n$ satisfy each statement. The remainder of $n^2$ on division by $5$ is $0$, $1$ or $4$. Checking the remainders of $n$, we find that $R$ holds for remainders $1$ and $4$, and $P$ holds for remainders $2$ and $3$. Also, $Q$ holds when $n$ is not a multiple of $5$.</p><p>Taking $n=1$, we see that $Q$ holds and $P$ does not, so B and D are false. Taking $n=2$, we see that $Q$ holds and $R$ does not, so C and E are false. Finally, $P$ is a sufficient condition for $Q$, so F is false.</p><p>This is option A.</p>",
   "tags": [
    "ns",
    "mod"
@@ -293,7 +293,7 @@
    "The proof is valid, and the statement is true."
   ],
   "ans": "C",
-  "sol": "<p>The statement is false: $u_n=1-\\frac1n$ is increasing but every term is below $1$. Lines (1) and (2) are correct. Line (3) is the first mistake: an infinite collection of positive numbers need not have a smallest member. For the sequence above the differences are $\\frac{1}{n(n+1)}$, which get arbitrarily small without ever reaching a minimum. Everything after line (3) is correct reasoning from a quantity $d$ that need not exist.</p>",
+  "sol": "<p>The statement is false. For example, $u_n=1-\\dfrac1n$ satisfies $u_{n+1}&gt;u_n$ for every $n$, but every term is less than $1$. In particular, no term is greater than $M=1$.</p><p>Since the statement is false, the proof must contain a mistake. Line (1) states the assumption, and line (2) is a correct definition with $d_n&gt;0$.</p><p>Line (3) is the first mistake. It assumes that the infinitely many positive numbers $d_1,d_2,d_3,\\dots$ have a smallest member, which need not be true. In our example \\[d_n=\\frac1n-\\frac1{n+1}=\\frac{1}{n(n+1)}.\\] These numbers get closer and closer to $0$, and each one is smaller than the one before, so there is no smallest.</p><p>The later lines would be correct if such a positive number $d$ existed. The answer is C, namely that the first mistake is in line (3) and the statement is false.</p>",
   "tags": [
    "prf",
    "ser"
@@ -316,7 +316,7 @@
    "none of them"
   ],
   "ans": "B",
-  "sol": "<p>Statement I is true. If $a$, $b$ and $c$ were all odd, their sum would be odd, so an even sum forces at least one of them to be even. Statement II is false, since $a=b=c=1$ makes all three pairwise sums equal to $2$. Statement III is true. Every integer leaves remainder $0$, $1$ or $2$ on division by $3$, and the squares $0^2,1^2,2^2$ leave remainders $0$, $1$ and $1$. So $a^2+b^2$ leaves remainder $0+0$, $0+1$ or $1+1$, and it is divisible by $3$ only in the first case, when $a$ and $b$ are both multiples of $3$. Statement IV is false, since $a=b=2$, $c=1$ gives $abc=4$ with none of the three divisible by $4$. The answer is I and III only.</p>",
+  "sol": "<p>Statement I is true. If $a$, $b$ and $c$ were all odd, then their sum would be odd. Thus if $a+b+c$ is even, at least one of the three is even.</p><p>Statement II is false. For $a=b=c=1$ all three pairwise sums equal $2$, but none of $a$, $b$, $c$ is even.</p><p>Statement III is true. On division by $3$ we have remainder $0$, $1$ or $2$ for any integer, and correspondingly remainder $0$, $1$ or $1$ for its square. Hence $a^2+b^2$ leaves the same remainder as $0+0$, $0+1$ or $1+1$. This remainder is $0$ only in the first case, in which $a$ and $b$ are both divisible by $3$.</p><p>Statement IV is false. For $a=b=2$ and $c=1$ we have $abc=4$, but none of $a$, $b$, $c$ is divisible by $4$. The two factors of $2$ come from different numbers.</p><p>We conclude that the true statements are I and III only, which is option B.</p>",
   "tags": [
    "mod",
    "log"
@@ -339,7 +339,7 @@
    "II and IV only"
   ],
   "ans": "F",
-  "sol": "<p>Every term is positive, so $u_{n+1}-u_n=1/u_n>0$ and I holds. Statement II fails at the boundary: $u_1^2=1&lt;2$. Statement III holds by induction, since $u_1=1$ and if $u_n\\le n$ then $u_{n+1}=u_n+1/u_n\\le n+1$, using $u_n\\ge u_1=1$. For IV, square the recurrence: $u_{n+1}^2=u_n^2+2+1/u_n^2>u_n^2+2$, so $u_n^2>2n-1$ for $n\\ge2$, and $u_n$ exceeds $100$ as soon as $2n-1>10000$.</p>",
+  "sol": "<p>We have $u_1=1$, and adding the reciprocal of a positive number to that number gives a positive result. Thus every term is positive.</p><p>Statement I is true, because $u_{n+1}-u_n=\\dfrac{1}{u_n}&gt;0$.</p><p>Statement II is false already for $n=1$, since $u_1^2=1&lt;2$.</p><p>Statement III is true, and we prove it by induction. First, $u_1=1\\le1$. Suppose that $u_n\\le n$. The sequence is increasing, so $u_n\\ge u_1=1$ which means $\\dfrac{1}{u_n}\\le1$. Then $u_{n+1}=u_n+\\dfrac{1}{u_n}\\le n+1$.</p><p>Statement IV is true. Squaring the recurrence, we get \\[u_{n+1}^2=u_n^2+2+\\frac{1}{u_n^2}&gt;u_n^2+2.\\] So $u_n^2$ grows by more than $2$ at each step. Starting from $u_1^2=1$, we get $u_n^2&gt;2n-1$ for $n\\ge2$. In particular $u_{5001}^2&gt;10001$, and therefore $u_{5001}&gt;100$.</p><p>The true statements are I, III and IV only, which is option F.</p>",
   "tags": [
    "ser",
    "ineq"
@@ -362,7 +362,7 @@
    "none of them"
   ],
   "ans": "G",
-  "sol": "<p>Since $f'\\ge0$ everywhere and vanishes at a single point, $f$ is strictly increasing, giving I. For II, $f'$ has a minimum at $x=2$, so $f''(2)=0$, and $f''(2)>0$ is impossible. For IV, $f'$ is a non-constant polynomial that is positive for all large $|x|$ in both directions, so it has even degree, and $f$ has odd degree. For III, a strictly increasing function has at most one root, and a polynomial of odd degree has at least one.</p>",
+  "sol": "<p>Statement I is true. We have $f'(x)\\ge0$ for every $x$, and $f'(x)=0$ only at the single point $x=2$. A function with these properties is strictly increasing, that is $f(x)&lt;f(y)$ whenever $x&lt;y$.</p><p>Statement II is false. Since $f'(x)\\ge0=f'(2)$, the polynomial $f'$ has a minimum at $x=2$. Hence its derivative is zero there, that is $f''(2)=0$. An example is $f(x)=(x-2)^3$.</p><p>Statement IV is true, and we prove it before III. The polynomial $f'$ is not constant, because $f'(2)=0$ while $f'(x)&gt;0$ elsewhere. Also, $f'(x)$ is positive both for large positive $x$ and for large negative $x$. It follows that $f'$ has even degree, which means that $f$ has odd degree.</p><p>Statement III is true. A polynomial of odd degree takes both positive and negative values, so $f(x)=0$ has at least one real solution. A strictly increasing function takes each value at most once, and there is exactly one.</p><p>The true statements are I, III and IV only, which is option G.</p>",
   "tags": [
    "diff",
    "poly"
@@ -385,7 +385,7 @@
    "The proof is valid, and the statement is true."
   ],
   "ans": "E",
-  "sol": "<p>Lines (1) and (2) are correct: $q$ is a function with eleven zeros. Line (3) is a true fact about polynomials. Line (4) is the first mistake. Knowing $p$ at eleven points does not bound its degree. If $p$ satisfies the condition, then so does \\[p(x)+x(x-1)(x-2)\\cdots(x-10),\\] because the added product is zero at $x=0,1,\\dots,10$, and this polynomial has degree $11$ when $p$ has degree at most $10$. The line also treats $q$ as a polynomial, which it is not, and line (5) compounds this by applying (3) to $q$. The statement itself is false. A polynomial of degree at most $10$ can be fitted through the eleven points $(n,2^n)$, just as a quadratic can be fitted through any three points with different $x$-coordinates, so some $p$ satisfies the condition. The two polynomials $p(x)$ and $p(x)+x(x-1)\\cdots(x-10)$ both satisfy the condition, and their values at $11$ differ by $11\\times10\\times\\cdots\\times1=11!\\ne0$. They cannot both equal $2^{11}$ at $x=11$, so the conclusion fails for at least one of them.</p>",
+  "sol": "<p>Lines (1) and (2) are correct, since $q$ is zero at the eleven integers from $0$ to $10$. Line (3) is a true fact about polynomials.</p><p>Line (4) is the first mistake. Knowing the values of $p$ at eleven points does not limit the degree of $p$. Indeed, if $p$ satisfies the condition, then so does \\[p(x)+x(x-1)(x-2)\\cdots(x-10),\\] because the added product is zero at $x=0,1,\\dots,10$. Line (4) also goes on to treat $q=p(x)-2^x$ as a polynomial, which it is not.</p><p>We now show that the statement is false. There is a polynomial $p$ of degree at most $10$ passing through the eleven points $(n,2^n)$, just as there is a quadratic or a line through any three points with different $x$-coordinates. Then $p(x)$ and \\[p(x)+x(x-1)\\cdots(x-10)\\] both satisfy the condition. At $x=11$ their values differ by $11!$, which is not zero. They cannot both equal $2^{11}$ there, so at least one of them is a counterexample.</p><p>The answer is E, namely that the first mistake is in line (4) and the statement is false.</p>",
   "tags": [
    "prf",
    "poly"
@@ -407,7 +407,7 @@
    "There is no way to assign truth values to the five statements consistently."
   ],
   "ans": "G",
-  "sol": "<p>Suppose exactly $f$ of the five statements are false. Then $S_k$ is true precisely when $f\\ge k$, so the true statements are $S_1,\\dots,S_f$ and the false ones are $S_{f+1},\\dots,S_5$. Hence exactly $5-f$ statements are false. Consistency requires $5-f=f$, which no integer satisfies. So no assignment of truth values is consistent. (The familiar version of this puzzle uses &ldquo;exactly $k$&rdquo;, which does have a consistent solution; the change to &ldquo;at least&rdquo; is what breaks it.)</p>",
+  "sol": "<p>Suppose that exactly $f$ of the five statements are false.</p><p>By the definition of $S_k$, we know that $S_k$ is true exactly when $k\\le f$. Therefore $S_1,\\dots,S_f$ are true and $S_{f+1},\\dots,S_5$ are false.</p><p>This shows that the number of false statements is $5-f$. But we assumed that this number is $f$, and we need $f=5-f$, that is $f=\\dfrac52$. Since $f$ must be a whole number, this is impossible.</p><p>Thus there is no consistent way to assign truth values to the five statements, and the answer is G.</p><p>The puzzle with &ldquo;exactly $k$&rdquo; in place of &ldquo;at least $k$&rdquo; does have a solution, so the wording needs to be read with care.</p>",
   "tags": [
    "log"
   ],
@@ -425,7 +425,7 @@
    "Neither of $P$ and $Q$ implies the other."
   ],
   "ans": "D",
-  "sol": "<p>Neither implication holds. Let $g(x)=2^x$, and let $f(x)=\\log_2x$ for $x>0$ with $f(x)=0$ for $x\\le0$. Then $f(g(x))=\\log_22^x=x$ for every $x$, so $P$ holds, but $g(f(-1))=g(0)=1\\ne-1$, so $Q$ fails. Swapping the roles of $f$ and $g$ in this example gives $Q$ without $P$. The underlying point is that $P$ says $g$ is injective and $f$ is surjective, while $Q$ says the reverse; only when both hold is one function the inverse of the other.</p>",
+  "sol": "<p>We give an example where $P$ is true and $Q$ is false. Let $g(x)=2^x$. Let $f(x)=\\log_2x$ for $x&gt;0$, and let $f(x)=0$ for $x\\le0$.</p><p>Since $g(x)&gt;0$, we have $f(g(x))=\\log_2\\left(2^x\\right)=x$ for every real $x$. This shows that $P$ is true.</p><p>On the other hand, $g(f(-1))=g(0)=1$, which is not $-1$. Hence $Q$ is false, which means that $P$ does not imply $Q$.</p><p>If we swap the two functions, taking $f(x)=2^x$ and letting $g$ be the logarithm extended by $0$ as above, then $Q$ is true and $P$ is false. Thus $Q$ does not imply $P$ either.</p><p>Consequently neither statement implies the other, which is option D.</p><p>We might choose C if we think only of pairs of inverse functions. In our example $g$ takes only positive values, so $g$ cannot undo $f$ at a negative number.</p>",
   "tags": [
    "log"
   ],
