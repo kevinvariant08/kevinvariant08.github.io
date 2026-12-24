@@ -116,7 +116,7 @@
     {"id":"C1-15","set":"C","paper":1,"locked":false,"options":6,"rating":6.9,"topics":["integration","functions-graphs"],"rating_used":6.9,"prior":{"b":1.23,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
     {"id":"C1-16","set":"C","paper":1,"locked":false,"options":6,"rating":6.2,"topics":["integration"],"rating_used":6.2,"prior":{"b":0.871,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
     {"id":"C1-17","set":"C","paper":1,"locked":false,"options":6,"rating":7.7,"topics":["trigonometry"],"rating_used":7.7,"prior":{"b":1.64,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
-    {"id":"C1-18","set":"C","paper":1,"locked":false,"options":6,"rating":8.7,"topics":["trigonometry","algebra"],"rating_used":8.7,"prior":{"b":2.153,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
+    {"id":"C1-18","set":"C","paper":1,"locked":false,"options":6,"rating":6.2,"topics":["trigonometry","algebra"],"rating_used":6.2,"prior":{"b":0.871,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
     {"id":"C1-19","set":"C","paper":1,"locked":false,"options":6,"rating":6.3,"topics":["integration","differentiation"],"rating_used":6.3,"prior":{"b":0.923,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
     {"id":"C1-20","set":"C","paper":1,"locked":false,"options":6,"rating":6.9,"topics":["integration","differentiation"],"rating_used":6.9,"prior":{"b":1.23,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
     {"id":"C2-1","set":"C","paper":2,"locked":false,"options":6,"rating":5.2,"topics":["logic-proof"],"rating_used":5.2,"prior":{"b":0.359,"b_sd":0.384,"a":1.327,"a_log_sd":0.3,"c":0.1667}},
