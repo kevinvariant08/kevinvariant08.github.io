@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.34]
+\tkzDefPoint(4.50000,10.50000){A}
+\tkzDefPoint(0.00000,0.00000){B}
+\tkzDefPoint(15.00000,0.00000){C}
+\tkzDefPoint(11.00000,0.00000){D}
+\tkzDefPoint(11.71875,3.28125){E}
+\tkzDefPoint(9.37500,2.62500){T}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D B,E)
+\tkzDrawSegment[aux](C,T)
+\node at (4.6250,4.3750) {\scriptsize $12$};
+\node at (6.7917,0.8750) {\scriptsize $4$};
+\node at (8.5312,5.4688) {\scriptsize $3$};
+\node at (12.0917,0.8750) {\scriptsize $x$};
+\node at (12.0312,1.9688) {\scriptsize $y$};
+\tkzDrawPoints(A,B,C,D,E,T)
+\tkzLabelPoint[above](A){\small $A$}\tkzLabelPoint[below left](B){\small $B$}\tkzLabelPoint[below right](C){\small $C$}
+\tkzLabelPoint[below](D){\small $D$}\tkzLabelPoint[above right](E){\small $E$}\tkzLabelPoint[above left=1pt](T){\small $T$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.85,line width=0.5pt]
+\tkzDefPoints{1.20000/3.60000/A, 0.00000/0.00000/B, 6.00000/0.00000/C, 1.89737/1.36754/I, 1.89737/0.00000/D, 2.71789/2.46158/E, 0.60000/1.80000/F, 3.00000/1.00000/O, 0.73762/0.64286/X, 3.26434/1.32820/Y, -1.63246/0.00000/K, 0.44044/2.85705/T, 3.00000/-2.16228/M, 3.00000/-2.69764/Oc}
+
+\tkzDrawCircle[line width=0.5pt](O,A)
+\tkzDrawCircle[line width=0.5pt](I,D)
+\begin{scope}\clip (-1.5,-0.55) rectangle (6.5,3.0);
+\tkzDrawCircle[dashed,line width=0.45pt](Oc,B)
+\end{scope}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments[line width=0.4pt](K,B K,Y K,T)
+\tkzDrawSegments[gray,line width=0.4pt](B,X X,D D,Y Y,C)
+\tkzDrawSegments[line width=1pt](T,M)
+\tkzDrawSegments[dashed](A,M)
+\tkzMarkAngle[size=0.32,line width=0.4pt](B,X,D)
+\tkzMarkAngle[size=0.32,line width=0.4pt](D,Y,C)
+\tkzDrawPoints[size=2,fill=white](A,B,C,D,E,F,I,X,Y,K,T,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left=-1pt](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left=-1pt](D){$D$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[above right=-1pt](I){$I$}
+\tkzLabelPoint[left](X){$X$}
+\tkzLabelPoint[above right=-1pt](Y){$Y$}
+\tkzLabelPoint[below](K){$K$}
+\tkzLabelPoint[above left](T){$T$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\end{document}

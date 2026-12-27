@@ -1,0 +1,35 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.36]
+\draw (0,0) rectangle (12,12);
+\draw (2,0) -- (2,12);
+\draw (8,0) -- (8,12);
+\draw (0,3) -- (12,3);
+\draw (0,5) -- (12,5);
+\fill[gray!12] (0,0) rectangle (2,3);
+\node at (1.0,1.5) {\scriptsize $10$};
+\fill[gray!12] (8,0) rectangle (12,3);
+\node at (10.0,1.5) {\scriptsize $14$};
+\fill[gray!12] (0,5) rectangle (2,12);
+\node at (1.0,8.5) {\scriptsize $18$};
+\fill[gray!12] (8,5) rectangle (12,12);
+\node at (10.0,8.5) {\scriptsize $22$};
+\fill[gray!12] (2,3) rectangle (8,5);
+\node at (5.0,4.0) {\scriptsize $16$};
+\draw (0,0) rectangle (12,12);
+\draw (2,0) -- (2,12);
+\draw (8,0) -- (8,12);
+\draw (0,3) -- (12,3);
+\draw (0,5) -- (12,5);
+\node[below] at (1.0,0) {\small $a$};
+\node[below] at (5.0,0) {\small $b$};
+\node[below] at (10.0,0) {\small $c$};
+\node[left] at (0,1.5) {\small $p$};
+\node[left] at (0,4.0) {\small $q$};
+\node[left] at (0,8.5) {\small $r$};
+\end{tikzpicture}
+\end{document}

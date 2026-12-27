@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.36]
+\tkzDefPoint(0.00000,0.00000){B}
+\tkzDefPoint(14.00000,0.00000){C}
+\tkzDefPoint(5.00000,12.00000){A}
+\tkzDefPoint(5.00000,0.00000){H}
+\tkzDefPoint(2.69231,0.00000){S1}
+\tkzDefPoint(9.15385,0.00000){S2}
+\tkzDefPoint(9.15385,6.46154){S3}
+\tkzDefPoint(2.69231,6.46154){S4}
+\tkzFillPolygon[gray!12](S4,S3,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(S1,S2,S3,S4)
+\tkzDrawSegment[aux](A,H)
+\tkzMarkRightAngle[size=0.6](A,H,C)
+\tkzLabelSegment[above left=-2pt,pos=0.3](B,A){\scriptsize $13$}
+\tkzLabelSegment[above right=-2pt,pos=0.65](C,A){\scriptsize $15$}
+\draw[|<->|,line width=0.4pt] (0,-1.1) -- node[fill=white,inner sep=1pt]{\scriptsize $5$} (5,-1.1);
+\draw[|<->|,line width=0.4pt] (5,-1.1) -- node[fill=white,inner sep=1pt]{\scriptsize $9$} (14,-1.1);
+\tkzLabelSegment[right=-1pt,pos=0.78](H,A){\scriptsize $12$}
+\tkzLabelSegment[right=-1pt,pos=0.5](S2,S3){\scriptsize $s$}
+\tkzDrawPoints(A,B,C,H)
+\tkzLabelPoint[left](B){\small $B$}\tkzLabelPoint[right](C){\small $C$}\tkzLabelPoint[above](A){\small $A$}
+\end{tikzpicture}
+\end{document}

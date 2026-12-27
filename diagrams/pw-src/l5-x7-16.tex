@@ -1,0 +1,13 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=1.0,line width=0.5pt]
+\tkzDefPoints{-0.34730/1.96962/V0, 1.14715/1.63830/V1, 1.96962/0.34730/V2, 1.63830/-1.14715/V3, 0.34730/-1.96962/V4, -1.14715/-1.63830/V5, -1.96962/-0.34730/V6, -1.63830/1.14715/V7}
+
+\tkzDrawSegments[gray,dashed,line width=0.4pt](V0,V1 V1,V2 V2,V3 V3,V4 V4,V5 V5,V6 V6,V7 V7,V0)
+\tkzDrawSegments[line width=0.9pt](V0,V2 V0,V3 V0,V4 V0,V6 V1,V2 V4,V5 V5,V6 V6,V7)
+\tkzDrawPoints[size=3.2,color=red!75!black,fill=red!75!black](V0,V1,V5,V7)
+\tkzDrawPoints[size=3.2,color=blue!70!black,fill=white,line width=0.9pt](V2,V3,V4,V6)
+\end{tikzpicture}
+\end{document}

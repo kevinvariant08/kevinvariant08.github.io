@@ -1,0 +1,26 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.75]
+\tkzDefPoints{1.80000/5.20000/A, 0.00000/0.00000/B, 7.50000/0.00000/C, 3.75000/0.00000/D, 4.65000/2.60000/E, 0.90000/2.60000/F, 3.10000/1.73333/P}
+
+\fill[black!14] (P)--(A)--(F)--cycle;
+\fill[black!14] (P)--(B)--(D)--cycle;
+\fill[black!14] (P)--(C)--(E)--cycle;
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzDrawPoints(A,B,C,D,E,F,P)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[above right](E)
+\tkzLabelPoints[left](F)
+\tkzLabelPoint[above right=1pt](P){$P$}
+\end{tikzpicture}
+\end{document}

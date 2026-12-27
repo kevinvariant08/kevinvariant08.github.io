@@ -1,0 +1,39 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}
+\tkzDefPoint(0.00000,0.00000){V0}
+\tkzDefPoint(2.16406,0.00000){V1}
+\tkzDefPoint(3.62412,1.86879){V2}
+\tkzDefPoint(3.24112,4.04089){V3}
+\tkzDefPoint(1.75195,5.12283){V4}
+\tkzDefPoint(0.24797,5.01767){V5}
+\tkzDefPoint(-0.77985,4.15523){V6}
+\tkzDefPoint(-1.19914,2.86477){V7}
+\tkzDefPoint(-0.93964,1.39308){V8}
+\tkzDrawPolygon(V0,V1,V2,V3,V4,V5,V6,V7,V8)
+\tkzMarkAngle[size=0.32](V1,V0,V8)
+\tkzLabelAngle[pos=0.68](V1,V0,V8){\scriptsize $124^\circ$}
+\tkzMarkAngle[size=0.32](V2,V1,V0)
+\tkzLabelAngle[pos=0.68](V2,V1,V0){\scriptsize $128^\circ$}
+\tkzMarkAngle[size=0.32](V3,V2,V1)
+\tkzLabelAngle[pos=0.68](V3,V2,V1){\scriptsize $132^\circ$}
+\tkzMarkAngle[size=0.32](V4,V3,V2)
+\tkzLabelAngle[pos=0.68](V4,V3,V2){\scriptsize $136^\circ$}
+\tkzMarkAngle[size=0.32](V5,V4,V3)
+\tkzLabelAngle[pos=0.68](V5,V4,V3){\scriptsize $140^\circ$}
+\tkzMarkAngle[size=0.32](V6,V5,V4)
+\tkzLabelAngle[pos=0.68](V6,V5,V4){\scriptsize $144^\circ$}
+\tkzMarkAngle[size=0.32](V7,V6,V5)
+\tkzLabelAngle[pos=0.68](V7,V6,V5){\scriptsize $148^\circ$}
+\tkzMarkAngle[size=0.32](V8,V7,V6)
+\tkzLabelAngle[pos=0.68](V8,V7,V6){\scriptsize $152^\circ$}
+\tkzMarkAngle[size=0.32](V0,V8,V7)
+\tkzLabelAngle[pos=0.68](V0,V8,V7){\scriptsize $156^\circ$}
+\tkzDrawPoints(V0,V1,V2,V3,V4,V5,V6,V7,V8)
+\end{tikzpicture}
+\end{document}

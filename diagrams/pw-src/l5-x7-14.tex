@@ -1,0 +1,24 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.8,line width=0.5pt]
+\tkzDefPoints{0.00000/0.00000/P, 2.20000/0.00000/Oc, 0.93813/1.80213/Q, 1.42045/2.72867/Qp, 3.46187/1.80213/R, 1.42045/0.73944/Rp, 2.95244/-2.06732/U, 1.42045/-0.99461/Up, 1.59091/3.05611/Qe, 3.87729/2.01839/Re, 3.30674/-2.31540/Ue, 1.42045/3.40000/L1, 1.42045/-3.00000/L2}
+
+\draw[dashed,gray,line width=0.4pt] (P) circle (2.5);
+\tkzDrawCircle(Oc,P)
+\tkzDrawSegment[line width=0.9pt](L1,L2)
+\tkzDrawSegments[gray,line width=0.35pt](P,Qe P,Re P,Ue)
+\tkzDrawPoints[size=2.4,fill=black](P,Q,R,U)
+\tkzDrawPoints[size=2.2,fill=white](Qp,Rp,Up)
+\tkzLabelPoint[left](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzLabelPoint[above right](R){$R$}
+\tkzLabelPoint[below right](U){$U$}
+\tkzLabelPoint[left](Qp){$Q'$}
+\tkzLabelPoint[left](Rp){$R'$}
+\tkzLabelPoint[left](Up){$U'$}
+\tkzLabelPoint[right](L1){$\lambda$}
+\node at (4.3,1.9) {$\omega$};
+\end{tikzpicture}
+\end{document}

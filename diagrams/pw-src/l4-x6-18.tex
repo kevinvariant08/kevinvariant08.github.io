@@ -1,0 +1,28 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.12]
+\tkzDefPoints{-1.63757/11.13018/A, -21.60000/-9.00000/B, 35.43750/-9.00000/C, 0.00000/0.00000/I, -1.45562/9.89349/KA, -12.00000/-5.00000/KB, 14.00000/-3.55556/KC}
+
+\tkzDrawPolygon(A,B,C)
+\draw (I) circle (9);
+\draw (KA) circle (1);
+\draw (KB) circle (4);
+\draw (KC) circle (5.444444);
+\draw[aux] (I) -- ++(0,9);
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](I)
+\node at ($(I)+(-0.5,4.5)$) {$9$};
+\draw[line width=0.3pt] ($(KA)+(-0.8,0.6)$) -- ($(KA)+(-6,2.2)$) node[left=-1pt] {$1$};
+\node at (KB) {$4$};
+\node at (KC) {$?$};
+\end{tikzpicture}
+\end{document}

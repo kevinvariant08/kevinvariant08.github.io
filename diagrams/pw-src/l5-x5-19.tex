@@ -1,0 +1,26 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.72,line width=0.5pt]
+\tkzDefPoints{0.00000/3.00000/A, -2.59808/-1.50000/B, 2.59808/-1.50000/C, -0.00000/-1.22693/Aa, 0.65386/0.37751/Ba, -0.98282/0.56743/Ca, -0.36357/1.36003/Ab, -1.63822/-1.05475/Bb, 1.02698/-1.11899/Cb, 5.65270/0.88653/Oa, -8.49334/12.46591/Ob, 2.89293/3.14557/Oc, -0.27046/-0.26928/X, 5.61545/6.92130/Y}
+
+\begin{scope}\clip (-3.5,-2.5) rectangle (6.5,7.6);
+\tkzDrawCircles[line width=0.5pt](Oa,A Ob,B Oc,C)
+\end{scope}
+\tkzDrawSegments[gray,line width=0.35pt](B,Aa Aa,C C,Ba Ba,A A,Ca Ca,B)
+\tkzDrawSegments[dashed,gray,line width=0.35pt](B,Ab C,Ab C,Bb A,Bb A,Cb B,Cb)
+\tkzDrawPolygon[line width=0.7pt](A,B,C)
+\tkzDrawPoints[size=2,fill=white](A,B,C,Aa,Ba,Ca,Ab,Bb,Cb)
+\tkzDrawPoints[size=2.6,fill=black](X,Y)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above=1pt](Aa){$A_1$}
+\tkzLabelPoint[right=2pt](Ba){$B_1$}
+\tkzLabelPoint[left=2pt](Ca){$C_1$}
+\tkzLabelPoint[right](Ab){$A_2$}
+\tkzLabelPoint[above left=-1pt](Bb){$B_2$}
+\tkzLabelPoint[below right=-1pt](Cb){$C_2$}
+\end{tikzpicture}
+\end{document}

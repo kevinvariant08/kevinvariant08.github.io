@@ -1,0 +1,24 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\begin{document}
+\begin{tikzpicture}
+\tkzDefPoint(0.00000,0.00000){H0}
+\tkzDefPoint(1.21244,-0.70000){H1}
+\tkzDefPoint(2.42487,0.00000){H2}
+\tkzDefPoint(2.42487,1.40000){H3}
+\tkzDefPoint(1.21244,2.10000){H4}
+\tkzDefPoint(0.00000,1.40000){H5}
+\tkzDefPoint(0.00000,0.00000){P0}
+\tkzDefPoint(0.00000,1.40000){P1}
+\tkzDefPoint(-1.33148,1.83262){P2}
+\tkzDefPoint(-2.15438,0.70000){P3}
+\tkzDefPoint(-1.33148,-0.43262){P4}
+\tkzDrawPolygon(H0,H1,H2,H3,H4,H5)
+\tkzDrawPolygon(P0,P1,P2,P3,P4)
+\tkzMarkAngle[size=0.45](H5,H4,H3)\tkzLabelAngle[pos=0.8](H5,H4,H3){\scriptsize $120^\circ$}
+\tkzMarkAngle[size=0.45](P4,P3,P2)\tkzLabelAngle[pos=0.8](P4,P3,P2){\scriptsize $108^\circ$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}
+\tkzDefPoint(0.00000,0.00000){O}
+\tkzDefPoint(0.00000,0.00000){S0}
+\tkzDefPoint(1.45000,0.00000){S1}
+\tkzDefPoint(1.45000,1.45000){S2}
+\tkzDefPoint(0.00000,1.45000){S3}
+\tkzDefPoint(0.00000,0.00000){T0}
+\tkzDefPoint(0.00000,1.45000){T1}
+\tkzDefPoint(-1.45000,1.45000){T2}
+\tkzDefPoint(-1.45000,0.00000){T3}
+\tkzDefPoint(0.00000,0.00000){D0}
+\tkzDefPoint(-1.45000,0.00000){D1}
+\tkzDefPoint(-2.70574,-0.72500){D2}
+\tkzDefPoint(-3.43074,-1.98074){D3}
+\tkzDefPoint(-3.43074,-3.43074){D4}
+\tkzDefPoint(-2.70574,-4.68647){D5}
+\tkzDefPoint(-1.45000,-5.41147){D6}
+\tkzDefPoint(-0.00000,-5.41147){D7}
+\tkzDefPoint(1.25574,-4.68647){D8}
+\tkzDefPoint(1.98074,-3.43074){D9}
+\tkzDefPoint(1.98074,-1.98074){D10}
+\tkzDefPoint(1.25574,-0.72500){D11}
+\tkzDrawPolygon(S0,S1,S2,S3)
+\tkzDrawPolygon(T0,T1,T2,T3)
+\tkzDrawPolygon(D0,D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11)
+\tkzMarkAngle[size=0.4](S1,O,S3)\tkzLabelAngle[pos=0.68](S1,O,S3){\scriptsize $90^\circ$}
+\tkzMarkAngle[size=0.4](T1,O,T3)\tkzLabelAngle[pos=0.68](T1,O,T3){\scriptsize $90^\circ$}
+\tkzMarkAngle[size=0.4](D1,O,D11)\tkzLabelAngle[pos=0.7](D1,O,D11){\scriptsize $150^\circ$}
+\tkzMarkAngle[size=0.75](D11,O,S1)\tkzLabelAngle[pos=1.05](D11,O,S1){\scriptsize $30^\circ$}
+\tkzDrawPoints(O)
+\end{tikzpicture}
+\end{document}

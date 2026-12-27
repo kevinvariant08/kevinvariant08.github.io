@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.56,line width=0.5pt]
+\tkzDefPoints{1.50000/3.00000/A, 0.00000/0.00000/B, 7.00000/0.00000/C, 2.04456/1.26361/I, 2.04456/0.00000/D, 2.64964/2.37292/E, 0.91436/1.82871/F, -4.91670/0.00000/T, -0.47550/4.07755/U, 4.17247/8.34494/V, 3.50000/0.12500/O, -0.68438/3.39849/X, 1.68160/1.54756/Y, -1.43607/0.00000/Na, 1.08707/3.22523/Nb, 2.54341/5.08682/Nc, -1.62953/4.13789/L1, 4.44514/-0.61440/L2, -2.05223/-0.78762/M1, 3.15958/5.87444/M2}
+
+\tkzDrawCircle[line width=0.5pt](O,A)
+\tkzDrawCircle[line width=0.5pt](I,D)
+\tkzDrawCircles[dashed,line width=0.45pt](Na,D Nb,E Nc,F)
+\tkzDrawSegments[gray,line width=0.35pt](T,C U,A V,A T,F U,D V,D)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments[dash dot,line width=0.45pt](M1,M2)
+\tkzLabelPoint[right](M2){$\ell$}
+\tkzDrawSegment[line width=1.0pt](L1,L2)
+\tkzDrawPoints[size=2,fill=white](A,B,C,D,E,F,T,U,V,I,O,Na,Nb,Nc)
+\tkzDrawPoints[size=2.6,fill=black](X,Y)
+\tkzLabelPoint[above right=0pt](A){$A$}
+\tkzLabelPoint[below right=-1pt](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left=1pt](F){$F$}
+\tkzLabelPoint[below left](T){$T$}
+\tkzLabelPoint[left](U){$U$}
+\tkzLabelPoint[right](V){$V$}
+\tkzLabelPoint[above right=-1pt](I){$I$}
+\tkzLabelPoint[above right=-1pt](O){$O$}
+\tkzLabelPoint[below](Na){$N$}
+\end{tikzpicture}
+\end{document}

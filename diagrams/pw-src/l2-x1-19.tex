@@ -1,0 +1,25 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.45]
+\tkzDefPoint(3.40000,8.00000){A}
+\tkzDefPoint(0.00000,0.00000){B}
+\tkzDefPoint(10.00000,0.00000){C}
+\tkzDefPoint(4.28571,0.00000){D}
+\tkzDefPoint(5.87500,5.00000){E}
+\tkzDefPoint(1.88889,4.44444){F}
+\tkzDefPoint(3.91667,3.33333){P}
+\tkzFillPolygon[gray!18](D,E,F)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzDrawPolygon[line width=0.9pt](D,E,F)
+\tkzDrawPoints(A,B,C,D,E,F,P)
+\tkzLabelPoint[above](A){\small $A$}\tkzLabelPoint[below left](B){\small $B$}\tkzLabelPoint[below right](C){\small $C$}
+\tkzLabelPoint[below](D){\small $D$}\tkzLabelPoint[above right](E){\small $E$}\tkzLabelPoint[left](F){\small $F$}
+\tkzLabelPoint[right=2pt](P){\scriptsize $P$}
+\end{tikzpicture}
+\end{document}

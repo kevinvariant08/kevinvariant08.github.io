@@ -1,0 +1,57 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}
+\tkzDefPoint(0.00000,0.00000){V0}
+\tkzDefPoint(0.71344,0.00000){V1}
+\tkzDefPoint(1.38521,0.20538){V2}
+\tkzDefPoint(2.05246,0.42218){V3}
+\tkzDefPoint(2.61196,0.81395){V4}
+\tkzDefPoint(3.16351,1.21467){V5}
+\tkzDefPoint(3.56920,1.73394){V6}
+\tkzDefPoint(3.95471,2.26454){V7}
+\tkzDefPoint(4.17012,2.85637){V8}
+\tkzDefPoint(4.36370,3.45218){V9}
+\tkzDefPoint(4.39518,4.05271){V10}
+\tkzDefPoint(4.39518,4.64915){V11}
+\tkzDefPoint(4.24686,5.20268){V12}
+\tkzDefPoint(4.07112,5.74356){V13}
+\tkzDefPoint(3.77940,6.21041){V14}
+\tkzDefPoint(3.45846,6.65214){V15}
+\tkzDefPoint(3.04994,6.99492){V16}
+\tkzDefPoint(2.62072,7.30678){V17}
+\tkzDefPoint(2.13765,7.51182){V18}
+\tkzDefPoint(1.61479,7.55757){V19}
+\tkzDefPoint(1.08823,7.55757){V20}
+\tkzDefPoint(0.56767,7.43739){V21}
+\tkzDefPoint(0.05560,7.27101){V22}
+\tkzDefPoint(-0.42145,6.99558){V23}
+\tkzDefPoint(-0.87309,6.66744){V24}
+\tkzDefPoint(-1.25783,6.24015){V25}
+\tkzDefPoint(-1.60118,5.76757){V26}
+\tkzDefPoint(-1.85554,5.22209){V27}
+\tkzDefPoint(-2.04514,4.63858){V28}
+\tkzDefPoint(-2.12216,4.01129){V29}
+\tkzDefPoint(-2.12216,3.36773){V30}
+\tkzDefPoint(-2.00765,2.71832){V31}
+\tkzDefPoint(-1.80021,2.07989){V32}
+\tkzDefPoint(-1.47878,1.47536){V33}
+\tkzDefPoint(-1.07086,0.91391){V34}
+\tkzDefPoint(-0.57395,0.41700){V35}
+\tkzDrawPolygon(V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17,V18,V19,V20,V21,V22,V23,V24,V25,V26,V27,V28,V29,V30,V31,V32,V33,V34,V35)
+\tkzDefPoint(0.97082,-0.70534){X0}
+\tkzDrawSegment[aux](V0,X0)
+\tkzMarkAngle[size=0.6](X0,V0,V1)
+\tkzLabelAngle[pos=1.4](X0,V0,V1){\scriptsize $36^\circ$}
+\tkzDrawPoints(V0)
+\tkzDefPoint(1.03305,7.98070){X18}
+\tkzDrawSegment[aux](V18,X18)
+\tkzMarkAngle[size=0.6](X18,V18,V19)
+\tkzLabelAngle[pos=1.4](X18,V18,V19){\scriptsize $18^\circ$}
+\tkzDrawPoints(V18)
+\end{tikzpicture}
+\end{document}

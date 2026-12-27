@@ -1,0 +1,23 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.085]
+\tkzDefPoint(0.00000,0.00000){O}
+\tkzDefPoint(-24.00000,-7.00000){K1}
+\tkzDefPoint(24.00000,-7.00000){K2}
+\tkzDefPoint(24.00000,7.00000){K3}
+\tkzDefPoint(-24.00000,7.00000){K4}
+\draw (O) circle (25);
+\tkzDrawPolygon(K1,K2,K3,K4)
+\tkzDrawSegment[aux](K1,K3)
+\tkzMarkRightAngle[size=2](K3,K2,K1)
+\tkzLabelSegment[below=-1pt](K1,K2){\small $a$}
+\tkzLabelSegment[right=-1pt](K2,K3){\small $b$}
+\tkzLabelSegment[above left=-3pt,pos=0.3](K1,K3){\scriptsize $50$}
+\tkzDrawPoints(O,K1,K2,K3,K4)
+\tkzLabelPoint[below right=-1pt](O){\small $O$}
+\end{tikzpicture}
+\end{document}

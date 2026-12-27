@@ -1,0 +1,29 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.85,line width=0.5pt]
+\tkzDefPoints{0.00000/0.00000/O, 2.44320/0.88925/X, 1.76607/1.62511/F1, 2.39749/-0.10970/F2, 2.64910/2.43767/L1, 3.59624/-0.16455/L2, 6.20000/-0.20000/O2, 7.61421/-0.20000/Q0, 7.20000/0.80000/Q1, 6.20000/1.21421/Q2, 5.20000/0.80000/Q3, 8.03848/1.63848/Mp, 5.77574/-0.62426/Mm, 4.36152/1.63848/Np, 6.62426/-0.62426/Nm}
+
+\draw[dashed,line width=0.45pt] (X) circle (1);
+\tkzDrawSegments(O,L1 O,L2)
+\tkzDrawSegments[gray,line width=0.4pt](O,X X,F1 X,F2)
+\tkzMarkRightAngle[size=0.15,line width=0.4pt](O,F1,X)
+\tkzMarkRightAngle[size=0.15,line width=0.4pt](X,F2,O)
+\tkzMarkAngle[size=0.8,line width=0.4pt](X,O,L1)
+\tkzLabelAngle[pos=1.05](X,O,L1){$\alpha$}
+\tkzMarkAngle[size=0.95,line width=0.4pt](L2,O,X)
+\tkzLabelAngle[pos=1.2](L2,O,X){$\alpha$}
+\tkzLabelSegment[below left=-1pt,pos=0.45](X,F1){\small $1$}
+\tkzLabelSegment[below right=-1pt,pos=0.72](O,X){\small $r$}
+\tkzDrawPoints[size=2.4,fill=black](O,X)
+\tkzDrawPoints[size=2,fill=white](F1,F2)
+\tkzLabelPoint[left](O){$O$}
+\tkzLabelPoint[right](X){$X$}
+% right panel
+\foreach \p in {Q0,Q1,Q2,Q3} {\draw[dashed,line width=0.45pt] (\p) circle (1);}
+\tkzDrawSegments[gray,line width=0.4pt](Mm,Mp Nm,Np)
+\tkzDrawPoints[size=2.4,fill=black](O2,Q0,Q1,Q2,Q3)
+\tkzLabelPoint[below=2pt](O2){$O$}
+\end{tikzpicture}
+\end{document}

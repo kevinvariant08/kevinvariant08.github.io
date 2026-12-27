@@ -1,0 +1,28 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.62]
+\tkzDefPoints{2.90000/6.20000/A, 0.00000/0.00000/B, 8.00000/0.00000/C, 2.90000/0.00000/D, 4.77145/3.92490/E, 1.43607/3.07022/F, 2.90000/2.38548/P, 5.45000/3.10000/K, 4.00000/0.00000/L}
+
+\begin{scope}\clip (-1.2,-1.0) rectangle (9.5,7.2);
+\tkzDrawCircle[aux,black!60](K,A)
+\tkzDrawCircle[aux,black!60](L,B)\end{scope}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzDrawSegments[line width=0.4pt](F,D F,E)
+\tkzMarkAngles[size=0.9,mark=|](B,F,D E,F,A A,C,B)
+\tkzDrawPoints(A,B,C,D,E,F,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[above right](E)
+\tkzLabelPoints[above left](F)
+\tkzLabelPoint[right=3pt,yshift=2pt](P){$P$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\tkzSetUpLine[line width=0.6pt,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.3]
+\tkzDefPoint(0.00000,0.00000){O1}
+\tkzDefPoint(13.00000,0.00000){O2}
+\tkzDefPoint(1.92308,4.61538){P}
+\tkzDefPoint(1.92308,-4.61538){Q}
+\tkzDefPoint(1.92308,0.00000){N}
+\draw (O1) circle (5); \draw (O2) circle (12);
+\tkzDrawSegments(O1,O2 O1,P O2,P)
+\tkzDrawSegment[line width=0.9pt](P,Q)
+\tkzDrawSegments[aux](O1,Q O2,Q)
+\tkzMarkRightAngle[size=0.9](O1,P,O2)
+\tkzMarkRightAngle[size=0.9](P,N,O2)
+\tkzLabelSegment[above left=-2pt](O1,P){\scriptsize $5$}
+\tkzLabelSegment[above right=-2pt](P,O2){\scriptsize $12$}
+\tkzLabelSegment[below=-1pt,pos=0.6](N,O2){\scriptsize $13$}
+\tkzDrawPoints(O1,O2,P,Q,N)
+\tkzLabelPoint[left](O1){\small $O_1$}\tkzLabelPoint[right](O2){\small $O_2$}
+\tkzLabelPoint[above=1pt](P){\small $P$}\tkzLabelPoint[below=1pt](Q){\small $Q$}\tkzLabelPoint[below right=1pt](N){\small $N$}
+\end{tikzpicture}
+\end{document}

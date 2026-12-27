@@ -1,0 +1,28 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoints{1.95000/5.22000/A, 0.00000/0.00000/B, 4.60000/0.00000/C, 6.66000/2.23200/D, 0.69194/1.85226/X, 4.15833/0.87000/Y, 5.71800/2.82960/Z, 3.30250/1.86300/G, 3.75333/0.74400/H}
+
+\fill[black!13] (X)--(Y)--(Z)--cycle;
+\tkzDrawSegments(A,B A,C A,D B,C C,D)
+\tkzDrawSegments[aux](B,D)
+\tkzDrawSegments[line width=0.4pt](X,Y Y,Z)
+\tkzDrawSegments[aux](X,Z A,H)
+\tkzDrawPoints(A,B,C,D,X,Y,Z,G,H)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[right](D)
+\tkzLabelPoints[left](X)
+\tkzLabelPoints[right](Y)
+\tkzLabelPoints[right](Z)
+\tkzLabelPoint[left=1pt](G){$G$}
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.62,line width=0.5pt]
+\tkzDefPoints{0.00000/0.00000/A, 4.00000/0.00000/B, 4.00000/4.00000/C, 0.00000/4.00000/D, 2.00000/1.00000/X, 2.00000/0.00000/M, 7.30000/1.90000/O, 7.30000/4.20000/V0, 5.11257/2.61074/V1, 5.94809/0.03926/V2, 8.65191/0.03926/V3, 9.48743/2.61074/V4}
+
+\draw[dashed,gray,line width=0.4pt] (M) circle (2);
+\tkzDrawSegment[dashed,gray,line width=0.4pt](A,B)
+\tkzDrawSegments[line width=0.8pt](A,D A,X B,C B,X C,D C,X D,X)
+\tkzDrawPoints[size=2.4,fill=black](A,B,C,D,X)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[below=1pt](X){$X$}
+\tkzDrawSegments[line width=0.8pt](V0,V1 V0,V4 V0,O V1,V2 V1,O V2,V3 V2,O V3,V4 V3,O V4,O)
+\tkzDrawPoints[size=2.4,fill=black](O,V0,V1,V2,V3,V4)
+\tkzLabelPoint[above](V0){$V_0$}
+\tkzLabelPoint[left](V1){$V_1$}
+\tkzLabelPoint[below left](V2){$V_2$}
+\tkzLabelPoint[below right](V3){$V_3$}
+\tkzLabelPoint[right](V4){$V_4$}
+\tkzLabelPoint[right=4pt,yshift=-3pt](O){$O$}
+\end{tikzpicture}
+\end{document}

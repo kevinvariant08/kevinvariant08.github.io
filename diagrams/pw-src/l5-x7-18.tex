@@ -1,0 +1,13 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[scale=0.75,line width=0.5pt]
+\tkzDefPoints{2.20000/0.00000/V0, 1.10000/1.90526/V1, -1.10000/1.90526/V2, -2.20000/0.00000/V3, -1.10000/-1.90526/V4, 1.10000/-1.90526/V5, 0.11000/0.04400/Z}
+
+\tkzDrawSegments[line width=0.8pt](V0,V1 V0,V5 V0,Z V1,V2 V1,Z V2,V3 V2,Z V3,V4 V3,Z V4,V5 V4,Z V5,Z)
+\tkzDrawPoints[size=2.4,fill=black](Z,V0,V1,V2,V3,V4,V5)
+\node at ($(Z)+(0.5,0.22)$) {$Z$};
+\end{tikzpicture}
+\end{document}

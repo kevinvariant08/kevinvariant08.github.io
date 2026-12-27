@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.62]
+\tkzDefPoints{1.40000/6.60000/A, 0.00000/0.00000/B, 7.00000/0.00000/C, 2.54561/2.06227/I, 4.45439/-5.49837/J, 2.54561/0.00000/D, 4.45439/0.00000/X, 1.40000/0.00000/H, 1.40000/3.30000/K, 2.54561/4.12454/Dp, 4.45439/-10.99675/Xp}
+
+\draw (I) circle (2.06227);
+\draw (J) circle (5.49837);
+\tkzDrawPolygon(A,B,C)
+\tkzDrawLine[add=0.15 and 0.05](B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=0.25](A,H,C)
+\tkzDrawSegments[aux](A,Xp A,X D,Dp X,Xp)
+\tkzDrawSegments[line width=0.8pt](K,J X,K)
+\tkzDrawSegments[line width=0.8pt](K,I)
+\tkzDrawPoints(A,B,C,I,J,D,X,H,K,Dp,Xp)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](X)
+\tkzLabelPoint[left](K){$K$}
+\tkzLabelPoint[right](I){$I$}
+\tkzLabelPoint[right](J){$I_a$}
+\tkzLabelPoint[above right](Dp){$D'$}
+\tkzLabelPoint[below](Xp){$X'$}
+\end{tikzpicture}
+\end{document}

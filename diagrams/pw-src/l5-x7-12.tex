@@ -1,0 +1,23 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.9,line width=0.5pt]
+\tkzDefPoints{0.00000/0.00000/Q0, 3.30000/-0.20000/Q1, 3.90000/2.00000/Q2, 0.90000/2.70000/Q3, 3.30000/-0.20000/K, 0.00000/0.00000/Kp, 3.90000/2.00000/Kn, 5.90000/-0.10000/A, 10.20000/0.00000/B, 7.60000/3.00000/C, 7.85000/1.00000/D}
+
+\tkzDrawPolygon[gray,line width=0.4pt](Q0,Q1,Q2,Q3)
+\tkzDrawPolygon[line width=1pt](Kp,K,Kn)
+\tkzMarkAngle[size=0.35,line width=0.4pt](Kn,K,Kp)
+\tkzLabelAngle[pos=0.75](Kn,K,Kp){\small $\ge 90^\circ$}
+\tkzDrawPoints[size=2.4,fill=black](Q0,Q1,Q2,Q3)
+\tkzDrawSegments[gray,line width=0.4pt](A,B B,C C,A D,C)
+\tkzDrawPolygon[line width=1pt](A,D,B)
+\tkzMarkAngle[size=0.3,line width=0.4pt](A,D,B)
+\tkzLabelAngle[pos=0.62](A,D,B){\small $\ge 120^\circ$}
+\tkzDrawPoints[size=2.4,fill=black](A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[above left=0pt](D){$D$}
+\end{tikzpicture}
+\end{document}

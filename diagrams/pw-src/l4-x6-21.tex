@@ -1,0 +1,35 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.62]
+\tkzDefPoints{0.00000/0.00000/O, -4.53154/-2.11309/A, 4.53154/-2.11309/B, -2.64960/4.24024/C, -1.48100/0.16486/I, -1.00671/-1.48917/K, -4.07731/-0.57962/E, 1.11531/0.90933/F, -2.80027/-4.14228/P, -1.00671/1.71330/Q, -0.00000/5.00000/M, 3.31310/3.74478/N, -4.20671/1.71330/L, 2.19329/1.71330/LL}
+
+\draw (O) circle (5.00000);
+\draw (K) circle (3.20247);
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(L,LL)
+\tkzLabelPoint[right](LL){$\ell$}
+\tkzDrawSegments[line width=0.8pt](P,M)
+\tkzDrawSegments[aux](E,F P,N C,M)
+\tkzMarkRightAngle[size=0.3](M,C,I)
+\tkzDrawSegments[line width=0.4pt](C,I)
+\tkzDrawPoints(A,B,C,I,E,F,P,Q,M,N)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above](M)
+\tkzLabelPoint[left](E){$E$}
+\tkzLabelPoint[right](F){$F$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above left=1pt](Q){$Q$}
+\tkzLabelPoint[above right=1pt](I){$I$}
+\tkzLabelPoint[right](N){$M_a$}
+\node at ($(O)+(-4.3,-3.4)$) {$\Omega$};
+\node at ($(K)+(1.9855,-1.6012)$) {$\omega$};
+\end{tikzpicture}
+\end{document}

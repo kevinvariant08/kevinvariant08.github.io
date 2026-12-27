@@ -1,0 +1,32 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.75]
+\tkzDefPoints{2.00000/5.40000/A, 0.00000/0.00000/B, 7.60000/0.00000/C, 3.00000/1.70000/P}
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,P B,P C,P)
+\tkzMarkAngle[size=1.1](B,A,P)
+\tkzLabelAngle[pos=1.45](B,A,P){$\alpha$}
+\tkzMarkAngle[size=1.3](C,B,P)
+\tkzLabelAngle[pos=1.7](C,B,P){$\beta$}
+\tkzMarkAngle[size=0.8](P,B,A)
+\tkzLabelAngle[pos=1.15](P,B,A){$\beta'$}
+\tkzMarkAngle[size=1.2](P,A,C)
+\tkzLabelAngle[pos=1.6](P,A,C){$\alpha'$}
+\tkzMarkAngle[size=1.0](P,C,B)
+\tkzLabelAngle[pos=1.4](P,C,B){$\gamma'$}
+\tkzMarkAngle[size=1.5](A,C,P)
+\tkzLabelAngle[pos=1.9](A,C,P){$\gamma$}
+\tkzDrawPoints(A,B,C,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoint[above right=1pt](P){$P$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.13]
+\tkzDefPoints{0.00000/0.00000/O, 0.00000/-25.00000/T, 0.00000/-16.00000/W, 5.78509/-9.10560/P, 16.06969/19.15111/M, -21.08129/13.43797/A, 16.89455/-18.42754/B, 3.21394/-16.16978/J, 0.00000/-20.00000/Z}
+
+\draw (O) circle (25);
+\draw (W) circle (9);
+\draw[aux] (Z) circle (5);
+\tkzDrawPolygon(T,A,B)
+\tkzDrawSegments(T,M)
+\tkzDrawSegments[aux](M,A M,B)
+\tkzDrawPoints(T,P,M,A,B,J)
+\tkzLabelPoints[below](T)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[right=1pt](J){$J$}
+\node at (-19,-19) {$\Gamma$};
+\node at (-6.8,-19.6) {$\omega$};
+\end{tikzpicture}
+\end{document}

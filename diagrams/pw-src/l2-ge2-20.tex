@@ -1,0 +1,32 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={dashed,line width=0.4pt},every picture/.style={line width=0.6pt}}
+\tkzSetUpPoint[size=2.4,fill=white,color=black]
+\begin{document}
+\begin{tikzpicture}[scale=0.2]
+\tkzDefPoint(24.00000,0.00000){A}
+\tkzDefPoint(0.00000,18.00000){B}
+\tkzDefPoint(0.00000,0.00000){C}
+\tkzDefPoint(6.00000,6.00000){I}
+\tkzDefPoint(6.00000,0.00000){T1}
+\tkzDefPoint(0.00000,6.00000){T2}
+\tkzDefPoint(9.60000,10.80000){T3}
+\tkzDrawPolygon(A,B,C)
+\draw (I) circle (6);
+\tkzDrawSegments[aux](I,A I,B I,C)
+\tkzDrawSegments(I,T1 I,T2 I,T3)
+\tkzMarkRightAngle[size=1](A,C,B)
+\tkzMarkRightAngle[size=1](I,T1,A)
+\tkzMarkRightAngle[size=1](I,T2,B)
+\tkzMarkRightAngle[size=1](I,T3,B)
+\tkzLabelSegment[right=-1pt,pos=0.55](T1,I){\scriptsize $6$}
+\tkzLabelSegment[above=-1pt,pos=0.55](T2,I){\scriptsize $6$}
+\tkzLabelSegment[above right=-1pt,pos=0.5](I,T3){\scriptsize $6$}
+\tkzLabelSegment[below=1pt](C,A){\small $b$}
+\tkzLabelSegment[left=1pt](C,B){\small $a$}
+\tkzLabelSegment[above right=1pt](A,B){\small $c$}
+\tkzDrawPoints(A,B,C,I,T1,T2,T3)
+\tkzLabelPoint[below right=-1pt](I){\small $I$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\tikzset{aux/.style={densely dashed,line width=0.4pt}, every picture/.style={line width=0.55pt}}
+\tkzSetUpPoint[size=2.2pt,fill=black,color=black]
+\tkzSetUpLine[color=black,line width=0.6pt]
+\tkzSetUpCompass[color=black,line width=0.6pt]
+\begin{document}
+\begin{tikzpicture}[scale=0.36]
+\tkzDefPoints{5.00000/12.00000/A, 0.00000/0.00000/B, 14.00000/0.00000/C, 6.50000/0.00000/D, 1.25000/3.00000/E, 11.75000/3.00000/F, 6.50000/6.09375/K}
+
+\tkzDrawCircle[black,line width=0.5pt](K,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzDrawSegments[line width=0.8pt](E,F)
+\tkzMarkAngles[size=1.8,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D,E,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[left](E)
+\tkzLabelPoints[right](F)
+\tkzLabelSegment[left=3pt,pos=0.45](A,B){$13$}
+\tkzLabelSegment[right=3pt,pos=0.45](A,C){$15$}
+\node[below] at (10.5,0) {$14$};
+\tkzLabelSegment[above=1pt,pos=0.62](E,F){$?$}
+\end{tikzpicture}
+\end{document}

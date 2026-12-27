@@ -1,0 +1,42 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{lmodern}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.62,line width=0.5pt]
+\tkzDefPoints{0.00000/0.00000/O, 1.30000/-0.60000/P, -2.17514/-1.01428/A, -0.20917/-2.39087/B, 2.35262/-0.47451/Ap, 2.32083/0.61137/Bp, 5.19211/1.64956/U, 2.46354/-4.26232/V, -2.07846/1.20000/C, 1.91479/1.44692/Ca, 0.80066/-2.26251/Cb, 9.00000/0.00000/Q, 6.74474/0.82085/Ar, 7.45731/-1.83851/Br, 11.25526/-0.82085/Apr, 10.54269/1.83851/Bpr, 8.79083/2.39087/Cr, 7.98572/2.17514/Car, 10.01428/-2.17514/Cbr}
+
+\tkzDrawCircle[line width=0.6pt](O,A)
+\tkzDrawSegments[gray,line width=0.4pt](A,V Ap,V A,U B,U)
+\tkzDrawSegments(A,Ap B,Bp)
+\tkzDrawSegments[dashed](C,U C,V)
+\tkzDrawSegment[line width=1.1pt](Ca,Cb)
+\tkzDrawPoints[size=2,fill=white](A,B,Ap,Bp,U,V,C,Ca,Cb,P)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](Ap){$A'$}
+\tkzLabelPoint[above right](Bp){$B'$}
+\tkzLabelPoint[right](U){$U$}
+\tkzLabelPoint[right](V){$V$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](Ca){$C_1$}
+\tkzLabelPoint[below right](Cb){$C_2$}
+\tkzLabelPoint[left=1pt](P){$P$}
+\node at (-1.25,2.45) {$\omega$};
+% right panel
+\tkzDrawCircle[line width=0.6pt](Q,Ar)
+\tkzDrawPolygon[gray,line width=0.4pt](Ar,Br,Apr,Bpr)
+\tkzDrawSegments(Ar,Apr Br,Bpr)
+\tkzDrawSegments[dashed](Cr,Car Cr,Cbr)
+\tkzDrawSegment[line width=1.1pt](Car,Cbr)
+\tkzMarkRightAngle[size=0.3](Car,Cr,Cbr)
+\tkzDrawPoints[size=2,fill=white](Ar,Br,Apr,Bpr,Cr,Car,Cbr,Q)
+\tkzLabelPoint[left](Ar){$A$}
+\tkzLabelPoint[below left](Br){$B$}
+\tkzLabelPoint[right](Apr){$A'$}
+\tkzLabelPoint[above right](Bpr){$B'$}
+\tkzLabelPoint[above](Cr){$C$}
+\tkzLabelPoint[left](Car){$C_1$}
+\tkzLabelPoint[right](Cbr){$C_2$}
+\tkzLabelPoint[below right=1pt](Q){$P$}
+\end{tikzpicture}
+\end{document}
