@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-27. The home page and the book page show the current front cover of Beyond the Incenter (A Modern Collection on Olympiad Geometry, 2026 edition) in place of the older front and back cover picture.
 - 2026-12-24. The sample chapter of Beyond the Incenter (Cross Ratios) is now taken from the December 2026 black and white edition.
 - 2026-12-24. The TMUA Notes, Olympiad Mocks I and II, Hu Collection Parts 1 and 2, Binomial Coefficients and the marked scripts use the same plain LaTeX layout. Olympiad Mock I solutions: two missing conjugate bars added in Problem 6, Claim 6, and the figure for Problem 2, Claim 4 corrected.
 - 2026-12-24. The PDFs of all 58 Pathways units, ESAT Sets A to F, TMUA Sets B to D and the original geometry problems use a plain LaTeX layout in Latin Modern, like the KMO solutions. They no longer carry a watermark, so do not run tools/watermark-pdfs.py on them. Figures are black and white unless the colours tell objects apart.

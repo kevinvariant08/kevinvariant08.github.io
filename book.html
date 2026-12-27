@@ -15,7 +15,7 @@
   <style>
     .book{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2.4rem;align-items:start;margin-top:2rem}
     @media (max-width:860px){.book{grid-template-columns:1fr;gap:1.6rem}}
-    .book img{border-radius:var(--r-md);width:100%}
+    .book img{display:block;border-radius:var(--r-md);width:100%;max-width:20rem;height:auto}
     .book .buy{margin-top:1.2rem}
     .book .text p{font-family:var(--serif);font-size:1.03rem;line-height:1.75;color:var(--ink-soft)}
     .book .text h2{font-size:1.35rem;margin:2rem 0 .6rem}
@@ -34,10 +34,7 @@
 
     <div class="book">
       <div class="aside">
-        <picture>
-          <source srcset="cover-mockup.webp" type="image/webp">
-          <img src="cover-mockup.png" alt="Beyond the Incenter book cover" width="960" height="673">
-        </picture>
+        <img class="cover" src="book-front.webp?v=1" alt="Front cover of Beyond the Incenter: A Modern Collection on Olympiad Geometry, by Kevin Hu, 2026 edition" width="778" height="1116">
         <div class="buy">
           <a class="btn" href="https://www.amazon.co.uk/dp/B0HCDN9VFL" target="_blank" rel="noopener">Buy it on Amazon</a>
           <a class="btn secondary" href="cross-ratios.pdf?v=kv4" target="_blank" rel="noopener">Read the cross ratios chapter (PDF)</a>

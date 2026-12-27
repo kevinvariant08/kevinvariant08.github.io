@@ -43,9 +43,9 @@
     .brief h3{margin:0 0 .4rem;font-size:1.1rem}
     .brief .tiers{grid-template-columns:1fr;margin:.4rem 0 .8rem;gap:.5rem}
     .brief .tiers li{padding:.7rem .9rem}
-    .bookband{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.6rem 2.2rem;align-items:center;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem}
+    .bookband{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:1.6rem 2.2rem;align-items:center;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem}
     @media (max-width:700px){.bookband{grid-template-columns:1fr}}
-    .bookband img{border-radius:var(--r-sm);width:100%;background:#121316}
+    .bookband img{display:block;border-radius:var(--r-sm);width:100%;max-width:12rem;height:auto;background:#121316}
     .bookband h2{margin:.2rem 0 .4rem}
     .bookband p{color:var(--ink-soft)}
     .ppband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:1.4rem 2.2rem;align-items:center;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem}
@@ -157,10 +157,7 @@
 
     <section aria-labelledby="book-h" id="book">
       <div class="bookband" data-sec="book">
-        <picture>
-          <source srcset="cover-mockup.webp" type="image/webp">
-          <img src="cover-mockup.png" alt="Beyond the Incenter book cover" width="960" height="673" loading="lazy">
-        </picture>
+        <img class="cover" src="book-front.webp?v=1" alt="Front cover of Beyond the Incenter: A Modern Collection on Olympiad Geometry, by Kevin Hu, 2026 edition" width="778" height="1116" loading="lazy">
         <div>
           <h2 id="book-h"><em>Beyond the Incenter</em></h2>
           <p>Kevin's olympiad geometry book, from the triangle's five centres to projective geometry, radical axes and spiral similarity. The chapter on cross ratios is free to read.</p>
