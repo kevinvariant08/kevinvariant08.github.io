@@ -162,7 +162,7 @@
       +'.kvw-acts .guest:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}'
       +'.kvw figure{margin:0;justify-self:center;width:100%;max-width:34rem}'
       +'.kvw svg{display:block;width:100%;height:auto}'
-      +'.kvw figcaption{font-family:var(--serif);font-size:.9rem;line-height:1.55;color:var(--ink-faint);text-align:center;margin:.6rem auto 0;max-width:28rem}'
+      +'.kvw figcaption{font-family:var(--serif);font-size:.9rem;line-height:1.55;color:var(--ink-faint);text-align:center;margin:.6rem auto 0;max-width:31rem}'
       +'.kvw figcaption em{color:var(--ink-soft)}'
       +'@media (max-width:820px){.kvw-main{grid-template-columns:1fr;gap:.8rem;padding-top:0}.kvw figure{order:-1;max-width:13.5rem}.kvw figcaption{display:none}.kvw h1{max-width:none;font-size:1.9rem;margin-bottom:.8rem}.kvw p{font-size:1rem;line-height:1.6;margin-bottom:.7rem}.kvw-acts{margin-top:1.1rem}.kvw .facts{display:none}}'
       +'@media (max-width:420px){.kvw-acts .btn{flex:1 1 100%}}';
@@ -195,20 +195,20 @@
     function show(){
       var css=document.createElement('style'); css.textContent=CSS; document.head.appendChild(css);
       var nu=document.querySelector('.kv-nunits'), np=document.querySelector('.kv-np'), nl=document.querySelector('.kv-nl');
-      var facts=(nu&&np&&nl)?'<p class="facts"><b>'+nu.textContent+'</b> units, <b>'+np.textContent+'</b> practice problems and <b>'+nl.textContent+'</b> real contest problems.</p>':'';
+      var facts=(nu&&nl)?'<p class="facts">The course has <b>'+nu.textContent+'</b> units and <b>'+nl.textContent+'</b> past contest problems so far.</p>':'';
       var w=document.createElement('div'); w.className='kvw'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','kvw-h');
       w.innerHTML='<div class="kvw-top"><img src="favicon.svg" alt="">Kevinvariant</div>'
         +'<div class="kvw-main"><div>'
         +'<h1 id="kvw-h">Competition maths from the JMC to the IMO</h1>'
-        +'<p>Free lessons, practice problems with full solutions and graded lists of real past problems for UKMT and MAA competitions, with preparation for the TMUA, ESAT and Oxbridge interviews.</p>'
-        +'<p>A free account saves your progress on every device and keeps the coins you earn by solving problems. Coins unlock mock papers and chapters of <em>Beyond the Incenter</em>.</p>'
-        +'<div class="kvw-acts"><a class="btn" href="auth.html#signup" data-v="signup">Create a free account</a>'
+        +'<p>Kevinvariant is a free course for UKMT and MAA competitions. Each unit teaches one topic and then gives past contest problems on that topic, easiest first. Kevin also writes mock papers for the TMUA and ESAT.</p>'
+        +'<p>An account saves your progress across devices. Solving problems earns coins, and coins buy the locked mock papers and chapters of <em>Beyond the Incenter</em>.</p>'
+        +'<div class="kvw-acts"><a class="btn" href="auth.html#signup" data-v="signup">Create an account</a>'
         +'<a class="btn secondary" href="auth.html#signin" data-v="signin">Sign in</a>'
         +'<button type="button" class="guest" data-v="guest">Continue without an account</button></div>'
         +facts+'</div>'
         +'<figure></figure></div>';
       var fig=w.querySelector('figure'); fig.appendChild(figure());
-      var cap=document.createElement('figcaption'); cap.innerHTML='Every triangle here has the same incircle and circumcircle. This is Poncelet\u2019s porism, from the cover of <em>Beyond the Incenter</em>.'; fig.appendChild(cap);
+      var cap=document.createElement('figcaption'); cap.innerHTML='All of these triangles share one incircle and one circumcircle (Poncelet\u2019s porism). The same figure is on the cover of <em>Beyond the Incenter</em>.'; fig.appendChild(cap);
       document.body.appendChild(w);
       var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
       function close(v){ mark(v); w.remove(); document.documentElement.style.overflow=ov; document.removeEventListener('keydown',key); }
