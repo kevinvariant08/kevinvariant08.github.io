@@ -129,6 +129,20 @@
     .cbt-filt{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
     .cbt-filt button[aria-pressed="true"]{background:#1d4e89;color:#fff;border-color:#1d4e89}
     @media (max-width:560px){.cbt-main{padding:18px 14px 30px}.cbt-btn{min-width:0;padding:7px 11px}.cbt-top .meta{gap:12px}}
+    .cbt-view{display:inline-flex;align-items:center;gap:10px;margin-left:auto}
+    .cbt-view select{font:13px Arial,Helvetica,sans-serif;padding:2px 4px;border:1px solid #8ea6c8;background:#fff;color:#12305a}
+    #cbt.v-large{font-size:17px}#cbt.v-large .cbt-q{font-size:19px}#cbt.v-large .cbt-opts label{font-size:18px;padding:11px 14px}
+    #cbt.v-cream{background:#f6f0de}#cbt.v-cream .cbt-main{background:#f6f0de}#cbt.v-cream .cbt-opts label{background:#fbf7ea;border-color:#d9ceb0}#cbt.v-cream .cbt-opts label:hover{background:#fffaf0}#cbt.v-cream .cbt-opts label:has(input:checked){background:#efe4c4;border-color:#1d4e89}#cbt.v-cream .cbt-intro .box{background:#fbf7ea;border-color:#d9ceb0}
+    #cbt.v-dark{background:#15181d;color:#e6e8eb;color-scheme:dark}#cbt.v-dark .cbt-main{background:#15181d}#cbt.v-dark .cbt-sub{background:#222831;border-color:#39424f;color:#c9d3e0}#cbt.v-dark .cbt-top,#cbt.v-dark .cbt-bot{background:#0f2a4a}
+    #cbt.v-dark .cbt-opts label{background:#1c2027;border-color:#39424f}#cbt.v-dark .cbt-opts label:hover{background:#232833}#cbt.v-dark .cbt-opts label:has(input:checked){background:#1d2f47;border-color:#7fa9dc}#cbt.v-dark .cbt-opts input:checked+.L{color:#9cc2f0}#cbt.v-dark .cbt-intro h2{color:#9cc2f0}#cbt.v-dark .cbt-intro .box{background:#1c2027;border-color:#39424f}#cbt.v-dark .cbt-view select{background:#1c2027;color:#e6e8eb;border-color:#4b5563}
+    #cbt.v-dark .cbt-btn{background:#232a35;color:#e6e8eb;border-color:#4b5f7c}#cbt.v-dark .cbt-btn:hover:not(:disabled){background:#2c3542}
+    body.v-dark .cbt-modal .win{background:#1c2027;color:#e6e8eb;border-color:#4b5f7c}body.v-dark .cbt-modal .wt{background:#0f2a4a}body.v-dark .cbt-modal .wf{background:#222831;border-color:#39424f}body.v-dark .cbt-nav th{background:#222831;border-color:#39424f}body.v-dark .cbt-nav td{border-color:#2c333d}body.v-dark .cbt-nav tr.cur td{background:#1d2f47}body.v-dark .cbt-nav button{color:#9cc2f0}body.v-dark .cbt-modal .cbt-btn{background:#232a35;color:#e6e8eb;border-color:#4b5f7c}
+    .hu .pace{display:inline-block;vertical-align:middle;width:70px;height:6px;background:var(--rule);position:relative;margin-left:.5rem}
+    .hu .pace span{position:absolute;left:0;top:0;height:100%;background:var(--acc)}
+    .hu .pace span.over{background:var(--rose,#B83155)}
+    .hu .pace i{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink,#222)}
+    .hu .sample{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:1px solid var(--rule);padding:.8rem 1rem;margin:0 0 1.2rem}
+    .hu .sample p{margin:0;flex:1 1 22rem}
   .hu .breaknote{margin-top:1rem;padding:.6rem .8rem;border:1px dashed var(--rule);font-size:.93rem}.hu .breaknote button{margin-left:.5rem}</style>
 </head>
 <body data-theme-v2>
@@ -138,6 +152,8 @@
     <section id="hub">
       <h1>Drill</h1>
       <p class="lead">The TMUA mock papers from Sets B to L, to sit in the browser. Every answer is timed and every question is tagged by technique, so Weakest first can put the questions you miss back in front of you. When a wrong option comes from a common mistake, the site names that mistake. Your history stays in this browser unless you sign in to sync it or choose to log a score.</p>
+
+      <div class="sample"><p><b>Short sample test.</b> Eight questions from the free sets in thirty minutes, easiest first, on the same test screen as a full paper. You do not need an account, and the solutions open as soon as you finish.</p><button class="btn2" id="startSample">Start the sample test</button></div>
 
       <div class="modes">
         <div class="mode">
@@ -189,7 +205,7 @@
 
   <div id="cbt" class="hidden" role="application" aria-label="Timed test">
     <div class="cbt-top"><span class="ttl" id="cbtTitle">TMUA practice test</span><span class="meta"><span id="cbtCount"></span><span>Time remaining: <span class="clk" id="cbtClock">75:00</span></span></span></div>
-    <div class="cbt-sub"><span id="cbtSect">Paper</span><label id="cbtFlagWrap" class="hidden"><input type="checkbox" id="cbtFlag"> <span>Flag for review</span></label></div>
+    <div class="cbt-sub"><span id="cbtSect">Paper</span><label id="cbtFlagWrap" class="hidden"><input type="checkbox" id="cbtFlag"> <span>Flag for review</span></label><span class="cbt-view"><label>Colours <select id="cbtColours"><option value="std">Standard</option><option value="cream">Cream, less glare</option><option value="dark">Dark</option></select></label><label>Text <select id="cbtText"><option value="std">Standard</option><option value="large">Larger</option></select></label></span></div>
     <div class="cbt-main"><div class="in" id="cbtBody"></div></div>
     <div class="cbt-bot">
       <div class="grp"><button class="cbt-btn" id="cbtEnd">End test</button><button class="cbt-btn hidden" id="cbtPause" title="For emergencies: hides the paper and stops the clock">Pause</button></div>
@@ -260,9 +276,10 @@ function renderHub(){
 
 /* ---------------------------------------------------------------- session */
 var S=null, tick=null;
-function start(mode,ids,limit){
+function start(mode,ids,limit,opts){
   limit=(mode==='paper')?(limit==null?4500:limit):0;
-  S={mode:mode,ids:ids,i:0,ans:{},secs:{},shownAt:null,limit:limit,left:limit,elapsed:0,paused:false,pausedAt:null,pausedMs:0,pauses:0,checked:{},startedAt:Date.now(),flag:{},seen:{}};
+  S={mode:mode,ids:ids,i:0,ans:{},secs:{},shownAt:null,limit:limit,left:limit,elapsed:0,paused:false,pausedAt:null,pausedMs:0,pauses:0,checked:{},startedAt:Date.now(),flag:{},seen:{},sample:!!(opts&&opts.sample)};
+  if(S.sample){ S.ids=ids.slice().sort(function(a,b){ return (byId(a).rating||0)-(byId(b).rating||0); }); if(tick){clearInterval(tick);tick=null;} cbtOpen(); return; }
   if(tick){clearInterval(tick);tick=null;}
   if(mode==='paper'){ S.ids=ids.slice().sort(function(a,b){ return byId(a).n-byId(b).n; }); cbtOpen(); return; }
   document.getElementById('stage').classList.remove('paused'); document.getElementById('pausebox').classList.add('hidden');
@@ -384,17 +401,19 @@ function cbtModal(title,html,buttons){
     m._close=function(v){ m.remove(); res(v); };
   });
 }
+function testName(){ return S.sample?'Short sample test':paperName(byId(S.ids[0]).paper); }
 function cbtOpen(){
-  var paper=byId(S.ids[0]).paper, r=PAPER_RATING[paper];
+  var paper=byId(S.ids[0]).paper, r=S.sample?null:PAPER_RATING[paper];
+  cbtApplyView();
   document.getElementById('hub').classList.add('hidden'); document.getElementById('review').classList.add('hidden'); document.getElementById('stage').classList.add('hidden');
   document.body.classList.add('cbt-on'); $c('cbt').classList.remove('hidden');
-  $c('cbtTitle').textContent='TMUA practice test: '+paperName(paper);
+  $c('cbtTitle').textContent='TMUA practice test: '+testName();
   $c('cbtSect').textContent='Instructions'; $c('cbtFlagWrap').classList.add('hidden'); $c('cbtCount').textContent='';
   ['cbtPrev','cbtNavBtn','cbtNext','cbtPause'].forEach(function(id){ $c(id).classList.add('hidden'); });
   $c('cbtEnd').textContent='Leave';
   paintClock();
-  $c('cbtBody').innerHTML='<div class="cbt-intro"><h2>'+esc(paperName(paper))+'</h2>'
-    +'<div class="box"><b>Time allowed: '+(S.limit?fmt(S.limit):'untimed')+'</b>'+(S.limit&&S.limit!==4500?' ('+TIMINGS[S.limit]+')':'')+'. '+S.ids.length+' multiple-choice questions.'+(r?' Paper difficulty '+r.rating.toFixed(1)+' out of 9.':'')+'</div>'
+  $c('cbtBody').innerHTML='<div class="cbt-intro"><h2>'+esc(testName())+'</h2>'
+    +'<div class="box"><b>Time allowed: '+(S.limit?fmt(S.limit):'untimed')+'</b>'+(S.limit&&S.limit!==4500&&TIMINGS[S.limit]?' ('+TIMINGS[S.limit]+')':'')+'. '+S.ids.length+' multiple-choice questions.'+(S.sample?' The questions come from the free sets, B to D, and are in order of difficulty. A full paper has twenty questions in seventy-five minutes, the same time for each question as here.':'')+(r?' Paper difficulty '+r.rating.toFixed(1)+' out of 9.':'')+'</div>'
     +'<p><b>Before you start</b></p><ul>'
     +'<li>Calculators are not allowed. Have paper and a pen ready for your working, as in the test centre.</li>'
     +'<li>Each question has one correct answer. Select it by clicking the option. There is no penalty for a wrong answer, so answer every question.</li>'
@@ -407,10 +426,17 @@ function cbtOpen(){
     +'<p><button class="cbt-btn pri" id="cbtBegin">Start the test</button></p></div>';
   $c('cbtBegin').addEventListener('click',cbtBegin); $c('cbtBegin').focus();
 }
+function cbtApplyView(){
+  var v=load('hu_cbt_view',{c:'std',t:'std'}), el=$c('cbt');
+  el.classList.toggle('v-cream',v.c==='cream'); el.classList.toggle('v-dark',v.c==='dark'); el.classList.toggle('v-large',v.t==='large');
+  document.body.classList.toggle('v-dark',v.c==='dark');
+  $c('cbtColours').value=v.c; $c('cbtText').value=v.t;
+}
+function cbtSetView(){ save('hu_cbt_view',{c:$c('cbtColours').value,t:$c('cbtText').value}); cbtApplyView(); }
 function cbtBegin(){
   try{ var de=document.documentElement; if(de.requestFullscreen&&!document.fullscreenElement) de.requestFullscreen().catch(function(){}); }catch(e){}
   S.startedAt=Date.now(); S.begun=true;
-  $c('cbtSect').textContent=paperName(byId(S.ids[0]).paper); $c('cbtFlagWrap').classList.remove('hidden');
+  $c('cbtSect').textContent=testName(); $c('cbtFlagWrap').classList.remove('hidden');
   ['cbtPrev','cbtNavBtn','cbtNext','cbtPause'].forEach(function(id){ $c(id).classList.remove('hidden'); });
   $c('cbtEnd').textContent='End test';
   tick=setInterval(function(){
@@ -461,7 +487,7 @@ async function cbtEnd(){
   else if(v==='end') finishPaper();
   else if(v==='quit'){ var w=await cbtModal('Quit without marking','<p>This attempt will not be scored or saved. Are you sure?</p>',[{label:'No, go back',value:false},{label:'Yes, quit',value:true,pri:true}]); if(w) cbtLeave(); }
 }
-function cbtClose(){ $c('cbt').classList.add('hidden'); document.body.classList.remove('cbt-on'); document.querySelectorAll('.cbt-modal').forEach(function(m){ m.remove(); }); try{ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){} }
+function cbtClose(){ $c('cbt').classList.add('hidden'); document.body.classList.remove('cbt-on'); document.body.classList.remove('v-dark'); document.querySelectorAll('.cbt-modal').forEach(function(m){ m.remove(); }); try{ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){} }
 function cbtLeave(){ if(tick){clearInterval(tick);tick=null;} S=null; cbtClose(); document.getElementById('hub').classList.remove('hidden'); renderHub(); window.scrollTo({top:0}); }
 async function cbtPause(){
   if(!S||!S.begun||S.paused) return;
@@ -494,24 +520,28 @@ function finishPaper(){
   document.getElementById('stage').classList.remove('paused'); document.getElementById('pausebox').classList.add('hidden');
   document.getElementById('pause').disabled=false; document.getElementById('submit').disabled=false;
   var limit=S.limit, pauses=S.pauses, pausedSecs=Math.round(S.pausedMs/1000);
-  var paper=byId(S.ids[0]).paper, score=0, per=[];
+  var paper=byId(S.ids[0]).paper, title=testName(), sample=S.sample, score=0, per=[];
   S.ids.forEach(function(id){ var q=byId(id), c=S.ans[id]||null, ok=c===q.ans; if(ok) score++; per.push({id:id,chosen:c,correct:ok,secs:Math.round(S.secs[id]||0)}); if(c) logAnswer(q,c,S.secs[id]||0,'paper'); });
   var used=S.elapsed;
-  var A=load('hu_drill_attempts',[]); A.unshift({date:new Date().toISOString().slice(0,10),paper:paper,score:score,secs:used,per:per,timing:limit,pauses:pauses,pausedSecs:pausedSecs}); save('hu_drill_attempts',A.slice(0,50));
+  var A=load('hu_drill_attempts',[]); A.unshift({date:new Date().toISOString().slice(0,10),paper:sample?'Sample test':paper,n:per.length,score:score,secs:used,per:per,timing:sample?null:limit,pauses:pauses,pausedSecs:pausedSecs}); save('hu_drill_attempts',A.slice(0,50));
   var tb={}; per.forEach(function(p){ byId(p.id).tags.forEach(function(t){ tb[t]=tb[t]||{n:0,c:0}; tb[t].n++; if(p.correct) tb[t].c++; }); });
-  var rows=per.map(function(p,k){ var q=byId(p.id); return '<tr><td>'+q.n+'</td><td class="'+(p.correct?'ok':'bad')+'">'+(p.chosen||'No answer')+(p.correct?'':' \u2192 '+q.ans)+'</td><td>'+fmt(p.secs)+'</td><td>'+q.tags.map(function(t){return TECH[t];}).join(', ')+'</td><td><button class="btn2 quiet" data-k="'+k+'" style="padding:.2rem .6rem;font-size:.85rem">Solution</button></td></tr><tr class="hidden solrow"><td colspan="5">'+(p.chosen&&!p.correct?trapNote(q.id,p.chosen):'')+'<div class="sol">'+q.sol+'</div></td></tr>'; }).join('');
+  var pace=limit?limit/per.length:225;
+  function paceBar(sec){ var w=Math.min(100,50*sec/pace); return '<span class="pace" title="The line marks '+fmt(pace)+', an even share of the time"><span'+(sec>1.5*pace?' class="over"':'')+' style="width:'+w.toFixed(0)+'%"></span><i></i></span>'; }
+  var rows=per.map(function(p,k){ var q=byId(p.id); return '<tr><td>'+(sample?(k+1):q.n)+'</td><td class="'+(p.correct?'ok':'bad')+'">'+(p.chosen||'No answer')+(p.correct?'':' \u2192 '+q.ans)+'</td><td style="white-space:nowrap">'+fmt(p.secs)+paceBar(p.secs)+'</td><td>'+q.tags.map(function(t){return TECH[t];}).join(', ')+(sample?'<br><span class="tally">'+paperName(q.paper)+', question '+q.n+'</span>':'')+'</td><td><button class="btn2 quiet" data-k="'+k+'" style="padding:.2rem .6rem;font-size:.85rem">Solution</button></td></tr><tr class="hidden solrow"><td colspan="5">'+(p.chosen&&!p.correct?trapNote(q.id,p.chosen):'')+'<div class="sol">'+q.sol+'</div></td></tr>'; }).join('');
   var fell={}; per.forEach(function(p){ var t=p.chosen&&!p.correct&&window.HU_TRAPMAP&&HU_TRAPMAP.get(p.id,p.chosen); if(t){ fell[t.type]=fell[t.type]||{name:t.name,qs:[]}; fell[t.type].qs.push('Q'+byId(p.id).n); } });
   var fellList=Object.keys(fell).map(function(k){ return '<li>'+esc(fell[k].name)+': '+fell[k].qs.join(', ')+'. <a href="drill.html?trap='+encodeURIComponent(k)+'">Drill this trap</a></li>'; }).join('');
   var techs=Object.keys(tb).sort(function(a,b){return (tb[a].c/tb[a].n)-(tb[b].c/tb[b].n);}).map(function(t){ var pc=Math.round(100*tb[t].c/tb[t].n); return '<div><span style="font-size:.9rem">'+TECH[t]+' <span class="tally">'+tb[t].c+'/'+tb[t].n+'</span></span><div class="bar"><span style="width:'+pc+'%"></span></div></div>'; }).join('');
-  var slow=per.slice().sort(function(a,b){return b.secs-a.secs;}).slice(0,3).map(function(p){return 'Q'+byId(p.id).n+' ('+fmt(p.secs)+')';}).join(', ');
+  var tR=0,nR=0,tW=0,nW=0; per.forEach(function(p){ if(p.correct){tR+=p.secs;nR++;} else {tW+=p.secs;nW++;} });
+  var split='You spent '+fmt(tR)+' on the '+nR+' question'+(nR===1?'':'s')+' you got right and '+fmt(tW)+' on the '+nW+' you did not. In the table the line marks '+fmt(pace)+' per question, an even share of the time, and a red bar means more than one and a half times that.';
+  var slow=per.map(function(p,k){ return {p:p,k:k}; }).sort(function(a,b){return b.p.secs-a.p.secs;}).slice(0,3).map(function(x){return 'Q'+(sample?x.k+1:byId(x.p.id).n)+' ('+fmt(x.p.secs)+')';}).join(', ');
   var R=document.getElementById('review'); R.classList.remove('hidden'); document.getElementById('stage').classList.add('hidden');
-  R.innerHTML='<h2>'+paperName(paper)+'</h2>'+(PAPER_RATING[paper]?'<p class="tally" style="margin:-.4rem 0 .6rem">Paper difficulty '+PAPER_RATING[paper].rating.toFixed(1)+' out of 9</p>':'')+'<div class="score"><div><div class="big">'+score+'<span style="font-size:1.2rem;color:var(--faint)">/20</span></div><div class="lab">score</div></div><div><div class="big">'+fmt(used)+'</div><div class="lab">time used</div></div><div><div class="big">'+fmt(used/Math.max(1,per.filter(function(p){return p.chosen;}).length))+'</div><div class="lab">per answered question</div></div></div>'
-    +'<p class="tally">'+(limit?'Sat with '+TIMINGS[limit]+' ('+fmt(limit)+' allowed).':'Sat untimed.')+(pauses?' Paused '+pauses+' time'+(pauses>1?'s':'')+' for '+fmt(pausedSecs)+' in total; paused time is not counted.':'')+'</p>'
-    +'<p class="tally">Longest: '+slow+'. Real papers ramp in difficulty; this one does not, so a flat time profile is expected.</p>'
+  R.innerHTML='<h2>'+esc(title)+'</h2>'+(!sample&&PAPER_RATING[paper]?'<p class="tally" style="margin:-.4rem 0 .6rem">Paper difficulty '+PAPER_RATING[paper].rating.toFixed(1)+' out of 9</p>':'')+'<div class="score"><div><div class="big">'+score+'<span style="font-size:1.2rem;color:var(--faint)">/'+per.length+'</span></div><div class="lab">score</div></div><div><div class="big">'+fmt(used)+'</div><div class="lab">time used</div></div><div><div class="big">'+fmt(used/Math.max(1,per.filter(function(p){return p.chosen;}).length))+'</div><div class="lab">per answered question</div></div></div>'
+    +'<p class="tally">'+(sample?'Sat with '+fmt(limit)+' allowed.':limit?'Sat with '+TIMINGS[limit]+' ('+fmt(limit)+' allowed).':'Sat untimed.')+(pauses?' Paused '+pauses+' time'+(pauses>1?'s':'')+' for '+fmt(pausedSecs)+' in total; paused time is not counted.':'')+'</p>'
+    +'<p class="tally">Longest: '+slow+'.'+(sample?' The questions were in order of difficulty, so the later ones should take longer.':' Real papers ramp in difficulty; this one does not, so a flat time profile is expected.')+'</p><p class="tally">'+split+'</p>'
     +'<h3>By technique</h3>'+techs
     +(fellList?'<h3>Traps you fell into</h3><ul>'+fellList+'</ul>':'')
     +'<h3>Questions</h3><table><tr><th>Q</th><th>Yours</th><th>Time</th><th>Technique</th><th></th></tr>'+rows+'</table>'
-    +'<div class="row">'+(limit===4500?'<button class="btn2" id="logscore">Log this score to Results</button>':'<span class="tally">This attempt used non-standard timing, so it is saved to your own record but not to the shared distribution.</span>')+'<span class="tally" id="logmsg"></span><button class="btn2 quiet" id="back">Back to the Drill menu</button></div>';
+    +'<div class="row">'+(sample?'<span class="tally">Sample tests are kept in your own record only. For a full paper, choose one under Full paper, timed.</span>':limit===4500?'<button class="btn2" id="logscore">Log this score to Results</button>':'<span class="tally">This attempt used non-standard timing, so it is saved to your own record but not to the shared distribution.</span>')+'<span class="tally" id="logmsg"></span><button class="btn2 quiet" id="back">Back to the Drill menu</button></div>';
   typeset(R);
   R.querySelectorAll('button[data-k]').forEach(function(b){ b.addEventListener('click',function(){ var tr=b.closest('tr').nextElementSibling; tr.classList.toggle('hidden'); }); });
   document.getElementById('back').addEventListener('click',function(){ R.classList.add('hidden'); document.getElementById('hub').classList.remove('hidden'); renderHub(); });
@@ -544,6 +574,17 @@ window.addEventListener('load',async function(){ if(!window.HU_LOCKS) return; va
 (function(){ var t=load('hu_drill_timing',null); if(t!=null&&TIMINGS.hasOwnProperty(t)) document.getElementById('timing').value=String(t);
   var pp=new URLSearchParams(location.search).get('paper'); paintDiff(); if(pp&&Array.prototype.some.call(document.querySelectorAll('#paper option'),function(o){return o.value===pp;})){ document.getElementById('paper').value=pp; paintDiff(); var sb=document.getElementById('startPaper'); sb.scrollIntoView({block:'center'}); sb.focus(); } })();
 document.getElementById('startTech').addEventListener('click',function(){ var ids=QUESTIONS.filter(function(q){return q.tags.some(function(t){return selTech[t];});}).map(function(q){return q.id;}); if(!ids.length){ document.getElementById('techcount').textContent='Pick at least one technique.'; return; } ids.sort(function(){return Math.random()-0.5;}); start('tech',ids); });
+function sampleIds(){
+  var pool=(window.HU_QUESTIONS||[]).slice().sort(function(){return Math.random()-0.5;}), used={}, tags={}, out=[];
+  [[0,5.5,2],[5.5,6.5,3],[6.5,7.5,2],[7.5,10,1]].forEach(function(b){ var k=0;
+    pool.forEach(function(q){ var r=q.rating||6; if(k>=b[2]||used[q.id]||r<b[0]||r>=b[1]||tags[q.tags[0]]) return; used[q.id]=1; tags[q.tags[0]]=1; out.push(q.id); k++; }); });
+  pool.forEach(function(q){ if(out.length<8&&!used[q.id]){ used[q.id]=1; out.push(q.id); } });
+  return out;
+}
+document.getElementById('startSample').addEventListener('click',function(){ start('paper',sampleIds(),1800,{sample:true}); });
+document.getElementById('cbtColours').addEventListener('change',cbtSetView);
+document.getElementById('cbtText').addEventListener('change',cbtSetView);
+if(new URLSearchParams(location.search).get('sample')==='1'){ history.replaceState(null,'',location.pathname); start('paper',sampleIds(),1800,{sample:true}); }
 document.getElementById('startWeak').addEventListener('click',function(){ var ids=weakQueue(); if(!ids.length) ids=QUESTIONS.slice().sort(function(){return Math.random()-0.5;}).slice(0,10).map(function(q){return q.id;}); start('weak',ids); });
 window.addEventListener('beforeunload',function(e){ if(S&&S.mode==='paper'){ e.preventDefault(); e.returnValue=''; } });
 renderHub();

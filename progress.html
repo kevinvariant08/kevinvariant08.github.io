@@ -134,7 +134,7 @@ if(!L.length&&!A.length&&!IV.length&&!SC.length){
     out+='<h3>Interview scores</h3>'+line;
   }
   if(A.length){ var TIM={4500:'standard',5400:'+20%',5625:'+25%',6750:'+50%',9000:'+100%',0:'untimed'};
-    rows=A.slice(0,10).map(function(a){return '<tr><td>'+esc(a.date)+'</td><td>'+esc(paperName(a.paper)||a.paper)+'</td><td>'+a.score+'/20</td><td>'+fmt(a.secs)+'</td><td>'+esc(TIM[a.timing==null?4500:a.timing]||'')+(a.pauses?', paused '+a.pauses+'\u00d7':'')+'</td></tr>';}).join('');
+    rows=A.slice(0,10).map(function(a){return '<tr><td>'+esc(a.date)+'</td><td>'+esc(paperName(a.paper)||a.paper)+'</td><td>'+a.score+'/'+(a.n||20)+'</td><td>'+fmt(a.secs)+'</td><td>'+esc(a.paper==='Sample test'?'30:00':(TIM[a.timing==null?4500:a.timing]||''))+(a.pauses?', paused '+a.pauses+'\u00d7':'')+'</td></tr>';}).join('');
     out+='<h3>Timed papers</h3><table><tr><th>Date</th><th>Paper</th><th>Score</th><th>Time</th><th>Conditions</th></tr>'+rows+'</table><p class="tally"><a href="results.html">Compare against everyone else.</a></p>'; }
 
   // heatmap 12 weeks
