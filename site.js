@@ -136,8 +136,10 @@
     window.addEventListener('appinstalled',function(){ deferred=null; if(line) line.hidden=true; document.querySelectorAll('[data-install]').forEach(function(t){ t.hidden=true; }); });
     if(ios) offer();
   }
-  /* First visit to the homepage: a one-time card offering an account or guest use.
-     Shown only on the homepage, only once per browser, never to signed-in users or to returning visitors. */
+  /* First visit to the homepage: a one-time welcome screen offering an account or guest use.
+     Shown only on the homepage, only once per browser, never to signed-in users or to returning visitors.
+     The figure is Poncelet's porism, as on the cover of Beyond the Incenter: every triangle drawn has the same
+     incircle and circumcircle, and the dark one moves round while staying tangent to the incircle. */
   function welcome(){
     var here=(location.pathname.split('/').pop()||'index.html');
     if(here!=='index.html') return;
@@ -145,29 +147,75 @@
     try{ if(localStorage.getItem(KEY)) return; if(localStorage.length>0){ localStorage.setItem(KEY,'returning'); return; } }catch(e){ return; }
     if(location.hash||/[?&](ref|code)=/.test(location.search)) return;
     function mark(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+    var CSS='.kvw{position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--ink);overflow:auto;display:flex;flex-direction:column}'
+      +'.kvw-top{display:flex;align-items:center;gap:.6rem;padding:1.1rem clamp(1.2rem,4vw,3rem);font-family:var(--heading);font-weight:600;font-size:1.1rem}'
+      +'.kvw-top img{width:32px;height:32px;border-radius:7px}'
+      +'.kvw-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,5vw,5rem);max-width:72rem;width:100%;margin:0 auto;padding:1rem clamp(1.2rem,4vw,3rem) 3rem;box-sizing:border-box}'
+      +'.kvw h1{font-family:var(--heading);font-weight:600;font-size:clamp(2.1rem,4.2vw,3.3rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 1.2rem;max-width:14ch}'
+      +'.kvw p{font-family:var(--serif);font-size:1.08rem;line-height:1.65;color:var(--ink-soft);margin:0 0 1rem;max-width:34rem}'
+      +'.kvw .facts{font-family:var(--display);font-size:.92rem;color:var(--ink-faint);margin:1.4rem 0 0}'
+      +'.kvw .facts b{color:var(--ink);font-weight:600}'
+      +'.kvw-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.8rem}'
+      +'.kvw-acts .btn{justify-content:center;min-height:48px;font-size:1rem;padding:0 1.4rem;white-space:nowrap}'
+      +'.kvw-acts .guest{flex-basis:100%;text-align:left;background:none;border:0;padding:.55rem 0;margin-top:.2rem;font-family:var(--display);font-size:.95rem;color:var(--ink-soft);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}'
+      +'.kvw-acts .guest:hover{color:var(--ink);text-decoration-color:currentColor}'
+      +'.kvw-acts .guest:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}'
+      +'.kvw figure{margin:0;justify-self:center;width:100%;max-width:34rem}'
+      +'.kvw svg{display:block;width:100%;height:auto}'
+      +'.kvw figcaption{font-family:var(--serif);font-size:.9rem;line-height:1.55;color:var(--ink-faint);text-align:center;margin:.6rem auto 0;max-width:28rem}'
+      +'.kvw figcaption em{color:var(--ink-soft)}'
+      +'@media (max-width:820px){.kvw-main{grid-template-columns:1fr;gap:.8rem;padding-top:0}.kvw figure{order:-1;max-width:13.5rem}.kvw figcaption{display:none}.kvw h1{max-width:none;font-size:1.9rem;margin-bottom:.8rem}.kvw p{font-size:1rem;line-height:1.6;margin-bottom:.7rem}.kvw-acts{margin-top:1.1rem}.kvw .facts{display:none}}'
+      +'@media (max-width:420px){.kvw-acts .btn{flex:1 1 100%}}';
+    function figure(){
+      var NS='http://www.w3.org/2000/svg', R=200, r=84, d=Math.sqrt(R*R-2*R*r), Ix=-d*0.6, Iy=d*0.8;
+      function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+      function tri(t){
+        var A=[R*Math.cos(t),R*Math.sin(t)], vx=Ix-A[0], vy=Iy-A[1], L=Math.hypot(vx,vy), al=Math.asin(r/L), out=[A];
+        [al,-al].forEach(function(s){ var c=Math.cos(s), sn=Math.sin(s), ux=(vx*c-vy*sn)/L, uy=(vx*sn+vy*c)/L, k=-2*(A[0]*ux+A[1]*uy); out.push([A[0]+k*ux,A[1]+k*uy]); });
+        return out;
+      }
+      function pts(T){ return T.map(function(q){ return q[0].toFixed(2)+','+q[1].toFixed(2); }).join(' '); }
+      var svg=el('svg',{viewBox:'-224 -224 448 448',role:'img','aria-label':'Poncelet\u2019s porism: triangles sharing one incircle and one circumcircle'});
+      var g=el('g',{fill:'none'});
+      for(var i=0;i<7;i++) g.appendChild(el('polygon',{points:pts(tri(0.35+i*2*Math.PI/7)),stroke:'var(--ink)','stroke-opacity':'.16','stroke-width':'1.1','stroke-linejoin':'round'}));
+      g.appendChild(el('circle',{cx:0,cy:0,r:R,stroke:'var(--saffron)','stroke-width':'1.6'}));
+      g.appendChild(el('circle',{cx:Ix,cy:Iy,r:r,stroke:'var(--saffron)','stroke-width':'1.6'}));
+      var live=el('polygon',{stroke:'var(--ink)','stroke-width':'2.4','stroke-linejoin':'round',fill:'var(--ink)','fill-opacity':'.04'});
+      g.appendChild(live);
+      var dots=[0,1,2].map(function(){ var c=el('circle',{r:4.2,fill:'var(--ink)'}); g.appendChild(c); return c; });
+      g.appendChild(el('circle',{cx:Ix,cy:Iy,r:3.6,fill:'var(--saffron)'}));
+      svg.appendChild(g);
+      function draw(t){ var T=tri(t); live.setAttribute('points',pts(T)); T.forEach(function(q,j){ dots[j].setAttribute('cx',q[0].toFixed(2)); dots[j].setAttribute('cy',q[1].toFixed(2)); }); }
+      var t0=-2.2; draw(t0);
+      var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, raf=0, start=null;
+      function step(ts){ if(!svg.isConnected) return; if(start===null) start=ts; draw(t0+(ts-start)/9000); raf=requestAnimationFrame(step); }
+      if(!still) raf=requestAnimationFrame(step);
+      return svg;
+    }
     function show(){
-      var css=document.createElement('style');
-      css.textContent='.kvw{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(10,11,13,.55)}'
-        +'.kvw .card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);max-width:27rem;width:100%;padding:1.6rem 1.5rem 1.3rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}'
-        +'.kvw h2{margin:0 0 .6rem;font-size:1.35rem}.kvw p{margin:0 0 .8rem;color:var(--ink-soft);line-height:1.5}'
-        +'.kvw .acts{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem}.kvw .acts .btn{text-align:center;justify-content:center}'
-        +'.kvw .guest{background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font:inherit;padding:.4rem;margin-top:.1rem}';
-      document.head.appendChild(css);
-      var w=document.createElement('div'); w.className='kvw';
-      w.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="kvw-h">'
-        +'<h2 id="kvw-h">Welcome to Kevinvariant</h2>'
-        +'<p>All lessons, problems and solutions on the site are free without an account.</p>'
-        +'<p>A free account keeps your progress on every device and records the coins you earn by solving problems. Coins unlock mock papers and chapters of <em>Beyond the Incenter</em> in the <a href="shop.html">Shop</a>.</p>'
-        +'<div class="acts"><a class="btn" href="auth.html#signup" data-v="signup">Create an account</a>'
+      var css=document.createElement('style'); css.textContent=CSS; document.head.appendChild(css);
+      var nu=document.querySelector('.kv-nunits'), np=document.querySelector('.kv-np'), nl=document.querySelector('.kv-nl');
+      var facts=(nu&&np&&nl)?'<p class="facts"><b>'+nu.textContent+'</b> units, <b>'+np.textContent+'</b> practice problems and <b>'+nl.textContent+'</b> real contest problems.</p>':'';
+      var w=document.createElement('div'); w.className='kvw'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','kvw-h');
+      w.innerHTML='<div class="kvw-top"><img src="favicon.svg" alt="">Kevinvariant</div>'
+        +'<div class="kvw-main"><div>'
+        +'<h1 id="kvw-h">Competition maths from the JMC to the IMO</h1>'
+        +'<p>Free lessons, practice problems with full solutions and graded lists of real past problems for UKMT and MAA competitions, with preparation for the TMUA, ESAT and Oxbridge interviews.</p>'
+        +'<p>A free account saves your progress on every device and keeps the coins you earn by solving problems. Coins unlock mock papers and chapters of <em>Beyond the Incenter</em>.</p>'
+        +'<div class="kvw-acts"><a class="btn" href="auth.html#signup" data-v="signup">Create a free account</a>'
         +'<a class="btn secondary" href="auth.html#signin" data-v="signin">Sign in</a>'
-        +'<button type="button" class="guest" data-v="guest">Continue as a guest</button></div></div>';
+        +'<button type="button" class="guest" data-v="guest">Continue without an account</button></div>'
+        +facts+'</div>'
+        +'<figure></figure></div>';
+      var fig=w.querySelector('figure'); fig.appendChild(figure());
+      var cap=document.createElement('figcaption'); cap.innerHTML='Every triangle here has the same incircle and circumcircle. This is Poncelet\u2019s porism, from the cover of <em>Beyond the Incenter</em>.'; fig.appendChild(cap);
       document.body.appendChild(w);
-      var prev=document.activeElement;
-      function close(v){ mark(v); w.remove(); document.removeEventListener('keydown',key); if(prev&&prev.focus) prev.focus(); }
+      var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
+      function close(v){ mark(v); w.remove(); document.documentElement.style.overflow=ov; document.removeEventListener('keydown',key); }
       function key(e){ if(e.key==='Escape') close('guest'); }
       document.addEventListener('keydown',key);
-      w.addEventListener('click',function(e){ if(e.target===w){ close('guest'); return; } var t=e.target.closest('[data-v]'); if(!t) return; if(t.tagName==='BUTTON') close('guest'); else mark(t.getAttribute('data-v')); });
-      w.querySelector('.btn').focus();
+      w.addEventListener('click',function(e){ var t=e.target.closest('[data-v]'); if(!t) return; if(t.tagName==='BUTTON') close('guest'); else mark(t.getAttribute('data-v')); });
+      w.setAttribute('tabindex','-1'); w.style.outline='none'; w.focus({preventScroll:true});
     }
     function decide(){
       var A=window.HU_AUTH;
