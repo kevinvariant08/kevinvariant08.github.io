@@ -136,13 +136,53 @@
     window.addEventListener('appinstalled',function(){ deferred=null; if(line) line.hidden=true; document.querySelectorAll('[data-install]').forEach(function(t){ t.hidden=true; }); });
     if(ios) offer();
   }
+  /* First visit to the homepage: a one-time card offering an account or guest use.
+     Shown only on the homepage, only once per browser, never to signed-in users or to returning visitors. */
+  function welcome(){
+    var here=(location.pathname.split('/').pop()||'index.html');
+    if(here!=='index.html') return;
+    var KEY='kv_welcome';
+    try{ if(localStorage.getItem(KEY)) return; if(localStorage.length>0){ localStorage.setItem(KEY,'returning'); return; } }catch(e){ return; }
+    if(location.hash||/[?&](ref|code)=/.test(location.search)) return;
+    function mark(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+    function show(){
+      var css=document.createElement('style');
+      css.textContent='.kvw{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(10,11,13,.55)}'
+        +'.kvw .card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);max-width:27rem;width:100%;padding:1.6rem 1.5rem 1.3rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}'
+        +'.kvw h2{margin:0 0 .6rem;font-size:1.35rem}.kvw p{margin:0 0 .8rem;color:var(--ink-soft);line-height:1.5}'
+        +'.kvw .acts{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem}.kvw .acts .btn{text-align:center;justify-content:center}'
+        +'.kvw .guest{background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font:inherit;padding:.4rem;margin-top:.1rem}';
+      document.head.appendChild(css);
+      var w=document.createElement('div'); w.className='kvw';
+      w.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="kvw-h">'
+        +'<h2 id="kvw-h">Welcome to Kevinvariant</h2>'
+        +'<p>All lessons, problems and solutions on the site are free without an account.</p>'
+        +'<p>A free account keeps your progress on every device and records the coins you earn by solving problems. Coins unlock mock papers and chapters of <em>Beyond the Incenter</em> in the <a href="shop.html">Shop</a>.</p>'
+        +'<div class="acts"><a class="btn" href="auth.html#signup" data-v="signup">Create an account</a>'
+        +'<a class="btn secondary" href="auth.html#signin" data-v="signin">Sign in</a>'
+        +'<button type="button" class="guest" data-v="guest">Continue as a guest</button></div></div>';
+      document.body.appendChild(w);
+      var prev=document.activeElement;
+      function close(v){ mark(v); w.remove(); document.removeEventListener('keydown',key); if(prev&&prev.focus) prev.focus(); }
+      function key(e){ if(e.key==='Escape') close('guest'); }
+      document.addEventListener('keydown',key);
+      w.addEventListener('click',function(e){ if(e.target===w){ close('guest'); return; } var t=e.target.closest('[data-v]'); if(!t) return; if(t.tagName==='BUTTON') close('guest'); else mark(t.getAttribute('data-v')); });
+      w.querySelector('.btn').focus();
+    }
+    function decide(){
+      var A=window.HU_AUTH;
+      if(!A||!A.configured||!A.client){ return; }
+      A.client.auth.getSession().then(function(r){ if(r.data&&r.data.session){ mark('signedin'); return; } show(); }).catch(function(){});
+    }
+    if(window.HU_AUTH) decide(); else window.addEventListener('hu-auth-ready',decide,{once:true});
+  }
   function init(){
     document.body.setAttribute('data-theme-v2','');
     var nav=document.getElementById('sitenav')||document.querySelector('body>nav');
     if(nav){ build(nav); accountSlot(nav); }
     /* one footer for every page; a page can opt out with <body data-nofoot> */
     if(!document.querySelector('.site-foot')&&!document.body.hasAttribute('data-nofoot')){ var f=document.createElement('footer'); f.className='site-foot'; f.innerHTML=FOOT; document.body.appendChild(f); }
-    loadAccounts(); loadRewards();
+    welcome(); loadAccounts(); loadRewards();
     loadScript('telemetry.js?v=20261024').catch(function(){});
     app();
   }
