@@ -151,7 +151,7 @@
       +'.kvw-top{display:flex;align-items:center;gap:.6rem;padding:1.1rem clamp(1.2rem,4vw,3rem);font-family:var(--heading);font-weight:600;font-size:1.1rem}'
       +'.kvw-top img{width:32px;height:32px;border-radius:7px}'
       +'.kvw-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,5vw,5rem);max-width:72rem;width:100%;margin:0 auto;padding:1rem clamp(1.2rem,4vw,3rem) 3rem;box-sizing:border-box}'
-      +'.kvw h1{font-family:var(--heading);font-weight:600;font-size:clamp(2.1rem,4.2vw,3.3rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 1.2rem;max-width:14ch}'
+      +'.kvw h1{font-family:var(--heading);font-weight:600;font-size:clamp(2.1rem,4.2vw,3.3rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 1.2rem;max-width:17ch}'
       +'.kvw p{font-family:var(--serif);font-size:1.08rem;line-height:1.65;color:var(--ink-soft);margin:0 0 1rem;max-width:34rem}'
       +'.kvw .facts{font-family:var(--display);font-size:.92rem;color:var(--ink-faint);margin:1.4rem 0 0}'
       +'.kvw .facts b{color:var(--ink);font-weight:600}'
@@ -195,13 +195,13 @@
     function show(){
       var css=document.createElement('style'); css.textContent=CSS; document.head.appendChild(css);
       var nu=document.querySelector('.kv-nunits'), np=document.querySelector('.kv-np'), nl=document.querySelector('.kv-nl');
-      var facts=(nu&&nl)?'<p class="facts">The course has <b>'+nu.textContent+'</b> units and <b>'+nl.textContent+'</b> past contest problems so far.</p>':'';
+      var facts=(nu&&nl)?'<p class="facts">Pathways has <b>'+nu.textContent+'</b> units and <b>'+nl.textContent+'</b> past contest problems so far.</p>':'';
       var w=document.createElement('div'); w.className='kvw'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','kvw-h');
       w.innerHTML='<div class="kvw-top"><img src="favicon.svg" alt="">Kevinvariant</div>'
         +'<div class="kvw-main"><div>'
-        +'<h1 id="kvw-h">Competition maths from the JMC to the IMO</h1>'
-        +'<p>Kevinvariant is a free course for UKMT and MAA competitions. Each unit teaches one topic and then gives past contest problems on that topic, easiest first. Kevin also writes mock papers for the TMUA and ESAT.</p>'
-        +'<p>An account saves your progress across devices. Solving problems earns coins, and coins buy the locked mock papers and chapters of <em>Beyond the Incenter</em>.</p>'
+        +'<h1 id="kvw-h">Competition maths and Oxbridge admissions</h1>'
+        +'<p>Kevinvariant is free. In the Pathways course, each topic has a short lesson followed by past UKMT and MAA problems in order of difficulty, from the JMC up to the IMO. For Oxbridge applicants there are TMUA and ESAT mock papers and interview problems.</p>'
+        +'<p>With an account, your progress is kept on every device. You earn coins by solving problems, and you can spend coins on the locked mock papers and on chapters of <em>Beyond the Incenter</em>.</p>'
         +'<div class="kvw-acts"><a class="btn" href="auth.html#signup" data-v="signup">Create an account</a>'
         +'<a class="btn secondary" href="auth.html#signin" data-v="signin">Sign in</a>'
         +'<button type="button" class="guest" data-v="guest">Continue without an account</button></div>'
