@@ -562,34 +562,43 @@ a.pw-row:hover{border-color:var(--ink-faint);background:var(--surface-2);color:v
 
 
 /* ======================================================================
-   Option B, university department: one navy header bar, serif throughout,
-   navy for links and level numbers, everything else black on white.
+   Option C, community site: compact sans type, a dark blue header bar,
+   blue links, one orange action colour, tables with shaded rows.
    ====================================================================== */
 :root{
-  --ink-red:#002147; --nav-bg:#002147; --logo-ink:#FFFFFF;
-  --aqua:#1A4480; --aqua-wash:rgba(26,68,128,.07);
-  --rose:#A3262A; --saffron:#7A5A12; --mint:#2E6B3F;
-  --display:var(--serif); --btn-bg:#002147; --btn-hover:#0B3363;
+  --ink-red:#1D3557; --nav-bg:#1D3557; --logo-ink:#FFFFFF;
+  --aqua:#1D4ED8; --aqua-wash:rgba(29,78,216,.07);
+  --rose:#B42318; --saffron:#B45309; --mint:#15803D;
+  --display:Verdana,Tahoma,"DejaVu Sans",sans-serif; --heading:Verdana,Tahoma,"DejaVu Sans",sans-serif; --serif:Verdana,Tahoma,"DejaVu Sans",sans-serif;
+  --btn-bg:#D9661F; --btn-ink:#FFFFFF; --btn-hover:#B9551A;
+  --surface-2:#EEF2F7; --line:#C8CED6; --line-soft:#DCE1E8;
+  --r-lg:4px; --r-md:4px; --r-sm:3px;
   --lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red);
 }
 :root[data-mode="dark"]{
-  --ink-red:#A9C1E4; --nav-bg:#0F1E33; --logo-ink:#E6ECF5;
-  --aqua:#A9C1E4; --aqua-wash:rgba(169,193,228,.12);
-  --rose:#E3949A; --saffron:#D8B76A; --mint:#93C4A0; --btn-bg:#E6ECF5; --btn-ink:#0F1E33; --btn-hover:#C9D5E8;
+  --ink-red:#9DB8DC; --nav-bg:#13213A; --logo-ink:#E6ECF5;
+  --aqua:#8AB4F8; --aqua-wash:rgba(138,180,248,.12);
+  --rose:#F28B82; --saffron:#F0A35E; --mint:#81C995;
+  --btn-bg:#E07A30; --btn-ink:#121316; --btn-hover:#F09048; --surface-2:#232A35;
   --lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red);
 }
 @media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red)}}
+body{font-size:15px;line-height:1.6}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,3vw,2.1rem)}
 .site-nav{background:var(--nav-bg);border-bottom:0}
-.site-nav .brand{color:#FFFFFF}
+.site-nav .brand{color:#FFFFFF;font-weight:700}
 .site-nav .mode,.site-nav .toggle{color:#E6ECF5;border-color:rgba(255,255,255,.4)}
 .site-nav .mode:hover{background:rgba(255,255,255,.12);color:#fff}
 @media (min-width:1021px){
-  html .site-nav .links>li>a,html .site-nav .links>li>button,html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){color:#DCE4EF}
+  html .site-nav .links>li>a,html .site-nav .links>li>button,html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){color:#DCE4EF;font-size:.85rem}
   .site-nav .links>li>a:hover,.site-nav .links>li>button:hover{color:#fff;background:rgba(255,255,255,.1)}
   .site-nav .links>li>a[aria-current="page"],.site-nav .links>li>button.current{color:#fff;background:rgba(255,255,255,.16)}
   .site-nav .acct .signin,.site-nav .acct .acct-btn{border-color:rgba(255,255,255,.45);color:#fff}
   .site-nav .acct .signin:hover{background:rgba(255,255,255,.12);color:#fff}
 }
-.lv-num,.lv-num.big,.lv-num.sm{background:none;color:var(--ink-red);font-weight:600;border:1px solid var(--line);font-family:var(--heading)}
-html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){border:0;padding:.3rem .2rem;font:400 .95rem var(--serif)}
+.lv-num,.lv-num.big,.lv-num.sm{background:var(--ink-red);color:#fff;font-weight:700;border:0}
+:root[data-mode="dark"] .lv-num{color:#13213A}
+table tr:nth-child(even) td{background:var(--surface-2)}
+html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){border:0;padding:.3rem .2rem}
 html .site-nav .links a.rw-pill .lv{color:inherit}
