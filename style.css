@@ -559,3 +559,37 @@ a.pw-row:hover{border-color:var(--ink-faint);background:var(--surface-2);color:v
 @media (max-width:520px){.pw-how{grid-template-columns:1fr}.pw-row{grid-template-columns:1fr}.pw-rm{flex-direction:row;justify-content:space-between;align-items:baseline;width:100%}}
 .pw-row .pw-bar{background:transparent}
 @media (max-width:520px){.pw-lhead{display:block}.pw-lhead .lv-num.big{float:left;width:2.3rem;height:2.3rem;font-size:1.15rem;margin:0 .7rem .2rem 0}.pw-lhead h2{min-height:2.3rem;display:flex;align-items:center}.pw-pick button{min-height:40px;padding:.35rem .75rem;font-size:.9rem}}
+
+
+/* ======================================================================
+   Option B, university department: one navy header bar, serif throughout,
+   navy for links and level numbers, everything else black on white.
+   ====================================================================== */
+:root{
+  --ink-red:#002147; --nav-bg:#002147; --logo-ink:#FFFFFF;
+  --aqua:#1A4480; --aqua-wash:rgba(26,68,128,.07);
+  --rose:#A3262A; --saffron:#7A5A12; --mint:#2E6B3F;
+  --display:var(--serif); --btn-bg:#002147; --btn-hover:#0B3363;
+  --lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red);
+}
+:root[data-mode="dark"]{
+  --ink-red:#A9C1E4; --nav-bg:#0F1E33; --logo-ink:#E6ECF5;
+  --aqua:#A9C1E4; --aqua-wash:rgba(169,193,228,.12);
+  --rose:#E3949A; --saffron:#D8B76A; --mint:#93C4A0; --btn-bg:#E6ECF5; --btn-ink:#0F1E33; --btn-hover:#C9D5E8;
+  --lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red);
+}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red)}}
+.site-nav{background:var(--nav-bg);border-bottom:0}
+.site-nav .brand{color:#FFFFFF}
+.site-nav .mode,.site-nav .toggle{color:#E6ECF5;border-color:rgba(255,255,255,.4)}
+.site-nav .mode:hover{background:rgba(255,255,255,.12);color:#fff}
+@media (min-width:1021px){
+  html .site-nav .links>li>a,html .site-nav .links>li>button,html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){color:#DCE4EF}
+  .site-nav .links>li>a:hover,.site-nav .links>li>button:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .site-nav .links>li>a[aria-current="page"],.site-nav .links>li>button.current{color:#fff;background:rgba(255,255,255,.16)}
+  .site-nav .acct .signin,.site-nav .acct .acct-btn{border-color:rgba(255,255,255,.45);color:#fff}
+  .site-nav .acct .signin:hover{background:rgba(255,255,255,.12);color:#fff}
+}
+.lv-num,.lv-num.big,.lv-num.sm{background:none;color:var(--ink-red);font-weight:600;border:1px solid var(--line);font-family:var(--heading)}
+html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){border:0;padding:.3rem .2rem;font:400 .95rem var(--serif)}
+html .site-nav .links a.rw-pill .lv{color:inherit}
