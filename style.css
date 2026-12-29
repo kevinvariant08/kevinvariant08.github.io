@@ -559,3 +559,30 @@ a.pw-row:hover{border-color:var(--ink-faint);background:var(--surface-2);color:v
 @media (max-width:520px){.pw-how{grid-template-columns:1fr}.pw-row{grid-template-columns:1fr}.pw-rm{flex-direction:row;justify-content:space-between;align-items:baseline;width:100%}}
 .pw-row .pw-bar{background:transparent}
 @media (max-width:520px){.pw-lhead{display:block}.pw-lhead .lv-num.big{float:left;width:2.3rem;height:2.3rem;font-size:1.15rem;margin:0 .7rem .2rem 0}.pw-lhead h2{min-height:2.3rem;display:flex;align-items:center}.pw-pick button{min-height:40px;padding:.35rem .75rem;font-size:.9rem}}
+
+/* ======================================================================
+   Option D, textbook style: black on white, one deep red ink for links,
+   level numbers and the header rule. Serif throughout, including buttons.
+   ====================================================================== */
+:root{
+  --ink-red:#9B1C2E;
+  --aqua:#9B1C2E; --aqua-wash:rgba(155,28,46,.07);
+  --rose:#A3262A; --rose-wash:rgba(163,38,42,.08);
+  --saffron:#7A5A12; --mint:#2E6B3F;
+  --display:var(--serif);
+  --lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red);
+}
+:root[data-mode="dark"]{
+  --ink-red:#E39AA2;
+  --aqua:#E39AA2; --aqua-wash:rgba(227,154,162,.12);
+  --rose:#E3949A; --rose-wash:rgba(227,148,154,.12);
+  --saffron:#D8B76A; --saffron-wash:rgba(216,183,106,.12);
+  --mint:#93C4A0; --mint-wash:rgba(147,196,160,.12);
+  --lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red);
+  --chalk-cyan:#A9C7D6; --chalk-rose:#E3A6A9; --chalk-gold:#DCC58E;
+}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--lv1:var(--ink-red);--lv2:var(--ink-red);--lv3:var(--ink-red);--lv4:var(--ink-red);--lv5:var(--ink-red)}}
+.site-nav{border-bottom:2px solid var(--ink-red)}
+.lv-num,.lv-num.big,.lv-num.sm{background:none;color:var(--ink-red);font-weight:600;border:1px solid var(--line);font-family:var(--heading)}
+html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){border:0;padding:.3rem .2rem;font:400 .95rem var(--serif);color:var(--ink-soft)}
+html .site-nav .links a.rw-pill .lv{color:var(--ink-red)}
