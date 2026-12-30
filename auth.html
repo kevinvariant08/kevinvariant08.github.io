@@ -314,8 +314,8 @@
     card.querySelectorAll('[data-google]').forEach(function(b){ b.addEventListener('click',async function(){
       var view=b.dataset.google;
       if(view==='signup'){ var age=document.getElementById('su-age'); if(!age.checked){ var er=document.getElementById('su-age-err'); er.textContent='Tick this box first: you need to be 13 or older to create an account.'; age.focus(); return; } try{ localStorage.setItem('hu_age13_pending','1'); }catch(e){} }
-      b.disabled=true;
-      var r=await H.client.auth.signInWithOAuth({provider:'google',options:{redirectTo:H.site+'auth.html?via=google'}});
+      b.disabled=true; try{ localStorage.setItem('hu_oauth_google','1'); }catch(e){}
+      var r=await H.client.auth.signInWithOAuth({provider:'google',options:{redirectTo:H.site+'auth.html'}});
       if(r.error){ b.disabled=false; msg(view,H.explain(r.error)); }
     }); });
   }
@@ -334,7 +334,8 @@
         if(!first) return; first=false;
         var sess=r.data&&r.data.session;
         if(arrivedType==='signup'&&sess){ done('Email confirmed','Your account is ready and you\u2019re signed in. Your progress from this browser has been saved to your account.'); history.replaceState(null,'',location.pathname); return; }
-        if(sess&&qs.get('via')==='google'){
+        var viaGoogle=false; try{ viaGoogle=!!localStorage.getItem('hu_oauth_google'); localStorage.removeItem('hu_oauth_google'); }catch(e){}
+        if(sess&&viaGoogle){
           try{ if(localStorage.getItem('hu_age13_pending')&&!(sess.user.user_metadata||{}).age_13_plus){ H.client.auth.updateUser({data:{age_13_plus:true}}); } localStorage.removeItem('hu_age13_pending'); }catch(e){}
           history.replaceState(null,'',location.pathname);
           done('You\u2019re signed in','Signed in with Google as '+sess.user.email+'. Your progress syncs automatically.'); return; }
