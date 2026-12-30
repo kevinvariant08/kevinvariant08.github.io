@@ -74,7 +74,7 @@
       <h2 id="accounts-h">Accounts (optional)</h2>
       <p>You never need an account to use the lessons, papers or practice. If you create one, it is handled by Supabase, the database service the site uses.</p>
       <dl class="fields">
-        <dt>Sign-in details</dt><dd>Your email address and password, and a display name if you give one. Supabase stores the password hashed; I cannot see it. Supabase sends the confirmation and password reset emails. Your browser keeps a sign-in token in local storage so you stay signed in.</dd>
+        <dt>Sign-in details</dt><dd>Your email address and password, and a display name if you give one. Supabase stores the password hashed; I cannot see it. Supabase sends the confirmation and password reset emails. If you sign in with Google, Google tells Supabase your email address, your name and your profile picture, and no password is stored. Your browser keeps a sign-in token in local storage so you stay signed in.</dd>
         <dt>Synced progress</dt><dd>The progress listed above (Pathways units and level-check scores, Drill, Arena, scores, rewards, duels, problem of the week, review queue and traps) is copied to your account so it follows you between devices. Proof marker history and API keys are not synced.</dd>
         <dt>Coins and unlocks</dt><dd>Codes you redeem, papers you unlock and things you buy with coins in the Shop are saved to your account.</dd>
         <dt>Leaderboard</dt><dd>Only if you switch it on: your display name, title, points, level and streak appear on the leaderboard. Without a display name you are listed as &ldquo;Player&rdquo; and four digits. No part of your email address is shown.</dd>
@@ -126,7 +126,7 @@
     </section>
   </main>
 
-<script src="site.js?v=20261230a"></script>
+<script src="site.js?v=20261230b"></script>
 <script>
 (function(){
   function ready(f){ if(window.KV_TELEMETRY) return f(window.KV_TELEMETRY); var n=0, t=setInterval(function(){ if(window.KV_TELEMETRY||++n>100){ clearInterval(t); if(window.KV_TELEMETRY) f(window.KV_TELEMETRY); } },100); }

@@ -46,6 +46,12 @@
     .rules li.ok{color:var(--ink)}
     .rules li.ok::before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 2.5px var(--surface)}
         .submit{width:100%;justify-content:center;margin:.4rem 0 0;font-size:1.02rem;min-height:50px}
+    .gbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:46px;padding:.6rem 1rem;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);font:500 1rem var(--display);cursor:pointer}
+    .gbtn:hover{background:var(--surface-2)}
+    .gbtn:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+    .gbtn[disabled]{opacity:.6;cursor:default}
+    .or{display:flex;align-items:center;gap:.8rem;margin:1.1rem 0 1rem;color:var(--ink-faint);font-size:.88rem}
+    .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
     .switch{margin:1.2rem 0 0;text-align:center;color:var(--ink-soft);font-size:.95rem}
     .note{border-radius:var(--r-sm);padding:.75rem .9rem;margin:0 0 1rem;font-size:.93rem;line-height:1.5}
     .note.err{background:var(--rose-wash);border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);color:var(--rose)}
@@ -88,6 +94,7 @@
         <h1>Welcome back</h1>
         <p class="sub">Sign in to pick up where you left off.</p>
         <div class="note" data-msg hidden></div>
+        <div class="oauth" hidden><button type="button" class="gbtn" data-google="signin"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button><div class="or"><span>or use your email</span></div></div>
         <form novalidate data-form="signin">
           <div class="fld"><label for="si-email">Email</label><input id="si-email" type="email" name="email" autocomplete="username" required inputmode="email" aria-describedby="si-email-err"><span class="ferr" id="si-email-err"></span></div>
           <div class="fld pw"><label for="si-pw">Password</label>
@@ -104,6 +111,7 @@
         <h1>Create an account</h1>
         <p class="sub">Free. You need an email address and a password; we'll email you a link to confirm the address.</p>
         <div class="note" data-msg hidden></div>
+        <div class="oauth" hidden><button type="button" class="gbtn" data-google="signup"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign up with Google</span></button><div class="or"><span>or use your email</span></div></div>
         <form novalidate data-form="signup">
           <div class="fld"><label for="su-email">Email</label><input id="su-email" type="email" name="email" autocomplete="email" required inputmode="email" aria-describedby="su-email-err"><span class="ferr" id="su-email-err"></span></div>
           <div class="fld pw"><label for="su-pw">Password</label>
@@ -162,7 +170,7 @@
     </div>
   </main>
 
-<script src="site.js?v=20261230a"></script>
+<script src="site.js?v=20261230b"></script>
 <script>
 (function(){
   var NS='http://www.w3.org/2000/svg', A={x:52,y:318}, B={x:352,y:318}, C={x:228,y:42};
@@ -298,9 +306,23 @@
   /* ---------------------------------------------------- arrival: links from emails, hash errors */
   var hash=new URLSearchParams(location.hash.replace(/^#/,'')), qs=new URLSearchParams(location.search);
   var arrivedType=hash.get('type'), hashErr=hash.get('error_description')||qs.get('error_description');
+  function googleSetup(H){
+    fetch(H.url+'/auth/v1/settings',{headers:{apikey:H.key}}).then(function(r){ return r.json(); }).then(function(st){
+      if(!(st&&st.external&&st.external.google)) return;
+      card.querySelectorAll('.oauth').forEach(function(o){ o.hidden=false; });
+    }).catch(function(){});
+    card.querySelectorAll('[data-google]').forEach(function(b){ b.addEventListener('click',async function(){
+      var view=b.dataset.google;
+      if(view==='signup'){ var age=document.getElementById('su-age'); if(!age.checked){ var er=document.getElementById('su-age-err'); er.textContent='Tick this box first: you need to be 13 or older to create an account.'; age.focus(); return; } try{ localStorage.setItem('hu_age13_pending','1'); }catch(e){} }
+      b.disabled=true;
+      var r=await H.client.auth.signInWithOAuth({provider:'google',options:{redirectTo:H.site+'auth.html?via=google'}});
+      if(r.error){ b.disabled=false; msg(view,H.explain(r.error)); }
+    }); });
+  }
   function boot(){
     var H=A_();
     if(!H||!H.configured){ show('off'); return; }
+    googleSetup(H);
     if(hashErr){ show('signin'); msg('signin',H.explain({message:decodeURIComponent(hashErr.replace(/\+/g,' '))})+' You can <a href="#forgot" data-go3="forgot">reset your password</a> or sign in to send a new confirmation link.','err',true);
       $v('signin').querySelectorAll('[data-go3]').forEach(function(a){ a.addEventListener('click',function(ev){ ev.preventDefault(); show('forgot'); }); }); history.replaceState(null,'',location.pathname+'#signin'); return; }
     if(arrivedType==='recovery'){ show('reset'); return; }
@@ -312,6 +334,10 @@
         if(!first) return; first=false;
         var sess=r.data&&r.data.session;
         if(arrivedType==='signup'&&sess){ done('Email confirmed','Your account is ready and you\u2019re signed in. Your progress from this browser has been saved to your account.'); history.replaceState(null,'',location.pathname); return; }
+        if(sess&&qs.get('via')==='google'){
+          try{ if(localStorage.getItem('hu_age13_pending')&&!(sess.user.user_metadata||{}).age_13_plus){ H.client.auth.updateUser({data:{age_13_plus:true}}); } localStorage.removeItem('hu_age13_pending'); }catch(e){}
+          history.replaceState(null,'',location.pathname);
+          done('You\u2019re signed in','Signed in with Google as '+sess.user.email+'. Your progress syncs automatically.'); return; }
         if(sess&&current!=='reset'){ done('You\u2019re signed in','Signed in as '+sess.user.email+'. Your progress syncs automatically.'); return; }
         var want=location.hash.slice(1); show(['signup','forgot','signin'].indexOf(want)>=0?want:(qs.get('mode')==='signup'?'signup':'signin'));
         if(qs.get('signedout')) msg('signin','You\u2019ve signed out. Your progress is saved to your account.','ok');

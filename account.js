@@ -123,7 +123,7 @@
     client.auth.getSession().then(function(r){ setUser(r.data&&r.data.session?r.data.session.user:null); emit(); });
   }
 
-  window.HU_AUTH={configured:configured,client:client,site:cfg.site||(location.origin+'/'),
+  window.HU_AUTH={configured:configured,client:client,url:cfg.url,key:cfg.anonKey,site:cfg.site||(location.origin+'/'),
     user:function(){return user;}, onChange:onChange, updated:function(u){ if(u){ user=u; emit(); } }, checkPassword:checkPassword, passwordOk:passwordOk,
     explain:explain, syncNow:syncNow, syncSoon:syncSoon, lastSync:function(){return lastSync;}, deleteCloudData:deleteCloudData,
     signOut:async function(scope){ if(user) await syncNow(); return client.auth.signOut(scope?{scope:scope}:undefined); }};

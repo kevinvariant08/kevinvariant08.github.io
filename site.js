@@ -96,7 +96,7 @@
     loadScript('auth-config.js?v=20261130').catch(function(){}).then(function(){
       var c=window.HU_AUTH_CONFIG||{};
       var lib=(c.url&&c.anonKey)?loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js').catch(function(){}):Promise.resolve();
-      return lib.then(function(){ return loadScript('account.js?v=20261114a'); });
+      return lib.then(function(){ return loadScript('account.js?v=20261230a'); });
     }).catch(function(){});
   }
   /* Installable app: service worker for offline use, plus an "Install app" offer where the browser supports it.
