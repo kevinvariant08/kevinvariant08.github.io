@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TMUA 练习：D 套（中文详解） | Kevinvariant</title>
-  <meta name="description" content="TMUA 原创模拟题 D 套，共 40 题。题目保留英文原文，配中文题意和中文详细解答，免费使用。">
+  <title>TMUA 练习：B、C、D 套（中文详解） | Kevinvariant</title>
+  <meta name="description" content="TMUA 原创模拟题三套，共 120 题。题目保留英文原文，配中文题意和中文详细解答，免费使用。">
   <link rel="icon" href="/favicon.svg?v=10" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=20270102a">
   <link rel="stylesheet" href="zh.css?v=1">
@@ -12,31 +12,35 @@
   window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']],processEscapes:true},svg:{fontCache:'global'},options:{enableMenu:false,skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
   <script src="vendor/mathjax/tex-svg.js" async></script>
 </head>
-<body class="zh" data-en="../tmua.html#set-d">
+<body class="zh" data-en="../tmua.html">
 <main class="zwrap">
-  <h1>TMUA 练习：D 套</h1>
+  <h1>TMUA 练习</h1>
   <p class="lede">真实考试使用英文，所以题目保留英文原文。读不懂时可以先看中文题意，作答后查看中文详解。</p>
-  <div class="ztabs" id="tabs"><button class="zbtn" data-p="D1">试卷一：数学知识应用</button><button class="zbtn" data-p="D2">试卷二：数学推理</button></div>
+  <div class="ztabs" id="sets" role="group" aria-label="套题"><button class="zbtn" data-s="D">D 套</button><button class="zbtn" data-s="C">C 套</button><button class="zbtn" data-s="B">B 套</button></div>
+  <div class="ztabs" id="tabs" role="group" aria-label="试卷"><button class="zbtn" data-p="1">试卷一：数学知识应用</button><button class="zbtn" data-p="2">试卷二：数学推理</button></div>
   <div class="znums" id="nums" role="group" aria-label="题号"></div>
   <section class="zq" id="card" aria-live="polite"><p>正在加载题目。</p></section>
 </main>
 <script src="nav.js?v=1"></script>
 <script src="../questions.js?v=20261225c"></script>
-<script src="solutions-d.js?v=1"></script>
+<script src="solutions-b.js?v=1"></script>
+<script src="solutions-c.js?v=1"></script>
+<script src="solutions-d.js?v=2"></script>
 <script>
 (function(){
   var ZH=window.KV_ZH||{}, paper='D1', n=1, started=Date.now(), ans={};
-  var card=document.getElementById('card'), nums=document.getElementById('nums'), tabs=document.querySelectorAll('#tabs button');
+  var card=document.getElementById('card'), nums=document.getElementById('nums'), tabs=document.querySelectorAll('#tabs button'), sets=document.querySelectorAll('#sets button');
   function load(k,d){ try{ return JSON.parse(localStorage.getItem(k)||'null')||d; }catch(e){ return d; } }
   function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-  var Q={}; (window.HU_QUESTIONS||[]).forEach(function(q){ if(q.paper==='D1'||q.paper==='D2') Q[q.id]=q; });
+  var Q={}; (window.HU_QUESTIONS||[]).forEach(function(q){ if(/^[BCD][12]$/.test(q.paper)) Q[q.id]=q; });
   function state(){ var s={}; load('hu_drill_log',[]).forEach(function(e){ s[e.id]=e.correct?'ok':'bad'; }); return s; }
   function typeset(){ if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([card]).catch(function(){}); }
   function paintNums(){
     var s=state(), h='';
     for(var i=1;i<=20;i++){ var st=s[paper+'-'+i]; h+='<button type="button" data-n="'+i+'" class="'+(st||'')+'"'+(i===n?' aria-current="true"':'')+' aria-label="第 '+i+' 题'+(st?(st==='ok'?'，已做对':'，做错'):'')+'">'+i+'</button>'; }
     nums.innerHTML=h;
-    tabs.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.p===paper); });
+    tabs.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.p===paper[1]); });
+    sets.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.s===paper[0]); });
   }
   function show(){
     var q=Q[paper+'-'+n], z=ZH[q.id]||{}, a=ans[q.id];
@@ -56,8 +60,9 @@
   }
   function go(k){ n=k; started=Date.now(); try{ history.replaceState(null,'','#'+paper+'-'+n); }catch(e){} show(); card.scrollIntoView({block:'nearest'}); }
   nums.onclick=function(e){ var b=e.target.closest('button'); if(b) go(+b.dataset.n); };
-  tabs.forEach(function(b){ b.onclick=function(){ paper=b.dataset.p; go(1); }; });
-  function fromHash(){ var m=/^#(D[12])-(\d+)$/.exec(location.hash); if(m&&Q[m[1]+'-'+(+m[2])]){ paper=m[1]; n=+m[2]; } }
+  tabs.forEach(function(b){ b.onclick=function(){ paper=paper[0]+b.dataset.p; go(1); }; });
+  sets.forEach(function(b){ b.onclick=function(){ paper=b.dataset.s+paper[1]; go(1); }; });
+  function fromHash(){ var m=/^#([BCD][12])-(\d+)$/.exec(location.hash); if(m&&Q[m[1]+'-'+(+m[2])]){ paper=m[1]; n=+m[2]; } }
   if(!Q['D1-1']){ card.innerHTML='<p>题目加载失败，请检查网络后刷新页面。</p>'; return; }
   window.addEventListener('hashchange',function(){ fromHash(); started=Date.now(); show(); });
   fromHash(); show();

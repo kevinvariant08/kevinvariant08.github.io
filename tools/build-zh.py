@@ -55,9 +55,11 @@ def check():
     src = open('questions.js', encoding='utf8').read()
     i = src.index('window.HU_QUESTIONS=') + len('window.HU_QUESTIONS=')
     en = {q['id']: q for q in json.JSONDecoder().raw_decode(src[i:])[0]}
-    z = open('zh/solutions-d.js', encoding='utf8').read()
-    zh = json.JSONDecoder().raw_decode(z[z.index('window.KV_ZH=') + len('window.KV_ZH='):])[0]
-    want = {k for k in en if k[:2] in ('D1', 'D2')}
+    zh = {}
+    for f in 'bcd':
+        z = open('zh/solutions-%s.js' % f, encoding='utf8').read()
+        zh.update(json.JSONDecoder().raw_decode(z[z.index('||{},') + 5:])[0])
+    want = {k for k in en if k[:2] in ('B1', 'B2', 'C1', 'C2', 'D1', 'D2')}
     bad = sorted(want ^ set(zh))
     for k in want & set(zh):
         if maths(en[k]['sol']) != maths(zh[k]['sol']):

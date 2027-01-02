@@ -1,5 +1,5 @@
 /* Chinese solutions to TMUA Set D. Questions, options and answers come from ../questions.js. Check with: python tools/build-zh.py --check */
-window.KV_ZH={
+window.KV_ZH=Object.assign(window.KV_ZH||{},{
  "D1-1": {
   "gist": "已知三个指数方程，求 $a$、$b$、$c$ 的乘积。",
   "sol": "<p>利用公式 $\\log_{m^k}(n^l)=\\tfrac{l}{k}\\log_m n$，把 $a$、$b$、$c$ 分别改写成对数。</p><p>因为 $4^a=9$，所以 $a=\\log_4 9=\\log_{2^2}3^2=\\log_2 3$。同理，$b=\\log_{27}25=\\log_{3^3}5^2=\\tfrac23\\log_3 5$，$c=\\log_{125}64=\\log_{5^3}2^6=2\\log_5 2$。因此 \\[abc=\\tfrac23\\cdot2\\cdot\\log_2 3\\cdot\\log_3 5\\cdot\\log_5 2=\\tfrac43\\,\\log_2 3\\cdot\\log_3 5\\cdot\\log_5 2.\\]</p><p>由换底公式，\\[\\log_2 3\\cdot\\log_3 5\\cdot\\log_5 2=\\frac{\\ln 3}{\\ln 2}\\cdot\\frac{\\ln5}{\\ln3}\\cdot\\frac{\\ln2}{\\ln5}=1.\\] 所以 $abc=\\tfrac43$，故选 C。</p>"
@@ -160,4 +160,4 @@ window.KV_ZH={
   "gist": "题目给出一个递推数列，问哪些关于其各项的结论成立。",
   "sol": "<p>因为 $u_1=1>0$，且每一项都是在前一项上加一个正数得到的，所以每个 $u_n$ 都为正。于是 $u_{n+1}-u_n=\\dfrac{2}{u_n}>0$，命题 I 为真。</p><p>将递推式两边平方，得 \\[u_{n+1}^2=u_n^2+4+\\frac{4}{u_n^2}.\\]</p><p>命题 II 为真。由上式得 $u_{n+1}^2>u_n^2+4$。从 $u_1^2=1$ 出发，应用此式 $n-1$ 次，可得当 $n\\ge2$ 时 $u_n^2>1+4(n-1)=4n-3$，特别地有 $u_n^2>4n-4$。</p><p>命题 III 为真。由 II 中的下界只能得到 $u_{100}^2>397$，还不足以证明 $u_{100}^2>400$。因此我们保留平方后递推式的最后一项。将 $n=1,2,\\dots,99$ 对应的 99 个等式相加，得 \\[u_{100}^2=1+4\\cdot99+\\sum_{n=1}^{99}\\frac{4}{u_n^2}.\\] 和式的第一项为 $\\dfrac{4}{u_1^2}=4$，其余各项为正。因此 $u_{100}^2\\ge397+4=401>400$，这说明 $u_{100}>20$。</p><p>命题 IV 为假。因为数列递增，所以 $u_n\\ge1$，$\\dfrac{4}{u_n^2}\\le4$。于是 $u_{100}^2\\le1+99\\cdot8=793&lt;900$，即 $u_{100}&lt;30$。</p><p>所以只有 I、II、III 为真，故选 E。</p>"
  }
-};
+});
