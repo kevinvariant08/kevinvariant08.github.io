@@ -48,7 +48,7 @@ document.getElementById('zs').addEventListener('input',function(){
     open('zh/glossary.html', 'w', encoding='utf8').write(out)
 
 def maths(s):
-    s = s.replace('\\text{且}', '\\text{and}').replace('\\text{ 且 }', '\\text{ and }')
+    s = re.sub(r'\\text\{[^}]*\}', 'TEXT', s)  # words inside formulas are translated
     return Counter(re.findall(r'\\\[.*?\\\]|\$[^$]+\$', s, flags=re.S))
 
 def check():
