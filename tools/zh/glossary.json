@@ -1,0 +1,322 @@
+[
+{
+"en": "necessary condition",
+"zh": "必要条件",
+"topic": "逻辑"
+},
+{
+"en": "sufficient condition",
+"zh": "充分条件",
+"topic": "逻辑"
+},
+{
+"en": "necessary and sufficient",
+"zh": "充要条件",
+"topic": "逻辑"
+},
+{
+"en": "if and only if",
+"zh": "当且仅当",
+"topic": "逻辑"
+},
+{
+"en": "only if",
+"zh": "仅当（A only if B 即 A⇒B）",
+"topic": "逻辑"
+},
+{
+"en": "statement",
+"zh": "命题（陈述）",
+"topic": "逻辑"
+},
+{
+"en": "converse",
+"zh": "逆命题",
+"topic": "逻辑"
+},
+{
+"en": "inverse",
+"zh": "否命题",
+"topic": "逻辑"
+},
+{
+"en": "contrapositive",
+"zh": "逆否命题",
+"topic": "逻辑"
+},
+{
+"en": "negation",
+"zh": "否定（命题的否定，不是否命题）",
+"topic": "逻辑"
+},
+{
+"en": "counterexample",
+"zh": "反例",
+"topic": "逻辑"
+},
+{
+"en": "proof by contradiction",
+"zh": "反证法",
+"topic": "逻辑"
+},
+{
+"en": "at least / at most",
+"zh": "至少 / 至多",
+"topic": "逻辑"
+},
+{
+"en": "for all / there exists",
+"zh": "对任意 / 存在",
+"topic": "逻辑"
+},
+{
+"en": "must be true / could be true",
+"zh": "一定成立 / 可能成立",
+"topic": "逻辑"
+},
+{
+"en": "integer",
+"zh": "整数",
+"topic": "代数"
+},
+{
+"en": "positive integer",
+"zh": "正整数",
+"topic": "代数"
+},
+{
+"en": "real number",
+"zh": "实数",
+"topic": "代数"
+},
+{
+"en": "rational / irrational",
+"zh": "有理数 / 无理数",
+"topic": "代数"
+},
+{
+"en": "prime number",
+"zh": "质数（素数）",
+"topic": "代数"
+},
+{
+"en": "factor / divisor",
+"zh": "因数（整数）/ 因式（多项式）",
+"topic": "代数"
+},
+{
+"en": "multiple",
+"zh": "倍数",
+"topic": "代数"
+},
+{
+"en": "remainder",
+"zh": "余数",
+"topic": "代数"
+},
+{
+"en": "distinct roots",
+"zh": "不相等的根（互异根）",
+"topic": "代数"
+},
+{
+"en": "repeated root",
+"zh": "重根",
+"topic": "代数"
+},
+{
+"en": "quadratic",
+"zh": "二次函数 / 二次方程",
+"topic": "代数"
+},
+{
+"en": "discriminant",
+"zh": "判别式",
+"topic": "代数"
+},
+{
+"en": "completing the square",
+"zh": "配方",
+"topic": "代数"
+},
+{
+"en": "coefficient",
+"zh": "系数",
+"topic": "代数"
+},
+{
+"en": "constant term",
+"zh": "常数项",
+"topic": "代数"
+},
+{
+"en": "polynomial",
+"zh": "多项式",
+"topic": "代数"
+},
+{
+"en": "inequality",
+"zh": "不等式",
+"topic": "代数"
+},
+{
+"en": "simultaneous equations",
+"zh": "联立方程组",
+"topic": "代数"
+},
+{
+"en": "modulus / absolute value",
+"zh": "绝对值",
+"topic": "代数"
+},
+{
+"en": "surd",
+"zh": "根式（不尽根）",
+"topic": "代数"
+},
+{
+"en": "binomial expansion",
+"zh": "二项式展开",
+"topic": "代数"
+},
+{
+"en": "index / power",
+"zh": "指数 / 幂",
+"topic": "代数"
+},
+{
+"en": "logarithm",
+"zh": "对数",
+"topic": "代数"
+},
+{
+"en": "function",
+"zh": "函数",
+"topic": "函数与微积分"
+},
+{
+"en": "domain / range",
+"zh": "定义域 / 值域",
+"topic": "函数与微积分"
+},
+{
+"en": "increasing / decreasing function",
+"zh": "增函数 / 减函数",
+"topic": "函数与微积分"
+},
+{
+"en": "gradient",
+"zh": "斜率（曲线在一点处为切线斜率）",
+"topic": "函数与微积分"
+},
+{
+"en": "derivative / differentiate",
+"zh": "导数 / 求导",
+"topic": "函数与微积分"
+},
+{
+"en": "stationary point",
+"zh": "驻点",
+"topic": "函数与微积分"
+},
+{
+"en": "turning point",
+"zh": "极值点",
+"topic": "函数与微积分"
+},
+{
+"en": "local maximum / minimum",
+"zh": "极大值 / 极小值",
+"topic": "函数与微积分"
+},
+{
+"en": "tangent / normal",
+"zh": "切线 / 法线",
+"topic": "函数与微积分"
+},
+{
+"en": "integral",
+"zh": "积分",
+"topic": "函数与微积分"
+},
+{
+"en": "trapezium rule",
+"zh": "梯形法则",
+"topic": "函数与微积分"
+},
+{
+"en": "overestimate / underestimate",
+"zh": "偏大的估计 / 偏小的估计",
+"topic": "函数与微积分"
+},
+{
+"en": "arithmetic progression",
+"zh": "等差数列",
+"topic": "数列"
+},
+{
+"en": "geometric progression",
+"zh": "等比数列",
+"topic": "数列"
+},
+{
+"en": "common difference / common ratio",
+"zh": "公差 / 公比",
+"topic": "数列"
+},
+{
+"en": "sum to infinity",
+"zh": "无穷等比数列各项的和",
+"topic": "数列"
+},
+{
+"en": "radian",
+"zh": "弧度",
+"topic": "几何与三角"
+},
+{
+"en": "sector / segment",
+"zh": "扇形 / 弓形",
+"topic": "几何与三角"
+},
+{
+"en": "chord / arc",
+"zh": "弦 / 弧",
+"topic": "几何与三角"
+},
+{
+"en": "perpendicular bisector",
+"zh": "垂直平分线（中垂线）",
+"topic": "几何与三角"
+},
+{
+"en": "intersect / intercept",
+"zh": "相交 / 截距",
+"topic": "几何与三角"
+},
+{
+"en": "trapezium",
+"zh": "梯形",
+"topic": "几何与三角"
+},
+{
+"en": "probability",
+"zh": "概率",
+"topic": "概率与统计"
+},
+{
+"en": "with replacement / without replacement",
+"zh": "有放回 / 不放回",
+"topic": "概率与统计"
+},
+{
+"en": "independent events",
+"zh": "相互独立事件",
+"topic": "概率与统计"
+},
+{
+"en": "mean / median / mode",
+"zh": "平均数 / 中位数 / 众数",
+"topic": "概率与统计"
+}
+]

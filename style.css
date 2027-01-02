@@ -602,3 +602,8 @@ h1{font-size:clamp(1.6rem,3vw,2.1rem)}
 table tr:nth-child(even) td{background:var(--surface-2)}
 html .site-nav .links a.rw-pill,html .site-nav .links a.rw-pill:not(.rv){border:0;padding:.3rem .2rem}
 html .site-nav .links a.rw-pill .lv{color:inherit}
+/* link to the Chinese edition */
+.site-nav .lang{order:3;color:#E6ECF5;text-decoration:none;font-size:.9rem;padding:.6rem;white-space:nowrap}
+.site-nav .lang:hover{text-decoration:underline;color:#fff}
+@media (max-width:520px){.site-nav .nav-bar{gap:.35rem;padding-left:.9rem;padding-right:.9rem}.site-nav .lang{padding:.6rem .35rem}.site-nav .brand{font-size:1rem;gap:.4rem}}
+@media (max-width:340px){.site-nav .nav-bar{gap:.15rem;padding-left:.6rem;padding-right:.6rem}.site-nav .brand{font-size:.9rem}.site-nav .brand svg{width:26px;height:26px}.site-nav .toggle{padding:.4rem .5rem}}

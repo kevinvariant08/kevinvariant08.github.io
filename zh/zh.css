@@ -1,0 +1,51 @@
+/* Chinese edition. Uses the tokens in ../style.css; Chinese text uses the fonts already on the reader's device, so nothing loads from outside. */
+:root{--zh:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei",sans-serif}
+body.zh,.zh h1,.zh h2,.zh h3,.zh p,.zh li,.zh td,.zh th,.zh button,.zh a,.zh input{font-family:var(--zh)}
+body.zh{font-size:16px;line-height:1.8}
+.zh h1,.zh h2,.zh h3{letter-spacing:0;line-height:1.4}
+.zbar{background:var(--nav-bg);color:#fff}
+.zbar .in{max-width:1100px;margin:0 auto;padding:.5rem 1.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .4rem}
+.zbar a{color:#E6ECF5;text-decoration:none;padding:.55rem .7rem;border-radius:4px;font-size:.95rem}
+.zbar a:hover,.zbar a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
+.zbar .b{font-weight:700;color:#fff;padding-left:0;margin-right:auto}
+.zbar .en{border:1px solid rgba(255,255,255,.5)}
+.zwrap{max-width:900px;margin:0 auto;padding:2rem 1.2rem 4rem}
+.zwrap .lede{max-width:40em}
+.zsteps{list-style:none;margin:1.5rem 0;padding:0;border-top:1px solid var(--line)}
+.zsteps li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.zsteps h2{font-size:1.15rem;margin:0 0 .2rem}
+.zsteps p{margin:0;color:var(--ink-soft)}
+.ztable{overflow-x:auto;margin:1rem 0}
+.ztable table{border-collapse:collapse;width:100%;min-width:30rem}
+.ztable th,.ztable td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+.ztable thead th{background:var(--surface-2)}
+.zsrc{font-size:.85rem;color:var(--ink-faint)}
+.ztabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.zbtn{min-height:44px;padding:.45rem 1rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-size:1rem;cursor:pointer}
+.zbtn[aria-pressed=true],.zbtn.main{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.zbtn:disabled{opacity:.45;cursor:default}
+.znums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:.35rem;margin:0 0 1.4rem}
+.znums button{min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:.95rem}
+.znums .ok{background:var(--mint-wash);border-color:var(--mint)}.znums .bad{background:var(--rose-wash);border-color:var(--rose)}
+.znums [aria-current]{outline:3px solid var(--aqua);outline-offset:1px}
+.zq{border:1px solid var(--line);border-radius:4px;padding:1.2rem}
+.zq .en,.zq .zopt{font-family:var(--serif);line-height:1.7}
+.zq .en{overflow-x:auto;overflow-y:hidden}
+.zopts{display:grid;gap:.4rem;margin:1rem 0}
+.zq .zopt{display:flex;gap:.9rem;width:100%;text-align:left;min-height:44px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem}
+.zopt>span{min-width:0;overflow-x:auto;overflow-y:hidden}
+.zopt:disabled{cursor:default}
+.zopt.right{border-color:var(--mint);background:var(--mint-wash)}.zopt.wrong{border-color:var(--rose);background:var(--rose-wash)}
+.zgist{background:var(--surface-2);padding:.7rem .9rem;border-radius:4px;margin:.8rem 0}
+.zsol{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem;overflow-x:auto;overflow-y:hidden}
+.zsol img{max-width:100%;height:auto;background:#fff}.zsol figure{margin:1rem 0}
+.zacts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.ok-t{color:var(--mint);font-weight:700}.bad-t{color:var(--rose);font-weight:700}
+.zsearch{width:100%;max-width:26rem;min-height:44px;padding:.5rem .8rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-size:1rem}
+.zfoot{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:.88rem;color:var(--ink-faint)}
+.zwrap a,.zbtn,.zopt{overflow-wrap:anywhere}
+@media(max-width:600px){.zbar .b{width:100%}.zbar a{padding:.55rem .5rem}}
+.zh .ztable tbody tr>*{background:none}
+.zq>h2:first-child{margin-top:0}
+.zh mjx-container{background:none!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.zh mjx-container svg{background:none!important}
