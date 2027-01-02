@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2027-01-02. Chinese edition, first version (zh/): a home page, a guide to the TMUA and ESAT, a glossary of 64 maths terms, and TMUA Set D with English questions, a Chinese summary of each question and full Chinese solutions. Answers are saved in the same history as the English pages. These pages load nothing from outside the site, so MathJax is served from zh/vendor/. Every English page has a link to it in the header. Run `python tools/build-zh.py --check` after editing the solutions.
 - 2026-12-27. The home page and the book page show the current front cover of Beyond the Incenter (A Modern Collection on Olympiad Geometry, 2026 edition) in place of the older front and back cover picture.
 - 2026-12-24. The sample chapter of Beyond the Incenter (Cross Ratios) is now taken from the December 2026 black and white edition.
 - 2026-12-24. The TMUA Notes, Olympiad Mocks I and II, Hu Collection Parts 1 and 2, Binomial Coefficients and the marked scripts use the same plain LaTeX layout. Olympiad Mock I solutions: two missing conjugate bars added in Problem 6, Claim 6, and the figure for Problem 2, Claim 4 corrected.
